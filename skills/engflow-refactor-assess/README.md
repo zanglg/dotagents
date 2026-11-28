@@ -26,5 +26,5 @@ Invoke explicitly; see the [group guide](../../docs/engflow/README.md) for compo
 ## Validation and references
 
 See [judgment examples](references/judgment.md) and
-[read-only collaboration](references/context.md). Require concrete benefit,
+[read-only delegation](../engflow-research/references/delegation.md). Require concrete benefit,
 account for dynamically used APIs, and avoid cosmetic or speculative findings.

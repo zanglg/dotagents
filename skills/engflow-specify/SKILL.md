@@ -29,10 +29,12 @@ another Skill or a fixed sequence of interaction modes.
 - **Validate:** After generation or material revision, check coverage,
   contradictions, edge behavior, ambiguity, testability and scope drift.
 
-Use the [decision-narrowing method](references/decision-core.md) for
-consequential choices and the [specification-change method](references/specification-core.md)
-to change behavior and acceptance together. Borrowing a method invokes no
-Skill and grants no authority.
+Load [interaction guidance](references/interaction.md) whenever user intent or
+write authorization is non-trivial, and for validation/re-check rules. Load the
+[decision-narrowing method](references/decision-core.md) when a consequential
+product choice is open, and the
+[specification-change method](references/specification-core.md) when creating
+or revising a Spec. Borrowing a method invokes no Skill and grants no authority.
 
 ## Boundaries
 
@@ -48,10 +50,10 @@ provisional decisions in conversation, not in separate state files. Do not
 choose architecture, modify downstream sources, execute code or invoke other
 Skills automatically.
 
-Use [interaction guidance](references/interaction.md) for intent judgment and
-validation. Prefer a fresh **read-only** reviewer for substantial Specs when
-supported; its findings authorize no edits or product decisions. Otherwise
-label the check an author self-check.
+For substantial Specs, follow the
+[independent validation protocol](references/interaction.md#independent-validation-and-revision-re-check):
+prefer a fresh **read-only** reviewer when supported (findings authorize no
+edits or product decisions); otherwise label the check an author self-check.
 
 ## Completion
 
