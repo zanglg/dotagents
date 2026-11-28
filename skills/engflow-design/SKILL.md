@@ -34,8 +34,11 @@ whole-feature redesign.
   [trace architectural guarantees](references/design-core.md#preserve-architectural-guarantees)
   through ownership, responsibility and invariant enforcement. Do not prescribe
   routine file or class structure.
-- Use the [design method](references/design-core.md) for detailed reasoning
-  and [evidence guidance](references/investigation.md) when investigation helps.
+- Load the [design method](references/design-core.md) when settling
+  non-trivial tradeoffs, reopening decisions, defining binding guarantees or
+  designing failure/migration boundaries; load
+  [evidence guidance](references/investigation.md) when source gaps or runtime
+  premises affect the choice.
 
 ## Boundaries
 

@@ -19,9 +19,12 @@ architecture choices without the needed design work.
 
 Read the request, effective requirements, relevant code, contracts and evidence,
 including existing Spec or Design records when available. Confirm the target
-environment and material constraints. No separate Spec or prior invocation is
-required. Resolve important intent gaps directly, label assumptions and keep
-unsupported parts conditional; do not present a proposal as accepted.
+environment, material constraints and the repository's live architectural
+conventions (module dependency direction, ownership patterns and error/test
+contracts) before proposing new abstractions. No separate Spec or prior
+invocation is required. Resolve important intent gaps directly, label
+assumptions and keep unsupported parts conditional; do not present a proposal
+as accepted.
 
 Separate required behavior from user preferences, technical facts and assumptions.
 Ask only when a missing fact or choice materially changes the solution.
@@ -124,6 +127,21 @@ preserves the effective ownership, ordering, freshness and other guarantees.
 Likewise, changing illustrative class names or file locations alone is not a
 contract violation. A reviewer must identify the effective decision and concrete
 impact, not demand textual fidelity to a sketch.
+
+## Failure modes, evolution and retirement
+
+When a change affects stateful workflows, public interfaces or persistent data,
+design beyond the happy path:
+
+- **Failure and blast radius:** Trace partial failures, timeouts, retries,
+  idempotency and recovery behavior across affected boundaries so invariants
+  hold under error conditions.
+- **Compatibility and evolution:** Define how existing callers, stored data or
+  wire formats transition safely (backward compatibility, dual-read/write or
+  explicit migration boundaries).
+- **Retirement and complexity budget:** Identify superseded paths, shims or
+  legacy branches to delete once cutover finishes, rather than layering new
+  mechanisms permanently beside old ones.
 
 ## Evidence and completion
 

@@ -35,7 +35,11 @@ Prioritize material defects introduced or exposed by the change:
 - Security, trust boundaries, authorization and sensitive-data handling.
 - API/schema compatibility, migration and downstream consumer impact.
 - Consequential performance or operational regressions.
-- Whether existing validation covers the claimed behavior and important edge cases.
+- Verification integrity and anti-gaming: check whether tests exercise real
+  behavior across changed boundaries rather than mocking away the logic under
+  test. Treat weakened assertions, disabled checks, deleted invariants,
+  swallowed errors or symptom-masking workarounds as concrete defects, not
+  style preferences.
 
 Honor a requested narrow focus. Code smells are investigation cues, not findings
 by themselves. Omit cosmetic preferences, speculative abstractions, unrelated
@@ -72,12 +76,22 @@ disproportionate; disclose self-review honestly. For significant, high-risk or
 broadly coupled changes, prefer a fresh-context independent reviewer when the
 host supports one and the cost is justified.
 
-Give independent reviewers a neutral brief containing the exact target/baseline,
-relevant requirements, source pointers and review constraints. Do not seed the
-author's preferred conclusion. Reviewers are read-only, do not run mutating
-builds/tests/experiments and do not delegate further. The caller verifies
-consequential findings against source and counterevidence; an agent's assertion
-alone is not proof.
+Give independent reviewers a neutral brief without seeding the author's
+preferred conclusion. Include four concise inputs:
+- **Target and baseline:** exact snapshot, commit/diff range and included
+  files.
+- **Effective contracts:** applicable requirements, accepted decisions and
+  binding design guarantees (separate from illustrative sketches).
+- **Focus and constraints:** requested narrow focus or defect lens, plus
+  strict read-only limits.
+- **Boundary rules:** inspect source and existing evidence only; do not edit
+  files, run mutating builds/tests/experiments or delegate further.
+
+For high-risk or multi-concern changes (such as combined concurrency, security
+and API-compatibility edits), split independent read-only reviewers by
+distinct defect perspective when justified rather than relying on one broad
+pass. The caller verifies consequential findings against source and
+counterevidence; an agent's assertion alone is not proof.
 
 Do not infer independent review from a claimed delegation alone. Confirm a
 separate reviewer was actually dispatched, returned a review result and had the

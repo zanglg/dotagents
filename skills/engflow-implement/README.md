@@ -16,5 +16,8 @@ Examples:
 - "The current data model is not working; explain the evidence and ask me before
   changing the technical direction."
 
-Use the [review method](references/review-core.md) and [Git scope guidance](references/scope.md).
-For substantial or resumed work, see [execution continuity](references/continuity.md).
+Use [execution craft](references/execution-core.md) for repo calibration,
+root-cause debugging and verification integrity; use the
+[review method](references/review-core.md) and [Git scope guidance](references/scope.md)
+for code review. For substantial or resumed work, see
+[execution continuity](references/continuity.md).
