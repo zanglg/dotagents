@@ -55,5 +55,7 @@ Implement owns code and observed evidence.
 
 Deliver a proportional, implementable approach with rationale, important
 contracts, alternatives, assumptions, verification needs and remaining risks.
+A reader should be able to tell which future changes would break an
+architectural decision and which details may vary.
 Report the file path or preview and affected downstream work. Do not claim
 implementation, verification or permanent design approval.

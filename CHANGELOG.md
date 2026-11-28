@@ -8,6 +8,11 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Add Design close-call examples for who can settle a question and what changes
+  when a decision is reopened. Ask Design to show which changes would break an
+  architectural decision, Plan to expose milestone dependencies and integrated
+  acceptance, and Specify to state exclusions and separate observed from
+  promised behavior.
 - Integrate intent-driven Specify with composable decision narrowing and
   specification-change methods, without restoring the retired Clarify entrypoint.
   Reinforce Design-to-Implement contract fidelity for state ownership,

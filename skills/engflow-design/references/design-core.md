@@ -49,6 +49,29 @@ explicit constraints bind it, but neither proves feasibility. Preserve the curre
 effective decision while a replacement is only proposed. User agreement on a
 replacement resolves that decision without an additional approval loop.
 
+## Close calls
+
+**Who can settle the question?** Consider two changes to a lookup. If its
+ordering and freshness are already specified, Design can select an internal
+index from the access pattern, resource limits and project conventions. Check
+which callers rely on ordering before recommending a hash map, and label
+illustrative details so implementers know what can vary. Now suppose caching
+the lookup could serve stale results. Check the existing freshness contract
+first: if it requires immediate visibility, a stale read is ruled out. If it
+leaves freshness open and the choice affects users, explain the latency benefit
+and the visible delay, then ask which tradeoff is acceptable. A benchmark can
+establish latency under its tested conditions; only the requirements owner can
+settle the acceptable delay.
+
+**What changes when a decision is reopened?** Suppose a user prefers
+asynchronous delivery after accepting a synchronous design. Trace where callers
+depend on immediate completion and explain what the alternative means for
+acknowledgement, retries and observable success. Present the proposed
+replacement and the evidence for its feasibility. Once the user agrees, update
+the authorized design with the decision and rationale, and identify affected
+acceptance, delivery work and checks for their owners. Unaffected contracts and
+earlier evidence keep their value wherever their assumptions still hold.
+
 ## Use structure only when it helps
 
 Keep one feature-level `design.md`. Use a Topic or decision record when a

@@ -17,7 +17,10 @@ earlier Skill calls are optional.
 ## Principles
 
 - Derive milestones from effective outcomes, dependencies and acceptance;
-  use existing code, requirements, design and actual delivery records.
+  use existing code, requirements, design and actual delivery records. For
+  each milestone, name its outcome, how to check it and which earlier result
+  it actually needs, so a reader can see what can run independently and what
+  would break if reordered.
 - Keep milestones as the default unit. Decompose nearby work only when tasks
   clarify dependencies or verification; leave distant work coarse.
 - Preserve stable IDs and one authoritative task record: inline tasks in
@@ -49,5 +52,6 @@ automatically.
 ## Completion
 
 Provide a feasible next delivery route, real dependencies, acceptance checks,
-and clear conditional or blocked work. Report the plan path or preview,
+and clear conditional or blocked work. Show how completing the milestones
+establishes integrated acceptance. Report the plan path or preview,
 unresolved decisions and execution/approval limits; do not invent progress.

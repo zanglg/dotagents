@@ -10,11 +10,14 @@ from effective intent.
 Establish the intended behavior and baseline from the user request, decisions
 and effective sources. Keep requirements, preferences, external constraints,
 assumptions and deferred behavior distinct. Preserve the source and authority
-of effective decisions and constraints.
+of effective decisions and constraints. State exclusions and deferred work
+explicitly so a reviewer can spot a later change in scope.
 
 - If what the **current system does** is material and unclear, apply the
   [source-investigation method](../../engflow-research/references/research-core.md).
   Source evidence describes its actual target and is not a product decision.
+  Distinguish observed behavior from promised behavior: what the system does
+  today is not a requirement until the user confirms it.
 - If a consequential choice about what the system **should do** is unresolved,
   apply the [decision-narrowing method](decision-core.md):
   ask the user in the current conversation, then continue from the answer.
