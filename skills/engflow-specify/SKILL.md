@@ -17,47 +17,41 @@ another Skill or a fixed sequence of interaction modes.
 
 ## Principles
 
-- **Understand:** Interpret the user's current goal using conversation, the
-  selected requirement and relevant project sources. Explain existing language
-  without inventing rationale; distinguish stated facts from interpretations.
-- **Explore:** Surface consequential gaps, dependencies and alternatives. Ask
-  focused questions only when answers materially affect behavior or acceptance.
-  Use brief playback to check important interpretations.
-- **Preserve:** Separate confirmed decisions, proposals, preferences, assumptions
-  and deferred work. Never promote an agent suggestion or tentative discussion
-  into an effective requirement. Users may reconsider settled decisions.
-- **Refine:** Make authorized changes in place, retaining stable IDs, unrelated
-  scope and approval evidence. Keep unresolved decisions visible rather than
-  inventing product intent.
-- **Validate:** After generation or material revision, check intent coverage,
-  contradictions, missing/edge behavior, ambiguity, testability and scope drift.
+- **Understand:** Interpret the current goal from conversation and project
+  sources. Distinguish stated facts from interpretation; never invent rationale.
+- **Explore:** Surface consequential gaps and alternatives. Ask only questions
+  that materially affect behavior or acceptance; play back key interpretations.
+- **Preserve:** Keep confirmed decisions separate from proposals, assumptions
+  and deferred work. Never promote a suggestion into a requirement. Users may
+  reconsider settled decisions.
+- **Refine:** Change authorized scope in place, keeping stable IDs, unrelated
+  content and approval evidence. Leave unresolved decisions visible.
+- **Validate:** After generation or material revision, check coverage,
+  contradictions, edge behavior, ambiguity, testability and scope drift.
 
-Use the [decision-narrowing method](references/decision-core.md) to resolve
+Use the [decision-narrowing method](references/decision-core.md) for
 consequential choices and the [specification-change method](references/specification-core.md)
-to change intended behavior and acceptance together. Borrowing either method
-invokes no separate Skill and grants no new authority.
+to change behavior and acceptance together. Borrowing a method invokes no
+Skill and grants no authority.
 
 ## Boundaries
 
 Explanation, discussion and correction of the agent's understanding are
 **read-only**. Write a Spec only on a clear create/save/change request or
-already-granted scoped write authority. A confirmed decision alone does not
-authorize a write. When the desired action or target is ambiguous, ask before
-editing; do not reconfirm clear instructions. This is a prompt-level rule, not
-a host-enforced read-only permission boundary.
+already-granted scoped write authority; a confirmed decision alone is not a
+grant. Ask before editing when the action or target is ambiguous, but do not
+reconfirm clear instructions. This is a prompt-level rule, not a host-enforced
+permission boundary.
 
-Follow the [feature-record convention](references/feature-records.md) for
-selected paths, navigation, authority, IDs and existing approvals. Keep
-provisional decisions in conversation: do not create YAML state, a decision
-ledger or an interview artifact. Persist relevant decisions or open questions
-only in an authorized Spec update. Do not choose architecture (Design), modify
-downstream sources, execute code or invoke other Skills automatically.
+Follow the [feature-record convention](references/feature-records.md). Keep
+provisional decisions in conversation, not in separate state files. Do not
+choose architecture, modify downstream sources, execute code or invoke other
+Skills automatically.
 
-Use [interaction guidance](references/interaction.md) when judgment is needed.
-For substantial Specs, prefer a fresh **read-only** reviewer if the host
-supports subagents. Supply only effective requirements/decisions, constraints,
-current Spec and affected sources; findings do not authorize edits or product
-decisions. Otherwise perform and label an author self-check.
+Use [interaction guidance](references/interaction.md) for intent judgment and
+validation. Prefer a fresh **read-only** reviewer for substantial Specs when
+supported; its findings authorize no edits or product decisions. Otherwise
+label the check an author self-check.
 
 ## Completion
 

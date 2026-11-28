@@ -70,6 +70,15 @@ This project follows Semantic Versioning and uses Conventional Commits.
   decomposition is part of Plan, while just-in-time decomposition and execution
   state belong to Implement.
 
+### Compatibility and migration
+
+- Breaking: `engflow-clarify` is no longer installed. Invoke `engflow-specify`
+  for explanation, exploration and clarification; discussion stays read-only
+  until a Spec change is clearly requested. Its decision-narrowing method now
+  lives at `skills/engflow-specify/references/decision-core.md`. Replace the
+  installed Engflow group together and remove the old `engflow-clarify` folder;
+  see the Migration section of `docs/engflow/README.md`.
+
 ## [0.3.0] - 2026-11-14
 
 ### Added
