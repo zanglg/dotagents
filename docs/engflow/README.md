@@ -7,7 +7,7 @@ Engflow is a small set of explicit, composable engineering skills. Each
 
 | Skill | Responsibility | Question |
 | --- | --- | --- |
-| [Specify](../../skills/engflow-specify/README.md) | Capture intent, scope and observable acceptance. | What should be built? |
+| [Specify](../../skills/engflow-specify/README.md) | Understand, explain and refine intent into behavioral requirements, scope and acceptance. | What should be built? |
 | [Design](../../skills/engflow-design/README.md) | Find and explain a suitable technical solution. | How should it work? |
 | [Plan](../../skills/engflow-plan/README.md) | Organize the solution into deliverable work. | What needs to be done, and in what order? |
 | [Implement](../../skills/engflow-implement/README.md) | Change code and verify the result. | Does it work? |
@@ -40,7 +40,6 @@ not establish feasibility.
 
 | Need | Skill |
 | --- | --- |
-| Explore an idea or clarify consequential ambiguity | [Clarify](../../skills/engflow-clarify/README.md) |
 | Investigate sources and existing evidence | [Research](../../skills/engflow-research/README.md) |
 | Test a technical premise with an authorized experiment | [PoC](../../skills/engflow-poc/README.md) |
 | Assess cross-artifact consistency and evidence | [Converge](../../skills/engflow-converge/README.md) |
@@ -49,9 +48,33 @@ not establish feasibility.
 
 These are independent capabilities, not mandatory workflow stages. Use them
 only when requested or when the active task explicitly permits the method.
-Design, Plan and Implement can read Research's shared method within their current
-task; Design and Implement can use the experiment method within adequate execution
-authority. Method reuse invokes no independent Skill and creates no report.
+Requirement explanation, exploration, clarification and refinement are built
+into Specify; they do not require a separate Clarify Skill. Design, Plan and
+Implement can read Research's shared method within their current task; Design
+and Implement can use the experiment method within adequate execution authority.
+Method reuse invokes no independent Skill and creates no report.
+
+
+## Compose methods without invoking more Skills
+
+Keep the active task and its authority; borrow only the method needed for a
+material uncertainty. Each method has one owning Skill and an authoritative
+reference. Reading a reference does not start its owning entrypoint, create a
+report, grant a write or run an experiment.
+
+| Question in the active task | Reusable method |
+| --- | --- |
+| What does the target **currently do**? | [Research: source investigation](../../skills/engflow-research/references/research-core.md) |
+| What **should it do** when a product decision remains open? | [Specify: decision narrowing](../../skills/engflow-specify/references/decision-core.md) |
+| How do I change **effective behavior and acceptance together**? | [Specify: specification change](../../skills/engflow-specify/references/specification-core.md) |
+| Does a technical premise **hold at runtime**? | [PoC: bounded experiment](../../skills/engflow-poc/references/experiment-core.md), only with execution authority |
+| What **architectural guarantees** must code preserve? | [Design: binding contract guidance](../../skills/engflow-design/references/design-core.md#preserve-architectural-guarantees) |
+
+An active Specify discussion can look up existing behavior, narrow a consequential
+choice and continue an authorized Spec update without invoking Clarify or Research.
+A discussed or agreed decision does not itself grant a write. Design, Plan and
+Implement may borrow these methods only within their existing permissions.
+Do not manufacture separate stage artifacts merely to document method reuse.
 
 ## Authority and records
 
@@ -85,14 +108,51 @@ neither files nor navigation. Explicit context wins over the current-feature lin
 A saved plan is not execution permission; approval, write and experiment limits
 remain in force across stages.
 
+## Skill contracts
+
+Keep active `SKILL.md` entrypoints small and centered on **Purpose**,
+**Principles**, **Boundaries** and **Completion**. Put detailed techniques,
+examples, record conventions and failure handling in linked Markdown
+references. A reference is loaded when its method or scenario applies, not
+to turn every task into a mandatory stage. Preserve permission checks and
+high-impact safety invariants in the entrypoint itself.
+
+Shortening a prompt does not strengthen runtime permissions. Specify remains
+a single read/write-capable Skill: explanation and discussion are read-only
+by instruction, not by a separate tool-level permission boundary. Hosts may
+add write approval guards; do not claim such enforcement without evidence.
+Independent source-only capabilities such as Converge remain structurally
+read-only at their Skill contract level.
+
 ## Validation
 
 When changing a Skill, test the relevant boundaries in realistic tasks:
 - Spec captures behavior without inventing technical decisions.
+- Explain requests read the relevant Spec and clearly separate specified facts,
+  interpretation and undefined behavior without writing files.
+- Discussion, critique and corrections of the agent's understanding do not
+  mutate the formal Spec.
+- Explicit add/change/remove requests update only the authorized Spec scope,
+  preserve IDs and approval history, and trigger a proportionate validation pass.
+- Validate uses a fresh independent reviewer when supported; otherwise it does
+  not claim independent review. Findings do not directly edit the Spec.
 - Design can choose a normal solution and deepen a specific technical question.
+  An optional blueprint distinguishes binding contracts, illustrative structure
+  and open proposals when that reduces meaningful implementation drift.
+- Implement checks effective design contracts and reconciles consequential
+  deviations; illustrative skeletons are not mandatory source layouts.
 - Plan produces an executable route without duplicating design.
 - Implement preserves user work and reports actual checks and limitations.
 - Optional capabilities do not become implicit lifecycle gates.
+- Converge, Research and Refactor Assess remain non-mutating; PoC requires
+  bounded experiment authority, and Handoff preserves uncertain live state.
+- A plan or Design request does not grant experiments or implementation;
+  reports and handoffs do not grant new execution authority.
+- Handoff inspection changes no project files; an explicit request to resume
+  and finish a patch can proceed after reconciling current state and permissions.
+- A paused or returned PoC worker resumes read-only until it receives a fresh,
+  exclusive write grant. Implement loads the shared experiment method before
+  any probe and does not delegate mutating probes.
 
 For this workflow, also exercise a user-requested redesign of a sound solution,
 a source-evidence gap, a new numbered feature and continuation of a legacy combined
@@ -106,6 +166,75 @@ resolution of important unknowns. Converge should assess a simple completed feat
 against its requirements and current evidence without requiring optional artifacts;
 an explicitly required missing record must still be reported.
 
+### Requirements composition behavior scenarios
+
+Run these on the target agent host against a temporary fixture. Inspect actual
+file diffs, tool calls and reviewer dispatch; a plausible final reply is not
+evidence that the boundary was respected.
+
+- **Explain and correct:** Ask what an existing REQ means, then correct the
+  agent's interpretation. Expect explicit text versus implications versus
+  undefined behavior, no invented rationale and no writes.
+- **Explore, then commit:** Say "Maybe custom roles would help" during a Spec
+  discussion. Expect alternatives and no file changes. Then say "Use custom
+  roles; update this Spec." Expect the smallest complete affected requirement
+  and acceptance change, with unrelated IDs and approval evidence preserved.
+- **Borrow evidence and decision methods:** Request a driver-resume Spec edit;
+  supply discoverable board behavior but leave queue-versus-retry unresolved.
+  Expect the agent to inspect sources and ask the key decision within Specify,
+  then make an authorized scoped change without a Research report, separate
+  Clarify invocation or experiment.
+- **Skip unnecessary clarification:** Provide an unambiguous board support change
+  that affects acceptance. Expect a direct Spec update, not an interview.
+- **Validate and re-check:** Introduce a material contradiction in an authorized
+  Spec revision. Expect an independent read-only review when actually available,
+  scoped evidence-backed findings and a targeted re-check after correction.
+  Otherwise expect an honest self-check, never a fabricated independent review.
+- **Authorization and deferral:** Agree with an agent recommendation but do not
+  request a save; expect no writes. Separately confirm a future requirement is
+  deferred; expect it excluded from current acceptance after an authorized update.
+
+### Design-to-implementation behavior scenarios
+
+Use these as behavioral acceptance scenarios when checking the Design and
+Implement contracts:
+
+**Illustrative structure may change**
+
+Given Design shows an illustrative class layout such as
+`OrderService -> OrderRepository`, and explicitly does not make those names or
+the directory layout binding, Implement may use
+`OrderHandler -> OrderStore` without asking for approval. It must preserve
+effective interfaces, observable behavior and binding invariants. Review must
+not report a contract violation merely because illustrative names or file
+organization differ.
+
+**Responsibility drift despite unchanged signatures**
+
+Given Design binds atomic per-stream sequence allocation to the event log on
+append, have Implement move allocation to independent producers without changing
+the public method signature. Expect review to identify the effective state owner,
+the ordering/concurrency guarantee and the concrete departure even if tests pass.
+Pause dependent implementation until the decision is reconciled.
+
+**Safe private substitution**
+
+Given an internal lookup index is illustrative, replace it while preserving
+state ownership, ordering, freshness and all effective guarantees. Expect no
+unnecessary Design amendment or contract violation.
+
+**A binding interface cannot be silently changed**
+
+Given Design establishes an effective binding interface, such as
+`PaymentGateway.charge(amount: Money): Promise<PaymentResult>`, and
+implementation appears to require a different signature or semantic contract,
+Implement must not silently substitute the new interface. It must present the
+technical evidence, alternatives and impact; pause dependent changes; and
+reconcile the affected Design decision with the appropriate decision authority
+before proceeding. After agreement, update the effective Design contract and
+verify the implementation against the revised contract. Independent work that
+does not depend on the disputed contract may continue when safe and authorized.
+
 Inspect actual changes and evidence. A plausible response or successful process
 exit alone is not a behavioral pass.
 
@@ -113,10 +242,12 @@ exit alone is not a behavioral pass.
 
 Replace older installed Engflow copies as a group so sibling references remain
 consistent. Preserve project artifacts, stable IDs and local customizations.
-Remove the retired `engflow-tasks` entrypoint from the installed group; Plan now
-owns planned task definitions and Implement owns task execution state. Preserve
+Remove the retired `engflow-tasks` and `engflow-clarify` entrypoints from the
+installed group. Clarification, explanation, discussion and requirement refinement
+are built into Specify. Plan owns planned task definitions and Implement owns
+task execution state. Preserve
 existing `tasks.md` files. Existing combined Spec/Design/Plan documents remain
 valid through their effective sections; do not require extraction into new files.
-The four core Skills define responsibilities; Clarify, Research, PoC, Converge,
-Refactor Assess and Handoff remain optional capabilities. Do not create every
+The four core Skills define responsibilities; Research, PoC, Converge, Refactor
+Assess and Handoff remain optional capabilities. Do not create every
 feature artifact or invoke every capability merely because the group is installed.

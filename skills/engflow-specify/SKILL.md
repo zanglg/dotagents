@@ -1,48 +1,61 @@
 ---
 name: engflow-specify
 description: >
-  Turn user intent and available decisions into a clear specification of
-  behavior, scope, constraints and acceptance. Use when asked to create,
-  revise or preview a Spec; do not choose the technical solution.
+  Understand, explain, explore and refine user intent into clear, testable
+  requirements for new or existing specifications; validate material revisions
+  without selecting technical implementation.
 disable-model-invocation: true
 ---
 
 # Engflow Specify
 
-Define **what should be built**, not how it should be implemented.
-Start from a request or available discussion; no prior Clarify or other Skill
-invocation, project setup or existing feature documents are required.
+## Purpose
 
-Read the relevant discussion, existing Spec and supporting sources. Synthesize
-the user's intent into a concise, testable description of behavior, scope,
-non-goals, constraints and observable acceptance.
+Own **what should be built**: behavior, scope, constraints and observable
+acceptance. Start from an idea, discussion or existing Spec without requiring
+another Skill or a fixed sequence of interaction modes.
 
 ## Principles
 
-- Reuse settled decisions and existing context. Ask only when an ambiguity
-  materially changes behavior, scope or acceptance.
-- Distinguish requirements, preferences, external constraints and assumptions.
-  Preserve their source and authority.
-- Make acceptance observable. Include material edge cases without specifying
-  internal design.
-- Keep deferred work separate from current scope.
-- Do not invent product intent or select internal data structures, architecture,
-  interfaces or implementation details. Those belong to Design.
+- **Understand:** Interpret the current goal from conversation and project
+  sources. Distinguish stated facts from interpretation; never invent rationale.
+- **Explore:** Surface consequential gaps and alternatives. Ask only questions
+  that materially affect behavior or acceptance; play back key interpretations.
+- **Preserve:** Keep confirmed decisions separate from proposals, assumptions
+  and deferred work. Never promote a suggestion into a requirement. Users may
+  reconsider settled decisions.
+- **Refine:** Change authorized scope in place, keeping stable IDs, unrelated
+  content and approval evidence. Leave unresolved decisions visible.
+- **Validate:** After generation or material revision, check coverage,
+  contradictions, edge behavior, ambiguity, testability and scope drift.
+
+Use the [decision-narrowing method](references/decision-core.md) for
+consequential choices and the [specification-change method](references/specification-core.md)
+to change behavior and acceptance together. Borrowing a method invokes no
+Skill and grants no authority.
 
 ## Boundaries
 
-Read and follow the [shared feature-record convention](references/feature-records.md).
-Create or update the selected feature's `spec.md` within write authority;
-the default is `specs/NNN-short-name/spec.md`. A preview stays in conversation.
-Preserve existing content, stable IDs and approval history. A proposed revision
-does not inherit approval, and changing Spec does not automatically update Design
-or Plan.
+Explanation, discussion and correction of the agent's understanding are
+**read-only**. Write a Spec only on a clear create/save/change request or
+already-granted scoped write authority; a confirmed decision alone is not a
+grant. Ask before editing when the action or target is ambiguous, but do not
+reconfirm clear instructions. This is a prompt-level rule, not a host-enforced
+permission boundary.
 
-Do not start technical design, experiments or implementation. Do not create
-unrequested artifacts, manage branches, commit or publish.
+Follow the [feature-record convention](references/feature-records.md). Keep
+provisional decisions in conversation, not in separate state files. Do not
+choose architecture, modify downstream sources, execute code or invoke other
+Skills automatically.
+
+Use [interaction guidance](references/interaction.md) for intent judgment and
+validation. Prefer a fresh **read-only** reviewer for substantial Specs when
+supported; its findings authorize no edits or product decisions. Otherwise
+label the check an author self-check.
 
 ## Completion
 
-The Spec is useful when the intended behavior and scope are clear, material
-requirements have observable acceptance, and unresolved assumptions or decisions
-are visible. Report the result, path and remaining questions.
+Deliver the explanation, discussion result, preview or revised Spec the user
+requested. For a written Spec, report its path, material validation findings,
+remaining decisions and approval limits. Validation is not user approval or
+proof of feasibility; substantive revisions do not inherit previous approval.

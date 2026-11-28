@@ -8,14 +8,48 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Add Design close-call examples for who can settle a question and what changes
+  when a decision is reopened. Ask Design to show which changes would break an
+  architectural decision, Plan to expose milestone dependencies and integrated
+  acceptance, and Specify to state exclusions and separate observed from
+  promised behavior.
+- Integrate intent-driven Specify with composable decision narrowing and
+  specification-change methods, without restoring the retired Clarify entrypoint.
+  Reinforce Design-to-Implement contract fidelity for state ownership,
+  responsibility boundaries and invariants even when signatures/tests pass.
+  Document host-level behavior scenarios and add deterministic integration
+  contract guardrails; no model behavior pass is implied.
+- Restore Plan's explicit approval boundary: silence, acknowledgment or a
+  generic continuation request does not approve material scope, approach or
+  commitment changes. Add bounded independent Specify review inputs, read-only
+  reviewer authority and targeted re-checks after substantive revisions. Add
+  Design-to-Implement behavior scenarios for illustrative structure changes
+  and binding interface deviations, without expanding Skill entrypoints.
+- Support optional Design implementation blueprints for material architecture
+  drift, separating effective binding contracts from illustrative skeletons
+  and open proposals. Implement and review check contract conformance and
+  reconcile consequential deviations without requiring extra Skills or files.
+- Shorten all nine active Engflow Skill entrypoints around purpose, principles,
+  authority boundaries and completion, moving detailed Handoff, PoC and Research
+  record practices into Markdown references and reusing existing methods.
+  Clarify that a confirmed decision or conversational pause is not a Spec
+  write grant; preserve host-independent limitations of prompt-only read-only
+  behavior. Preserve explicitly authorized Handoff resumption, require fresh
+  exclusive write grants for resumed PoC workers, and require Implement to
+  load the shared experiment method before probing.
+- Make Specify intent-driven across new and existing Specs. Integrate explanation,
+  exploration and clarification into the core capability; keep discussion
+  read-only, apply only clearly requested changes, and validate material revisions
+  with an independent reviewer when the host supports subagents.
 - Make each Engflow capability independently usable from adequate task context.
   Allow direct implementation of simple requests/Specs and standalone Design or
   Plan without preceding invocations or placeholder documents. Converge evaluates
   the task's actual baseline while preserving project-required records and gates.
-- Allow user-directed reconsideration in Clarify while preserving effective
-  decisions until replacement. Extract Converge's assessment method behind an
-  explicit entrypoint reference, with proportional output for focused reviews.
-  Deduplicate PoC lifecycle guidance through the shared experiment method.
+- Preserve user-directed reconsideration of settled requirements within Specify
+  while keeping effective decisions until replacement. Extract Converge's
+  assessment method behind an explicit entrypoint reference, with proportional
+  output for focused reviews. Deduplicate PoC lifecycle guidance through the
+  shared experiment method.
 - Keep core entrypoints concise while restoring shared feature paths, stable
   numbering, persistence and navigation rules under `specs/NNN-short-name/`.
   Preserve existing combined documents and the single authoritative task record.
@@ -35,9 +69,20 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Removed
 
+- Retire the standalone `engflow-clarify` entrypoint; explanation, exploration
+  and requirement clarification are now part of Specify.
 - Retire the standalone `engflow-tasks` entrypoint; optional ahead-of-time task
   decomposition is part of Plan, while just-in-time decomposition and execution
   state belong to Implement.
+
+### Compatibility and migration
+
+- Breaking: `engflow-clarify` is no longer installed. Invoke `engflow-specify`
+  for explanation, exploration and clarification; discussion stays read-only
+  until a Spec change is clearly requested. Its decision-narrowing method now
+  lives at `skills/engflow-specify/references/decision-core.md`. Replace the
+  installed Engflow group together and remove the old `engflow-clarify` folder;
+  see the Migration section of `docs/engflow/README.md`.
 
 ## [0.3.0] - 2026-11-14
 
