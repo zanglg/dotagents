@@ -15,6 +15,9 @@ or plan; optional stage documents are not prerequisites.
 
 ## Principles
 
+- For review-only requests, load the [review method](references/review-core.md)
+  and [Git scope guidance](references/scope.md) before inspecting the change.
+  Stay read-only: do not edit files or run checks with side effects.
 - Inspect the target, current repository state, effective requirements,
   contracts and existing user changes before editing. Load
   [execution craft](references/execution-core.md) when calibrating to an
@@ -29,11 +32,10 @@ or plan; optional stage documents are not prerequisites.
   locally. Decompose near-term work only as needed; do not create a duplicate
   task or progress system. Never weaken assertions, skip checks or mask
   failures to turn tests green.
-- Run proportionate tests, integration and regression checks. Before reporting
-  completion, load the [review method](references/review-core.md) and
-  [Git scope guidance](references/scope.md) to review the change and
-  integrated result; report independent review only if an actual separate
-  reviewer returned evidence.
+- For implementation, run proportionate authorized tests, integration and
+  regression checks. Load the same review and scope methods to review the
+  change and integrated result before reporting completion.
+- Report independent review only if an actual separate reviewer returned evidence.
 - For substantial, multi-milestone or resumed work, load
   [continuity guidance](references/continuity.md) to reconcile checkpoints,
   current source, outstanding operations and test freshness.

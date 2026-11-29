@@ -45,6 +45,10 @@ cause, **stop patching**. Do not layer workaround upon workaround.
 - If the failure exposes a consequential design or requirement gap, pause
   dependent work and escalate with evidence, attempts and options.
 
+Resume patching within existing authority only when new evidence narrows the
+failing boundary and supports a falsifiable fix hypothesis. Otherwise continue
+investigation or report the unresolved blocker.
+
 Never weaken assertions, delete invariants, skip failing tests or relax
 acceptance criteria to make checks pass.
 

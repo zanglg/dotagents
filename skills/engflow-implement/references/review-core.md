@@ -35,11 +35,12 @@ Prioritize material defects introduced or exposed by the change:
 - Security, trust boundaries, authorization and sensitive-data handling.
 - API/schema compatibility, migration and downstream consumer impact.
 - Consequential performance or operational regressions.
-- Verification integrity and anti-gaming: check whether tests exercise real
-  behavior across changed boundaries rather than mocking away the logic under
-  test. Treat weakened assertions, disabled checks, deleted invariants,
-  swallowed errors or symptom-masking workarounds as concrete defects, not
-  style preferences.
+- Verification integrity and coverage: check whether existing validation covers
+  the claimed behavior, important failure and edge paths, and affected binding
+  invariants. Check whether tests exercise real behavior across changed boundaries
+  rather than mocking away the logic under test. Treat weakened assertions,
+  disabled checks, deleted invariants, swallowed errors or symptom-masking
+  workarounds as concrete defects, not style preferences.
 
 Honor a requested narrow focus. Code smells are investigation cues, not findings
 by themselves. Omit cosmetic preferences, speculative abstractions, unrelated

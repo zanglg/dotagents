@@ -14,8 +14,9 @@ This project follows Semantic Versioning and uses Conventional Commits.
     verification integrity (anti-tautology testing, no assertion weakening)
     and milestone re-anchoring/isolated parallel boundaries.
   - Strengthen `engflow-implement/references/review-core.md` with anti-gaming
-    verification checks, a structured neutral reviewer brief and optional
-    perspective-split independent review for high-risk changes.
+    verification and coverage checks, a structured neutral reviewer brief and
+    optional perspective-split independent review for high-risk changes; clarify
+    review-only scope and evidence-based recovery after a stalled fix.
   - Add `engflow-plan/references/planning-core.md` for risk-first sequencing,
     contract-first decoupling and backward-compatible migration/rollback plans,
     and expand `engflow-design/references/design-core.md` with failure/blast-radius,
@@ -23,7 +24,8 @@ This project follows Semantic Versioning and uses Conventional Commits.
   - Consolidate duplicate Specify validation rules under `interaction.md`,
     share `engflow-research/references/delegation.md` with Refactor Assess
     (removing duplicate `context.md`), sharpen reference loading triggers,
-    and add structural entrypoint-budget and craft contract tests.
+    preserve independent validation result requirements, and add structural
+    entrypoint-budget and craft contract tests.
 - Add Design close-call examples for who can settle a question and what changes
   when a decision is reopened. Ask Design to show which changes would break an
   architectural decision, Plan to expose milestone dependencies and integrated
