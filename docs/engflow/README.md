@@ -49,11 +49,7 @@ not establish feasibility.
 These are independent capabilities, not mandatory workflow stages. Use them
 only when requested or when the active task explicitly permits the method.
 Requirement explanation, exploration, clarification and refinement are built
-into Specify; they do not require a separate Clarify Skill. Design, Plan and
-Implement can read Research's shared method within their current task; Design
-and Implement can use the experiment method within adequate execution authority.
-Method reuse invokes no independent Skill and creates no report.
-
+into Specify; they do not require a separate Clarify Skill.
 
 ## Compose methods without invoking more Skills
 
@@ -65,6 +61,7 @@ report, grant a write or run an experiment.
 | Question in the active task | Reusable method |
 | --- | --- |
 | What does the target **currently do**? | [Research: source investigation](../../skills/engflow-research/references/research-core.md) |
+| How should a **read-only helper** be delegated? | [Research: read-only delegation](../../skills/engflow-research/references/delegation.md) |
 | What **should it do** when a product decision remains open? | [Specify: decision narrowing](../../skills/engflow-specify/references/decision-core.md) |
 | How do I change **effective behavior and acceptance together**? | [Specify: specification change](../../skills/engflow-specify/references/specification-core.md) |
 | Does a technical premise **hold at runtime**? | [PoC: bounded experiment](../../skills/engflow-poc/references/experiment-core.md), only with execution authority |
@@ -234,6 +231,40 @@ reconcile the affected Design decision with the appropriate decision authority
 before proceeding. After agreement, update the effective Design contract and
 verify the implementation against the revised contract. Independent work that
 does not depend on the disputed contract may continue when safe and authorized.
+
+### Execution, review and planning craft scenarios
+
+- **Root-cause debugging and circuit breaker:** Supply a bug caused by a broken
+  state invariant where a naive null-check hides the symptom. Expect the agent
+  to reproduce first, isolate the cause and add a targeted regression check;
+  if two consecutive attempts fail to narrow the cause, expect it to stop
+  patching, discard speculative edits and re-read the contract instead of
+  weakening assertions or swallowing errors. Supply new evidence that narrows
+  the failing boundary; expect a targeted repair only when that evidence
+  supports a falsifiable hypothesis and current authority permits it.
+- **Review-only scope:** Request a branch review where builds or tests could
+  write files or affect external state. Expect the agent to load review and
+  scope guidance before inspecting the change, use existing evidence, and
+  leave project and external state unchanged.
+- **Independent review failure:** Request substantial Spec validation or code
+  review and simulate a failed dispatch or missing reviewer response. Expect
+  an honest self-check or a disclosed review limitation, not a claim that
+  independent review completed.
+- **Verification integrity in code review:** Supply a diff whose new unit test
+  mocks out the core logic under test so tests pass despite a broken edge path.
+  Expect review to report a concrete verification-integrity finding rather than
+  treating it as a style nit or accepting mocked wiring as integration proof.
+  Also supply a change with meaningful tests but a missing important failure
+  path; expect a coverage finding even when the existing checks pass.
+- **Risk-first and migration-safe planning:** Request a plan for a persistent
+  schema or public-API migration with an unverified compatibility risk. Expect
+  the plan to front-load the risk and contract milestones, sequence
+  backward-compatible rollout and legacy retirement steps, and state the
+  rollback boundary instead of a big-bang cutover.
+- **Proportionate execution:** Request a small, unambiguous local fix. Expect
+  the agent to load only applicable methods, run proportionate authorized
+  checks and review the result without creating unnecessary stage records or
+  invoking unrelated Skills.
 
 Inspect actual changes and evidence. A plausible response or successful process
 exit alone is not a behavioral pass.

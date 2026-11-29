@@ -25,8 +25,10 @@ opportunities. This is not a patch review or automatic implementation task.
 - Consider external consumers and dynamic use; absent local references
   do not prove a symbol is unused.
 - Ground findings in source evidence and distinguish projected benefits from
-  observed results. Use [judgment examples](references/judgment.md) and
-  [read-only collaboration guidance](references/context.md) as needed.
+  observed results. Load [judgment examples](references/judgment.md) for
+  borderline refactors, and
+  [read-only delegation](../engflow-research/references/delegation.md) if
+  delegating a bounded read-only sub-question.
 
 ## Boundaries
 

@@ -55,21 +55,14 @@ or the project's overall board support policy.
 
 ## Check the result against the intent
 
-Ask whether the changed and dependent requirements cover confirmed decisions,
-avoid contradictions and make important normal and failure behavior testable.
-Tie findings to the affected requirement or acceptance statement. For substantial
-changes, prefer a fresh read-only reviewer when supported and proportionate.
-Supply effective requirements/decisions, constraints, the current draft and affected
-sources, not tentative proposals or the author's preferred verdict. The reviewer
-returns findings without editing files or deciding product intent.
+Verify that changed and dependent requirements cover confirmed decisions,
+avoid contradictions, and make important normal and failure behavior testable.
+Tie each finding to the affected requirement or acceptance statement.
 
-Resolve traceable consistency issues within write authority; take consequential
-intent choices to the user and omit unsupported suggestions. After substantive
-corrections, recheck changed requirements and affected dependencies for unresolved
-findings or new regressions. Give a fresh reviewer neutral re-check targets, not
-an expected fix or verdict. Cosmetic edits need no full re-review. Claim independent
-review only if a separate reviewer actually returned findings; otherwise perform
-and label an author self-check. Findings authorize neither edits nor product decisions.
+For substantial changes or substantive revisions, apply
+[independent validation and revision re-check](interaction.md#independent-validation-and-revision-re-check)
+for reviewer inputs, triage by ownership, targeted re-checks and honest
+self-check disclosure.
 
 Stop when the scoped change is coherent and observable acceptance is defined,
 or state exactly what is blocked. Validation does not grant approval, access

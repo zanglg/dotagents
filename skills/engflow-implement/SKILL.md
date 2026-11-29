@@ -15,17 +15,28 @@ or plan; optional stage documents are not prerequisites.
 
 ## Principles
 
+- For review-only requests, load the [review method](references/review-core.md)
+  and [Git scope guidance](references/scope.md) before inspecting the change.
+  Stay read-only: do not edit files or run checks with side effects.
 - Inspect the target, current repository state, effective requirements,
-  contracts and existing user changes before editing.
-- Trace changed code against [effective architectural guarantees](../engflow-design/references/design-core.md#preserve-architectural-guarantees). Check who owns state, where consequential decisions are made, and where invariants are enforced—even if public signatures and tests still pass. Treat illustrative names, layouts and skeletons as guidance, not obligations.
+  contracts and existing user changes before editing. Load
+  [execution craft](references/execution-core.md) when calibrating to an
+  unfamiliar area, debugging non-trivial failures, designing verification
+  checks, or after two failed fix attempts on the same failure.
+- Trace changed code against
+  [effective architectural guarantees](../engflow-design/references/design-core.md#preserve-architectural-guarantees).
+  Check who owns state, where consequential decisions are made, and where
+  invariants are enforced—even if public signatures and tests still pass.
+  Treat illustrative names, layouts and skeletons as guidance, not obligations.
 - Deliver the agreed behavior with routine implementation decisions made
   locally. Decompose near-term work only as needed; do not create a duplicate
-  task or progress system.
-- Run proportionate tests, integration and regression checks. Review the
-  change and integrated result using the [review method](references/review-core.md)
-  and [Git scope guidance](references/scope.md); report independent review only
-  if an actual separate reviewer returned evidence.
-- For substantial or resumed work, use
+  task or progress system. Never weaken assertions, skip checks or mask
+  failures to turn tests green.
+- For implementation, run proportionate authorized tests, integration and
+  regression checks. Load the same review and scope methods to review the
+  change and integrated result before reporting completion.
+- Report independent review only if an actual separate reviewer returned evidence.
+- For substantial, multi-milestone or resumed work, load
   [continuity guidance](references/continuity.md) to reconcile checkpoints,
   current source, outstanding operations and test freshness.
 - When the implementation requires a consequential change to an effective

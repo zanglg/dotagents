@@ -16,5 +16,7 @@ Examples:
 - "Revise the affected milestones after the design changed."
 
 Plan owns intended delivery structure. Implement owns observed progress and
-evidence. Use the [execution-plan outline](assets/execution-plan.md) when useful;
-a separate [task outline](assets/tasks.md) is optional.
+evidence. Load [planning craft](references/planning-core.md) for risk-first
+sequencing, contract-first decoupling and safe migrations; use the
+[execution-plan outline](assets/execution-plan.md) when useful and the
+[task outline](assets/tasks.md) only when justified.

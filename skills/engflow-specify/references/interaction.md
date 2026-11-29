@@ -135,8 +135,10 @@ provide prior finding IDs or neutral descriptions only as re-check targets, not
 as a preferred fix or expected verdict. Cosmetic edits do not require a full
 re-review. Findings still do not authorize edits or product decisions.
 
-If subagents are unavailable, perform an author self-check and label it as such;
-do not claim independent validation. A validation pass is evidence about the
+Claim independent validation only when a separate read-only reviewer actually
+returns a review result. Failed dispatches, timeouts or missing responses do not
+establish independent validation. If no reviewer result is available, perform an
+author self-check and label it as such. A validation pass is evidence about the
 reviewed scope, not user approval or proof of feasibility.
 
 ## Keep working context lightweight

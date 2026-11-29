@@ -97,6 +97,103 @@ class EngflowIntegrationContracts(unittest.TestCase):
                 with self.subTest(source=source, concept=concept):
                     self.assertRegex(content, re.compile(pattern, re.IGNORECASE))
 
+    def test_specify_validation_rules_have_single_authority(self):
+        spec_core = Path("skills/engflow-specify/references/specification-core.md")
+        interaction = (ROOT / "skills/engflow-specify/references/interaction.md").resolve()
+        anchors_linked = {
+            fragment
+            for target in markdown_link_targets(spec_core)
+            for dest, fragment in [resolve_local_target(spec_core, target)]
+            if dest == interaction and fragment
+        }
+        self.assertIn("independent-validation-and-revision-re-check", anchors_linked)
+
+    def test_read_only_delegation_is_shared_without_duplicate_context(self):
+        assess_skill = Path("skills/engflow-refactor-assess/SKILL.md")
+        delegation = (ROOT / "skills/engflow-research/references/delegation.md").resolve()
+        linked = {
+            resolve_local_target(assess_skill, target)[0]
+            for target in markdown_link_targets(assess_skill)
+        }
+        self.assertIn(delegation, linked)
+        self.assertFalse((ROOT / "skills/engflow-refactor-assess/references/context.md").exists())
+
+    def test_implement_craft_and_review_integrity_contracts(self):
+        impl_skill = Path("skills/engflow-implement/SKILL.md")
+        linked = {
+            resolve_local_target(impl_skill, target)[0]
+            for target in markdown_link_targets(impl_skill)
+        }
+        self.assertIn((ROOT / "skills/engflow-implement/references/execution-core.md").resolve(), linked)
+        self.assertIn((ROOT / "skills/engflow-implement/references/review-core.md").resolve(), linked)
+        self.assertIn((ROOT / "skills/engflow-implement/references/scope.md").resolve(), linked)
+
+        exec_core = read("skills/engflow-implement/references/execution-core.md")
+        for concept, pattern in {
+            "repo calibration": r"\brepository(?:'s)?\s+(?:conventions|live\s+contracts)\b",
+            "root-cause debugging": r"\broot-cause\s+debugging\b",
+            "circuit breaker": r"\bcircuit\s+breaker\b",
+            "verification integrity": r"\bverification\s+integrity\b",
+            "no assertion weakening": r"\bweaken\s+assertions\b",
+        }.items():
+            with self.subTest(file="execution-core.md", concept=concept):
+                self.assertRegex(exec_core, re.compile(pattern, re.IGNORECASE))
+
+        review_core = read("skills/engflow-implement/references/review-core.md")
+        for concept, pattern in {
+            "anti-gaming": r"\bverification\s+integrity\b",
+            "neutral brief": r"\btarget\s+and\s+baseline\b",
+            "perspective split": r"\bdefect\s+perspective\b",
+        }.items():
+            with self.subTest(file="review-core.md", concept=concept):
+                self.assertRegex(review_core, re.compile(pattern, re.IGNORECASE))
+
+    def test_plan_and_design_engineering_depth_contracts(self):
+        plan_skill = Path("skills/engflow-plan/SKILL.md")
+        plan_core_path = (ROOT / "skills/engflow-plan/references/planning-core.md").resolve()
+        linked = {
+            resolve_local_target(plan_skill, target)[0]
+            for target in markdown_link_targets(plan_skill)
+        }
+        self.assertIn(plan_core_path, linked)
+
+        plan_core = read("skills/engflow-plan/references/planning-core.md")
+        for concept, pattern in {
+            "risk-first": r"\brisk-first\b",
+            "contract-first": r"\bcontract-first\b",
+            "rollback": r"\brollback\b",
+        }.items():
+            with self.subTest(file="planning-core.md", concept=concept):
+                self.assertRegex(plan_core, re.compile(pattern, re.IGNORECASE))
+
+        design_core = read("skills/engflow-design/references/design-core.md")
+        for concept, pattern in {
+            "blast radius": r"\bblast\s+radius\b",
+            "compatibility": r"\bcompatibility\s+and\s+evolution\b",
+            "retirement": r"\bretirement\b",
+        }.items():
+            with self.subTest(file="design-core.md", concept=concept):
+                self.assertRegex(design_core, re.compile(pattern, re.IGNORECASE))
+
+    def test_engflow_entrypoints_stay_concise_and_wrapped(self):
+        for skill_md in sorted((ROOT / "skills").glob("engflow-*/SKILL.md")):
+            text = skill_md.read_text(encoding="utf-8")
+            lines = text.splitlines()
+            words = len(text.split())
+            rel = skill_md.relative_to(ROOT)
+            with self.subTest(skill=str(rel)):
+                self.assertLessEqual(len(lines), 75, f"{rel} has {len(lines)} lines (max 75)")
+                self.assertLessEqual(words, 550, f"{rel} has {words} words (max 550)")
+                for idx, line in enumerate(lines, 1):
+                    # Allow long Markdown links or frontmatter metadata lines.
+                    if "](" in line or line.startswith("description:"):
+                        continue
+                    self.assertLessEqual(
+                        len(line),
+                        110,
+                        f"{rel}:{idx} has an unwrapped prose line ({len(line)} chars)",
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()

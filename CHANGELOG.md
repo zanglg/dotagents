@@ -8,6 +8,26 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Upgrade Engflow engineering craft and remove reference duplication:
+  - Add `engflow-implement/references/execution-core.md` covering live repo
+    calibration, root-cause debugging, a two-attempt failure circuit breaker
+    with evidence-based recovery, verification integrity (anti-tautology
+    testing, no assertion weakening), and milestone re-anchoring/isolated
+    parallel boundaries.
+  - Strengthen `engflow-implement/references/review-core.md` with anti-gaming
+    verification and coverage checks, a structured neutral reviewer brief and
+    optional perspective-split independent review for high-risk changes.
+  - Clarify review-only scope and early review-method loading in
+    `engflow-implement/SKILL.md`.
+  - Add `engflow-plan/references/planning-core.md` for risk-first sequencing,
+    contract-first decoupling and backward-compatible migration/rollback plans,
+    and expand `engflow-design/references/design-core.md` with failure/blast-radius,
+    evolution and legacy-retirement guidance.
+  - Consolidate duplicate Specify validation rules under `interaction.md`,
+    share `engflow-research/references/delegation.md` with Refactor Assess
+    (removing duplicate `context.md`), sharpen reference loading triggers,
+    preserve independent validation result requirements, and add structural
+    entrypoint-budget and craft contract tests.
 - Add Design close-call examples for who can settle a question and what changes
   when a decision is reopened. Ask Design to show which changes would break an
   architectural decision, Plan to expose milestone dependencies and integrated

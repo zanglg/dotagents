@@ -20,7 +20,9 @@ earlier Skill calls are optional.
   use existing code, requirements, design and actual delivery records. For
   each milestone, name its outcome, how to check it and which earlier result
   it actually needs, so a reader can see what can run independently and what
-  would break if reordered.
+  would break if reordered. Load [planning craft](references/planning-core.md)
+  for multi-milestone delivery, high integration risk, migrations or
+  replanning.
 - Keep milestones as the default unit. Decompose nearby work only when tasks
   clarify dependencies or verification; leave distant work coarse.
 - Preserve stable IDs and one authoritative task record: inline tasks in
