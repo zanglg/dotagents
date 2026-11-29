@@ -126,6 +126,7 @@ class EngflowIntegrationContracts(unittest.TestCase):
         }
         self.assertIn((ROOT / "skills/engflow-implement/references/execution-core.md").resolve(), linked)
         self.assertIn((ROOT / "skills/engflow-implement/references/review-core.md").resolve(), linked)
+        self.assertIn((ROOT / "skills/engflow-implement/references/scope.md").resolve(), linked)
 
         exec_core = read("skills/engflow-implement/references/execution-core.md")
         for concept, pattern in {

@@ -10,6 +10,8 @@ no previous Skill invocation. Important unresolved design questions still need
 resolution; the absence of an optional document is not itself such a question.
 
 Examples:
+- "Review this branch against main. Report prioritized findings without
+  modifying files."
 - "Implement this plan, run the relevant tests and review the change."
 - "Implement this simple Spec directly using the project's existing patterns."
 - "Resume the work without disturbing my uncommitted changes."
