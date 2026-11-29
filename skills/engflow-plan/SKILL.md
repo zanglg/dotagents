@@ -10,50 +10,42 @@ disable-model-invocation: true
 
 ## Purpose
 
-Own **how work will be delivered**, not the solution's architecture or actual
-execution. Start from adequate context; separate Spec/Design artifacts or
-earlier Skill calls are optional.
+Own **how work will be delivered**: milestone sequencing, dependencies and
+verification checks, without choosing architecture or executing code. Start
+from available context; prior Spec or Design files are optional.
 
 ## Principles
 
-- Derive milestones from effective outcomes, dependencies and acceptance;
-  use existing code, requirements, design and actual delivery records. For
-  each milestone, name its outcome, how to check it and which earlier result
-  it actually needs, so a reader can see what can run independently and what
-  would break if reordered. Load [planning craft](references/planning-core.md)
-  for multi-milestone delivery, high integration risk, migrations or
-  replanning.
-- Keep milestones as the default unit. Decompose nearby work only when tasks
-  clarify dependencies or verification; leave distant work coarse.
-- Preserve stable IDs and one authoritative task record: inline tasks in
-  `plan.md` by default; use separate `tasks.md` only when justified and
-  authorized. Implement owns observed progress and evidence.
-- Resolve routine scheduling details. Keep work dependent on consequential
-  unknown design or intent decisions conditional, and plan how to resolve
-  them without inventing answers.
-- Replan only affected work and preserve valid execution evidence. Use the
+- Derive milestones from outcomes, real prerequisite edges and acceptance
+  using existing code and records. For each milestone, state its deliverable,
+  observable check and true dependencies so independent versus sequential work
+  is clear. Load [planning craft](references/planning-core.md) for
+  multi-milestone work, high integration risk, migrations or replanning.
+- Keep milestones as the default unit; break down near-term tasks only when
+  needed to clarify dependencies or checks, leaving distant milestones coarse.
+- Maintain one task source of truth: inline in `plan.md` by default, or a
+  separate `tasks.md` only when justified and authorized.
+- Settle routine scheduling locally. Keep work gated on open product or design
+  choices explicitly conditional rather than guessing their answers.
+- Replan only the affected dependency subgraph when inputs change, preserving
+  stable IDs and valid execution evidence. Use the
   [shared research method](../engflow-research/references/research-core.md)
-  for consequential source-evidence gaps.
+  for consequential source gaps.
 
 ## Boundaries
 
-Follow [feature records](../engflow-specify/references/feature-records.md);
-maintain only authorized planning sources, normally `plan.md`. Use the
-[plan outline](assets/execution-plan.md) and [task outline](assets/tasks.md)
-only if helpful. Previews stay in conversation.
+Follow [feature records](../engflow-specify/references/feature-records.md) and
+maintain only authorized planning files (normally `plan.md`), keeping previews
+conversational and using the [plan outline](assets/execution-plan.md) or
+[task outline](assets/tasks.md) only when helpful.
 
-Do not make consequential architecture decisions, change requirements,
-implement code, run mutating checks, publish tasks or assume that saving a
-plan grants execution approval. Silence, acknowledgment, or a generic request
-to continue does not approve a material change to scope, delivery approach or
-commitments. Continue within existing authorization; keep affected work
-conditional or ask for explicit approval of the specific change. Approval of
-a plan change does not itself authorize execution. Do not invoke other Skills
-automatically.
+Do not invent requirements, settle consequential architecture, edit production
+code, run mutating checks or invoke other Skills. Saving a plan does not
+authorize execution, and silence or generic continuation does not approve
+material changes to scope, delivery strategy or commitments.
 
 ## Completion
 
-Provide a feasible next delivery route, real dependencies, acceptance checks,
-and clear conditional or blocked work. Show how completing the milestones
-establishes integrated acceptance. Report the plan path or preview,
-unresolved decisions and execution/approval limits; do not invent progress.
+Present a practical delivery route with real dependencies, milestone and
+integrated acceptance checks, and any conditional or blocked items, reporting
+the saved path (if written) and open decisions concisely.

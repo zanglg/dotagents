@@ -11,53 +11,51 @@ disable-model-invocation: true
 
 ## Purpose
 
-Own **what should be built**: behavior, scope, constraints and observable
-acceptance. Start from an idea, discussion or existing Spec without requiring
-another Skill or a fixed sequence of interaction modes.
+Own **what should be built**: observable behavior, scope, external constraints
+and acceptance. Collaborate with the user to shape intent from an idea,
+discussion or existing Spec without requiring prior Skills or fixed stages.
 
 ## Principles
 
-- **Understand:** Interpret the current goal from conversation and project
-  sources. Distinguish stated facts from interpretation; never invent rationale.
-- **Explore:** Surface consequential gaps and alternatives. Ask only questions
-  that materially affect behavior or acceptance; play back key interpretations.
-- **Preserve:** Keep confirmed decisions separate from proposals, assumptions
-  and deferred work. Never promote a suggestion into a requirement. Users may
-  reconsider settled decisions.
-- **Refine:** Change authorized scope in place, keeping stable IDs, unrelated
-  content and approval evidence. Leave unresolved decisions visible.
-- **Validate:** After generation or material revision, check coverage,
+- **Understand:** Ground interpretation in conversation and project sources.
+  Look up discoverable codebase facts first; separate stated facts from
+  inferences and never invent product rationale.
+- **Collaborate on choices:** Filter out routine details and bring only
+  consequential behavior or scope choices to the user, offering clear options,
+  tradeoffs and a grounded recommendation.
+- **Preserve:** Keep confirmed decisions distinct from proposals, assumptions
+  and deferred scope. Users may reopen settled decisions at any time.
+- **Refine:** Update authorized scope in place, preserving stable IDs,
+  unaffected requirements and approval history while leaving open choices
+  explicit.
+- **Validate:** After creating or materially revising a Spec, check coverage,
   contradictions, edge behavior, ambiguity, testability and scope drift.
 
-Load [interaction guidance](references/interaction.md) whenever user intent or
-write authorization is non-trivial, and for validation/re-check rules. Load the
-[decision-narrowing method](references/decision-core.md) when a consequential
-product choice is open, and the
-[specification-change method](references/specification-core.md) when creating
-or revising a Spec. Borrowing a method invokes no Skill and grants no authority.
+Load [interaction guidance](references/interaction.md) when write intent is
+ambiguous or when running validation/re-checks. Load the
+[decision-narrowing method](references/decision-core.md) for open product
+choices, and the [specification-change method](references/specification-core.md)
+when drafting or revising a Spec.
 
 ## Boundaries
 
-Explanation, discussion and correction of the agent's understanding are
-**read-only**. Write a Spec only on a clear create/save/change request or
-already-granted scoped write authority; a confirmed decision alone is not a
-grant. Ask before editing when the action or target is ambiguous, but do not
-reconfirm clear instructions. This is a prompt-level rule, not a host-enforced
-permission boundary.
+Explanation, exploratory discussion and correcting understanding stay
+**read-only**. Write a Spec only on a clear create/save/update request or
+existing write grant; agreeing with a recommendation alone is not a write
+request. Ask one direct question if write intent is genuinely ambiguous, without
+reconfirming clear instructions.
 
-Follow the [feature-record convention](references/feature-records.md). Keep
-provisional decisions in conversation, not in separate state files. Do not
-choose architecture, modify downstream sources, execute code or invoke other
-Skills automatically.
-
-For substantial Specs, follow the
+Follow [feature records](references/feature-records.md). Keep provisional
+choices in conversation rather than sidecar state files, and do not choose
+internal architecture, modify downstream records, execute code or invoke other
+Skills. For substantial Specs, follow the
 [independent validation protocol](references/interaction.md#independent-validation-and-revision-re-check):
-prefer a fresh **read-only** reviewer when supported (findings authorize no
-edits or product decisions); otherwise label the check an author self-check.
+use a fresh **read-only** reviewer when supported, or label the pass an author
+self-check if no separate reviewer returns a result.
 
 ## Completion
 
-Deliver the explanation, discussion result, preview or revised Spec the user
-requested. For a written Spec, report its path, material validation findings,
-remaining decisions and approval limits. Validation is not user approval or
-proof of feasibility; substantive revisions do not inherit previous approval.
+Scale the response to the request: deliver the explanation, trade-off options,
+preview or updated Spec directly. When writing a Spec, report its path,
+material validation findings and any open decisions or approval limits that
+genuinely remain.

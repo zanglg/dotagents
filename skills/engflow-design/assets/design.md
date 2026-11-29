@@ -1,66 +1,45 @@
-# <Feature> — Technical Design
+---
+status: draft
+---
 
-Status: Draft. This document records the technical approach; it does not
-authorize implementation. Keep it proportional and omit sections that add no
-value.
+# <Feature> - Technical Design
 
-## Objective and context
+<!-- Default location: specs/NNN-short-name/design.md.
+Keep proportional to the problem; omit sections that add no value. -->
+
+## Objective and Context
 
 - Problem and intended outcome:
 - Effective requirements and acceptance (link Spec when available):
 - Relevant existing architecture, contracts and constraints:
 
-## Proposed solution
+## Proposed Solution
 
-Describe the chosen approach and why it fits. Include only the components,
+Describe the chosen approach and why it fits, covering only the components,
 responsibilities, data, interfaces and flows that matter.
 
-## Important details
+## Key Contracts and Details
 
-Add subsections only where useful, for example:
+Include only subsections that carry real weight (such as state ownership,
+interfaces/compatibility, concurrency, invariants, failure/recovery or
+migration/retirement).
 
-- Data structures and ownership
-- Interfaces and compatibility
-- State transitions and concurrency
-- Invariants and consistency
-- Failure, recovery and resource lifecycle
-- Performance, security and operations
+## Deep Dives (Optional)
 
-## Deep dives (optional)
-
-Use a focused Topic when a consequential question needs alternatives or evidence.
-
-### <Question or Topic>
+### <Consequential Question or Topic>
 
 - Context and constraints:
 - Options and trade-offs:
-- Recommendation or decision:
-- Decision source/status and reason for any revision:
+- Decision or recommendation (with provenance):
 - Evidence and remaining uncertainty:
-- Consequences for the design:
 
-## Implementation blueprint (optional)
+## Implementation Blueprint (Optional)
 
-Only when it reduces material implementation drift, add a diagram, important
-interfaces/invariants or a short illustrative code skeleton. Label effective
-**binding contracts**, **illustrative structure** and **open proposals**, with
-the decision source for consequential contracts. Do not require exact file/class
-layout or write production code.
+Include only when needed to prevent material implementation drift. Distinguish
+**binding contracts** (ownership, interfaces, invariants) from **illustrative
+structure** (example names, layouts or skeletons) and **open proposals**.
 
-## Verification
+## Verification and Open Risks
 
-Describe the important behaviors, boundaries and failure cases that must be
-checked. Do not present planned checks as completed evidence.
-
-## Open questions and limitations
-
-Record only unresolved issues that affect the solution or its readiness.
-
----
-
-Keep one current design. Preserve the provenance of consequential decisions and
-revise only what new direction or evidence affects. Do not maintain separate
-decision maps, open-decision lists, synchronization matrices or history tables
-unless the project has a demonstrated need for them.
-An implementation-ready design may be reopened to reflect user technical direction.
-Keep proposals distinct from effective decisions and identify affected downstream work.
+List critical behaviors, failure boundaries and invariants to verify, plus any
+unresolved questions affecting readiness.

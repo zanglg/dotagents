@@ -1,16 +1,12 @@
-# <Feature> — Task Record (Optional)
+# <Feature> - Task Record (Optional)
 
-Use this file only when a separate task list provides clear value, such as
-coordinated contributors, substantial task volume or independent task tracking.
-Otherwise keep tasks inline in `plan.md`.
-
-When present, this is the single source for detailed Task definitions and
-Task-level execution state. `plan.md` retains milestone and feature-level status.
+<!-- Use only when separate task tracking adds clear value over inline tasks in
+plan.md. When present, this is the sole detailed task record while plan.md
+retains milestone and feature checkpoints. -->
 
 | ID | Milestone | Deliverable | Dependencies | Completion check | Status / evidence |
 | --- | --- | --- | --- | --- | --- |
 | T001 | M1 | <Work> | <Prerequisites> | <Observable result> | Not started |
 
-Preserve useful IDs, user content and actual evidence when revising. Distinguish
-planned, implemented and verified work. Task completion does not by itself prove
-milestone or feature acceptance.
+Preserve stable IDs, user content and observed verification evidence when
+revising, keeping planned, implemented and verified states distinct.

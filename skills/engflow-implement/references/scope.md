@@ -1,40 +1,25 @@
 # Git change scope
 
-Choose the comparison from intent, not a universal diff command. Pin available
-references to commit IDs and state included/excluded work. Do not alter repository
-state to obtain a review surface.
+Match the diff surface to the user's intent, pin references to commit SHAs, and
+state what local work is included or excluded without altering repository state.
 
-## Working changes
-- Unstaged tracked changes: `git diff`.
-- Staged changes: `git diff --cached`.
-- All current tracked changes against HEAD: `git diff HEAD`.
-- Untracked files appear in none of those diffs. Inspect `git status --short` and
-  relevant files when included in the request; do not stage them to create a diff
-  or read unrelated secrets/private files.
-- For staged review, read index content, such as `git show :path/to/file`, not a
-  potentially different working copy. Disclose unresolved conflicts.
+## Working tree versus committed snapshots
 
-## Commits, branches and PRs
+- Distinguish unstaged, staged and full `HEAD` working changes. When reviewing
+  staged changes specifically, inspect index content (`git show :path`) rather
+  than a potentially diverged working file, and disclose unresolved conflicts.
+- Include untracked files from `git status --short` when in scope, reading them
+  directly rather than staging them just to manufacture a diff; skip unrelated
+  secrets or private local files.
+- For branch or PR changes, prefer merge-base comparison (`git diff <base>...<head>`)
+  over tip-to-tip diffing, clarify merge-parent ambiguity on merge commits, and
+  keep local uncommitted edits separate unless explicitly requested.
+- Use read-only access for remote refs; never `git fetch`, post comments or
+  merge as a side effect of review.
 
-For a commit, compare its intended parent; clarify merge-parent ambiguity when
-material. A requested before/after comparison compares those snapshots directly.
+## Moving targets and evidence freshness
 
-For a branch's or PR's contributed changes, a merge-base comparison is often
-appropriate: `git diff <base>...<head>`. This differs from comparing tips.
-Record the interpretation and inspect target snapshots, not an unrelated checkout.
-
-Committed comparisons exclude local staged/unstaged/untracked changes. Include
-them only when requested and identify their separate scope. An empty committed
-diff does not mean a dirty working tree has no changes.
-
-Use authorized read-only access for remote content. Do not fetch into the repository,
-post comments or approve/merge as part of review. Missing snapshots/context are
-limitations, not permission to substitute another revision.
-
-## Moving targets
-Pause edits in coordinated implementation; otherwise identify the inspected state
-and recheck material locations before reporting. Qualify stale or incomplete
-coverage. An unchanged HEAD does not prove working-file equality.
-
-Existing test results apply only to their actual source state and conditions.
-Distinguish observed results, suggested checks and inferred risks.
+Pause edits while reviewing an active implementation, or record the exact
+snapshot inspected and recheck touched lines before reporting. Tie test results
+strictly to the source tree and conditions they actually ran against -- a
+passing check on `HEAD` does not cover subsequent working-tree edits.

@@ -8,6 +8,25 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Streamline Engflow around a human-collaborative control plane and autonomous
+  execution plane while removing defensive prompt boilerplate:
+  - Clarify in `docs/engflow/README.md` and core `SKILL.md` entrypoints that
+    Specify and Design collaborate with the user on consequential behavior and
+    architecture choices, whereas Implement completes coding, verification,
+    code review and in-scope fixes end-to-end autonomously unless blocked by a
+    binding-contract conflict, design gap or separate external permission gate.
+  - Keep runtime permission boundaries in `SKILL.md` entrypoints, document the
+    group-level reference-borrowing model in `docs/engflow/README.md`, and keep
+    stage record ownership in `engflow-specify/references/feature-records.md`,
+    removing repeated permission preambles across `references/*.md` and
+    duplicate ownership tables in `design-core.md` and `continuity.md`.
+  - Condense elementary Git and intent-classification tutorials in `scope.md`
+    and `interaction.md`, add a behavioral-versus-implementation calibration
+    example in `specification-core.md`, simplify live-process and single-writer
+    guidance in `continuity.md`, `engflow-handoff/references/method.md` and
+    `experiment-core.md`, and make `Completion` reporting and stage templates
+    (`design.md`, `execution-plan.md`, `tasks.md`) proportional without generic
+    disclaimer boilerplate.
 - Upgrade Engflow engineering craft and remove reference duplication:
   - Add `engflow-implement/references/execution-core.md` covering live repo
     calibration, root-cause debugging, a two-attempt failure circuit breaker

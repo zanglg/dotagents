@@ -1,69 +1,50 @@
 # Specification change
 
-Make the smallest **complete change in meaning**. Optimize for preserving
-unaffected requirements, not for editing the fewest lines. For a new Spec,
-derive only the needed scope, behavior, constraints and observable acceptance
-from effective intent.
+Make the smallest **complete change in meaning**, preserving unaffected
+requirements, stable IDs and approval history rather than minimizing raw diff
+lines. Use [interaction guidance](interaction.md) and
+[Specify boundaries](../SKILL.md#boundaries) to confirm write authority before
+editing.
 
 ## Resolve what matters
 
-Establish the intended behavior and baseline from the user request, decisions
-and effective sources. Keep requirements, preferences, external constraints,
-assumptions and deferred behavior distinct. Preserve the source and authority
-of effective decisions and constraints. State exclusions and deferred work
-explicitly so a reviewer can spot a later change in scope.
+Establish intended behavior and explicit exclusions from the request, settled
+decisions and project sources:
 
-- If what the **current system does** is material and unclear, apply the
-  [source-investigation method](../../engflow-research/references/research-core.md).
-  Source evidence describes its actual target and is not a product decision.
-  Distinguish observed behavior from promised behavior: what the system does
-  today is not a requirement until the user confirms it.
-- If a consequential choice about what the system **should do** is unresolved,
-  apply the [decision-narrowing method](decision-core.md):
-  ask the user in the current conversation, then continue from the answer.
-- If target feasibility still depends on a runtime result, state the limitation
-  and a discriminating check. Do not run it as part of Specify, or write an
-  unsupported claim as fact.
+- If **current system behavior** is unclear and material, inspect code using
+  the [source-investigation method](../../engflow-research/references/research-core.md);
+  observed behavior becomes a requirement only when confirmed.
+- If **desired product behavior** has an open consequential choice, narrow it
+  with the [decision-narrowing method](decision-core.md).
+- If feasibility hinges on an unrun runtime check, state the uncertainty and
+  discriminating check without running it inside Specify, rather than asserting
+  an unverified guarantee.
 
-Reassess only the affected scope as evidence or decisions arrive. Proceed with
-independent requirements when useful. If an unresolved choice prevents a
-coherent revision, leave the affected requirement unchanged and explain the
-blocker; record open items only within an authorized update or preview.
+## Calibration: observable contract versus implementation lock-in
 
-## Establish authorized change intent
+Specify **what** must hold for users and callers, leaving internal mechanisms to
+Design unless the user mandates an external constraint:
 
-Follow [interaction guidance](interaction.md) to classify the user's current
-intent and [Specify authority boundaries](../SKILL.md#boundaries) to apply the
-write-permission rule. This method defines how to make an authorized Spec change;
-it does not independently grant permission.
-
-Once the change is authorized, update the smallest complete set of affected
-requirements and acceptance criteria using the method below.
+- **Good (behavioral and testable):** "Scheduled reminders fire within 10s of
+  their target timestamp, survive service restarts, and deliver at most once per
+  reminder ID when retried."
+- **Bad (premature implementation lock-in):** "Store reminders in a Redis sorted
+  set polled every 5s by a background worker thread."
 
 ## Change behavior and acceptance together
 
-Trace the intended change through related requirements, constraints, scope and
-observable acceptance. Update affected statements in the authorized Spec and
-remove superseded language rather than leaving contradictions. Keep requirement
-IDs stable and preserve approval history; a material change does not inherit
-approval. Identify downstream records that need synchronization without editing
-or duplicating them.
-
-For example, excluding an older board from the current delivery may change a
-scope statement and its acceptance matrix without changing the driver design
-or the project's overall board support policy.
+Trace each revision across dependent requirements, constraints, delivery scope
+and acceptance criteria, removing superseded wording so contradictions do not
+linger. For example, dropping an older hardware board from current scope updates
+both the scope exclusion and the acceptance matrix without rewriting overall
+driver architecture. Identify downstream Design or Plan files that need
+reconciliation without editing them inside Specify.
 
 ## Check the result against the intent
 
-Verify that changed and dependent requirements cover confirmed decisions,
-avoid contradictions, and make important normal and failure behavior testable.
-Tie each finding to the affected requirement or acceptance statement.
-
-For substantial changes or substantive revisions, apply
+Verify that revised and dependent requirements cover confirmed decisions, avoid
+contradictions and make normal and failure paths observable. For substantial
+Specs or substantive revisions, follow
 [independent validation and revision re-check](interaction.md#independent-validation-and-revision-re-check)
-for reviewer inputs, triage by ownership, targeted re-checks and honest
-self-check disclosure.
-
-Stop when the scoped change is coherent and observable acceptance is defined,
-or state exactly what is blocked. Validation does not grant approval, access
-or evidence that a target meets its requirements.
+for neutral reviewer briefs, ownership-based triage, targeted re-checks and
+honest self-check disclosure.
