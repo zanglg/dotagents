@@ -8,35 +8,29 @@ disable-model-invocation: true
 
 ## Purpose
 
-Enable a new session to continue from essential context without duplicating
-recoverable records. Standalone and non-Engflow tasks are supported; a
-status question or context pressure alone does not invoke Handoff.
+Transfer or resume essential unpersisted session context without duplicating
+accessible project records.
 
 ## Principles
 
-- Identify the next objective, stopping point and reliable source links.
-  Preserve only context not safely recoverable from existing records.
-- Distinguish decisions from proposals, observed results from guesses, and
-  pending approval or source updates from completed actions.
-- For outstanding operations, preserve handles, environment, observed liveness,
-  scope, possible effects and the next safe check. A timeout does not prove
-  termination; uncertain effects block conflicting writes and blind retries.
-- On resume, reconcile the handoff with current sources and permissions before
-  taking a next step. A handoff is not approval or proof of current state.
-- Follow the [handoff method](references/method.md) for saving, naming,
-  resumption, outstanding-operation safety and optional outline.
+- Capture the next objective, stopping point and read-first source links,
+  preserving only context not already recorded in the repository.
+- Keep settled decisions, open proposals, verified observations and pending
+  approvals or source updates distinct.
+- Record any live background operations (handle, scope, last observed status
+  and uncertain side effects) and reconcile live repository state and
+  permissions before acting on resume, following the
+  [handoff method](references/method.md).
 
 ## Boundaries
 
-When preparing or inspecting a handoff, do not modify referenced project
-state, take ownership of operations, commit or publish. On resume, after
-reconciling current state and permissions, continue only the next requested
-and authorized action. Commits and publication require separate authorization.
-Do not invoke other Skills. Redact secrets and sensitive paths. Preview
-requests write nothing.
+Preparing, previewing or inspecting a handoff leaves project files and running
+processes untouched (redact secrets and sensitive paths). On resume, execute
+only the next requested and authorized step without invoking other Skills or
+performing unauthorized commits/pushes.
 
 ## Completion
 
-Return a usable handoff or save it at the authorized destination (temporary
-Markdown by default), with its path, first safe action and known limits.
-If saving fails, return content in conversation and do not claim persistence.
+Return the handoff in conversation or save it to the authorized destination
+(OS temporary storage by default, reporting the path and first safe action, or
+falling back to conversation output if saving fails).

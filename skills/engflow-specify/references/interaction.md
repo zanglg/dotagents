@@ -1,150 +1,71 @@
 # Specify interaction guidance
 
-These examples illustrate intent judgment. They are not a command syntax or a
-questionnaire to apply mechanically. Interpret each message in its conversation
-and project context. This is the authoritative reference for user-intent
-classification examples; `SKILL.md` remains authoritative for write permissions
-and scope boundaries.
+Judge user intent from conversation and project context rather than keyword
+triggers. `SKILL.md` governs write boundaries; these patterns calibrate
+ambiguous transitions between exploration and persistence.
 
-## Understand what the user wants now
+## Read-only exploration versus authorized Spec updates
 
-A user may be asking about a requirement, exploring whether it should change,
-correcting the agent's interpretation, or requesting an actual Spec update.
-Do not classify by keywords alone.
+- **Explain, explore or correct understanding (read-only):** Questions about an
+  existing requirement ("What does REQ-012 mean?"), tentative ideas ("Maybe we
+  should allow custom roles"), or corrections ("Users can export only their own
+  data") stay strictly conversational. When explaining a requirement, separate
+  what the Spec explicitly states, what logically follows and what remains
+  undefined; label inferred rationale as inference.
+- **Apply a requested change (scoped write):** Clear instructions ("Add Google
+  OAuth as a secondary login and update the Spec", or following a discussion
+  with "Let's use custom roles; update the Spec") authorize updating the
+  affected requirements and acceptance directly without redundant confirmation.
+  Ask "Do you want to explore this first, or should I update the Spec?" only
+  when file-write intent is genuinely unclear.
 
-When the distinction is unclear and would affect file writes, ask one direct
-question such as: "Do you want to explore this first, or should I apply the
-change to the Spec?" Do not ask this when the user's instruction is already clear.
+## Subtle intent boundaries
 
-## Explain an existing requirement
+- **Reopening settled decisions:** When a user reconsiders an earlier choice,
+  explore behavioral and acceptance impacts without demanding proof that the
+  prior choice was wrong. Keep the new direction as a proposal until adopted,
+  and write it only when a Spec update is requested or already authorized.
+- **Confirmed requirement with a separate coding gate:** "Tabs must restore
+  after restart; update the Spec, but wait before coding" confirms and persists
+  the requirement now while keeping implementation gated. Do not label an
+  agreed requirement speculative merely because coding comes later.
+- **Confirmed-and-deferred versus rejected:** Scope confirmed for a future
+  delivery ("We want split panes later, not in this release") is recorded as
+  deferred with any revisit condition, excluded from current acceptance, and
+  kept distinct from rejected ideas or unconfirmed agent suggestions.
 
-User: "What does REQ-012 mean?"
+## Ask high-leverage questions
 
-Explain the requirement in plain language, describe its observable consequences,
-and give a concrete example. State separately:
-- What the Spec explicitly requires.
-- What follows from that requirement.
-- What the Spec does not define.
-
-If the source does not explain why a decision was made, say so. Any likely
-rationale must be labeled as an inference, not presented as project history.
-Do not edit the Spec.
-
-## Discuss a possible change
-
-User: "I think this permission model is too restrictive. Maybe we should allow
-custom roles."
-
-Explore the concern, affected users and tradeoffs. Explain what custom roles
-would change and what decisions remain open. A recommendation is not a decision.
-Do not edit the Spec while the user is exploring.
-
-If the user later says "Let's use custom roles; update the Spec", treat that as
-a clear change request. Resolve only consequential missing details, update the
-affected requirements and acceptance, then validate the revision.
-
-## Correct the agent's understanding
-
-User: "That's not what I meant. Users can export only their own data."
-
-Restate the corrected meaning and check whether it resolves the misunderstanding.
-Do not treat a correction as a request to write unless the user also asks to
-update the Spec or the task already grants that authority.
-
-## Add, revise or remove a requirement
-
-User: "Add Google OAuth as a secondary login method and update the Spec."
-
-Inspect the existing authentication requirements and related acceptance.
-If the request is sufficiently clear, apply it directly. Preserve existing IDs
-and unrelated content. If account binding or recovery behavior is material but
-unspecified, ask a focused question or keep the unresolved point explicit rather
-than inventing a product decision.
-
-User: "Maybe we should add Google OAuth."
-
-In an exploratory discussion, treat this as a proposal. Discuss the option and
-its implications; do not assume it is a formal change request.
-
-A direct request to add or remove a requirement authorizes that scoped Spec
-change. It does not authorize unrelated redesign, implementation, or changes
-to Design and Plan.
-
-## Reopen a settled decision
-
-The user previously chose automatic restoration but now wants to consider an
-explicit restore action. Explore the changed preference and its effects on
-behavior and acceptance. Do not demand proof that the earlier choice was wrong.
-Preserve unaffected decisions. Until the user adopts a replacement, keep the
-new option as a proposal; after agreement, apply it only when the user requests
-the Spec update or existing authority clearly covers it.
-
-## Confirmed requirement versus implementation authority
-
-User: "Tabs must restore after restart; update the Spec, but wait for my review
-before coding."
-
-The requirement can be confirmed and written to the Spec. The coding gate remains
-separate. Do not call the requirement speculative because implementation is
-deferred. Clarify only consequential behavior, such as which tab state must
-persist. A Spec update does not authorize coding.
-
-## Confirmed but deferred versus rejected
-
-The user confirms split panes are needed later, but excludes them from this
-delivery. Record the requirement as confirmed and deferred, including the
-supplied reason or revisit condition when useful. It is not current acceptance,
-but it is not rejected. If deferral is only the agent's recommendation, label
-it as a proposal until the user agrees.
-
-## Ask useful questions
-
-Ask only about information that can materially change behavior, scope, constraints
-or acceptance. Prefer one consequential question at a time when the answer
-determines what to ask next. Explain why it matters, offer a small set of
-meaningful options when helpful, and give a recommendation with its tradeoff
-when there is a sound basis. Do not make the user answer every conceivable edge
-case or repeat information already available.
+Inspect accessible project sources before asking the user. Ask only questions
+that materially change behavior, scope, constraints or acceptance, preferring
+one prerequisite question at a time when later questions depend on the answer.
+State why the choice matters and pair concise options with a recommended
+default and tradeoff whenever evidence supports one.
 
 ## Independent validation and revision re-check
 
-For substantial Specs, use a fresh read-only reviewer when the host supports
-subagents. Keep the review input bounded to the effective requirements and
-decisions, applicable constraints, current Spec, and sources directly affected
-by the requested scope. Do not prime the reviewer with the author's preferred
-interpretation, tentative discussion, unaccepted proposals or a desired verdict.
-Include only enough scope context to identify what is being reviewed.
+For substantial Specs, dispatch a fresh read-only reviewer when the host
+supports subagents. Bound the brief to effective requirements/decisions,
+constraints, the current Spec and directly affected sources; never seed the
+author's preferred interpretation, tentative proposals or desired verdict.
 
-Ask the reviewer to identify evidence-backed coverage gaps, contradictions,
-ambiguity, missing important edge behavior, weak testability and scope drift.
-The reviewer may inspect the supplied sources and report findings, but must not
-edit files, decide unresolved product intent, promote proposals to requirements,
-or treat its recommendations as user approval.
+The reviewer checks for coverage gaps, contradictions, ambiguity, missing
+consequential edge behavior, weak testability and scope drift without editing
+files or deciding open product intent. Triage returned findings by owner:
+- Fix factual or traceable consistency defects from authoritative sources when
+  Spec writes are authorized (validation findings alone do not grant write
+  permission).
+- Bring consequential product-intent choices to the user with a recommendation
+  and impact.
+- Drop unsupported or purely cosmetic suggestions.
 
-Triage findings by ownership:
-- Resolve factual or traceable consistency issues from authoritative sources.
-- Present consequential product-intent choices to the user with a recommendation
-  and impact; the reviewer cannot choose on the user's behalf.
-- Keep unsupported or low-impact suggestions out of the effective Spec.
-
-After a substantive Spec revision, run a targeted read-only re-check of the
-changed requirements and their affected dependencies. Verify that prior
-material findings are resolved and that the revision introduced no new conflict,
-ambiguity or coverage regression. A fresh reviewer is preferred when available;
-provide prior finding IDs or neutral descriptions only as re-check targets, not
-as a preferred fix or expected verdict. Cosmetic edits do not require a full
-re-review. Findings still do not authorize edits or product decisions.
+After substantive Spec edits, run a targeted read-only re-check of changed
+requirements and affected dependencies (preferring a fresh reviewer with
+neutral target pointers) to confirm prior findings are resolved without new
+contradictions. Cosmetic edits need no re-review.
 
 Claim independent validation only when a separate read-only reviewer actually
-returns a review result. Failed dispatches, timeouts or missing responses do not
-establish independent validation. If no reviewer result is available, perform an
-author self-check and label it as such. A validation pass is evidence about the
-reviewed scope, not user approval or proof of feasibility.
-
-## Keep working context lightweight
-
-Do not create a separate YAML decision ledger, interview record or other state
-file. Keep provisional decisions in the active conversation. When a requested
-Spec update makes it useful, persist confirmed decisions, deferred scope,
-assumptions and open questions in the relevant Spec sections. Keep proposals
-distinct from effective requirements.
+returns a review result. Failed dispatches, timeouts or missing responses do
+not establish independent validation; when no reviewer result returns, perform
+an author self-check and label it honestly. Keep provisional discussion in
+conversation rather than sidecar YAML ledgers.

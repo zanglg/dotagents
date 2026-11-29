@@ -11,31 +11,30 @@ disable-model-invocation: true
 
 ## Purpose
 
-Answer a technical question using defensible evidence. Start independently
-from an adequate request without a mandatory artifact or prior Skill call.
+Answer a concrete technical question from defensible source evidence without
+requiring prior Skills or stage artifacts.
 
 ## Principles
 
-- Read and apply the
-  [shared investigation method](references/research-core.md); inspect actual
-  versions, source paths, contracts, counterevidence and uncertainty.
-- Investigate only as deeply as needed. Distinguish observed facts, reasoning,
-  proposals and unknowns; static inspection is not runtime verification.
-- Use bounded read-only helpers only when beneficial and according to
-  [delegation guidance](references/delegation.md); verify material conclusions.
-- Return findings in conversation or to an explicitly authorized caller.
-  Save reports only on a clear request, following the
-  [research record convention](references/records.md).
+- Apply the [shared investigation method](references/research-core.md): inspect
+  actual code paths, versions, specifications and counterevidence rather than
+  relying on general assumptions.
+- Match depth to the question, separating observed facts, reasoned conclusions,
+  proposals and open unknowns; static inspection is not runtime verification.
+- Delegate bounded sub-questions only when fresh context or parallelism helps,
+  following [delegation guidance](references/delegation.md) and verifying
+  consequential claims yourself.
+- Return findings directly in conversation unless saving is explicitly
+  requested under the [research record convention](references/records.md).
 
 ## Boundaries
 
-Research is source-only: do not change code/configuration, run tests, builds,
-benchmarks, instruments or PoCs, or grant execution to helpers. Results are
-advisory, not design approval or implementation permission. No implicit Skill
-invocation, branch changes, commits or publication.
+Strictly source-only: do not modify code or configuration, execute tests,
+builds, benchmarks or probes, invoke other Skills, or perform Git/branch
+mutations.
 
 ## Completion
 
-Report conclusions with traceable evidence, counterevidence, version/scope and
-important limitations. If saving was requested, report the actual path; do not
-claim missing evidence was verified.
+Deliver conclusions backed by traceable file/line evidence, material
+counterevidence, version/scope context and any real access or runtime limits
+(plus the saved path if requested).

@@ -1,22 +1,16 @@
 # Shared feature records
 
-Apply this convention when selecting, reading or writing feature records. It is
-shared by Engflow capabilities, not a separate stage or a grant of write authority.
-
-Each capability can start from an adequate request and available sources. Depend
-on the information needed for the work, not prior Skill calls or a complete set of
-documents. Existing decisions and project-required records remain binding. Default
-paths specify where needed artifacts belong; they do not require all artifacts.
+Authoritative convention for selecting, organizing and updating Engflow feature
+records across capabilities.
 
 ## Select and reuse
 
-Use the explicit feature path/ID or established conversation target first. For an
-unspecified continuation, verify `Current feature` in `specs/README.md` (or the
-project equivalent). Ask if the target remains ambiguous; never select by newest
-directory, highest number or branch alone. Reading a dependency or a concurrent
-change to the index does not redirect an already scoped session.
+Resolve the target from the explicit path/ID or active conversation scope first.
+For an unspecified continuation, check `Current feature` in `specs/README.md`
+(or the project equivalent); ask if still ambiguous rather than guessing from
+the newest directory, highest number or current Git branch.
 
-Honor supplied paths and existing project conventions. Otherwise use:
+Honor existing project paths and conventions. Otherwise use:
 
 ```text
 specs/
@@ -28,47 +22,35 @@ specs/
     tasks.md       # optional
 ```
 
-Reuse the same feature across sessions. For authorized new features, allocate the
-next number above existing directories and retained index identities, starting at
-`001` with at least three digits. Do not fill gaps or renumber features. Recheck
-collisions before writing and preserve existing content and stable IDs.
+Create only requested, authorized documents; never add empty placeholders for
+unused stages. Reuse the same feature directory across sessions. Allocate new feature
+numbers above existing directories and retained index identities starting at
+`001` (three digits minimum), without filling gaps or renumbering. Previews and
+read-only requests create no files, reserve no numbers and leave `specs/README.md`
+unchanged. When authorized creation or selection updates navigation, keep
+`Current feature` in the index; recording deferred work does not switch focus.
 
 ## Ownership and persistence
 
-- Specify maintains `spec.md`: behavior, scope, constraints and acceptance.
-- Design maintains `design.md`: technical approach, decisions and supporting evidence.
-- Plan maintains `plan.md`: milestones, dependencies and intended task definitions.
-- Implement records observed execution and feature/milestone acceptance in `plan.md`.
-- Tasks stay inline in `plan.md` by default. When justified and authorized,
-  `tasks.md` is the sole detailed task definition/status/evidence record; `plan.md`
-  links to it. Moving tasks requires authority for both records and preserves
-  IDs and evidence, replacing the old live list with references.
+- **Specify (`spec.md`):** behavior, scope, external constraints and observable
+  acceptance. Discussion, explanation or agreement on a choice does not authorize
+  a file write without a clear create/update request or existing write grant.
+- **Design (`design.md`):** technical approach, binding contracts, rationale and
+  supporting evidence.
+- **Plan (`plan.md`):** delivery milestones, dependencies and intended tasks.
+- **Implement (`plan.md` / code):** working code, observed execution checkpoints
+  and milestone/feature verification results.
+- **Task detail:** inline in `plan.md` by default. Use `tasks.md` only when task
+  volume or multi-contributor tracking justifies it; when present, `tasks.md` is
+  the sole detailed task record and `plan.md` links to it.
 
-Save only requested artifacts within their actual write authority. For Specify,
-discussion, explanation, a newly confirmed decision or a conversational pause
-does not itself authorize writing a Spec. A clear scoped create/update request
-or existing explicit write grant does; clarify ambiguous action intent first.
-Other Skills preserve their own write and execution gates.
+## Existing records and revisions
 
-Create only needed documents, not placeholders. Preview and read-only work
-create no files, allocate no numbers and change no navigation. Report paths
-and persistence limits.
+Existing combined documents remain valid: read and update their effective
+requirement, design or planning sections in place without splitting files to
+match the default layout.
 
-When authorized feature creation or selection permits navigation writes, maintain
-the feature link and `Current feature` in the same resolved index. Adding future
-or deferred work does not switch the current feature. The index holds navigation,
-not progress, approval or execution permission.
-
-## Existing records and changes
-
-Existing combined documents remain valid: identify their effective requirement,
-design and planning sections and reference them as the corresponding inputs.
-Do not split or duplicate them merely to match the default layout. Missing
-substantive requirements or design contracts still need resolution; a filename
-alone neither establishes nor invalidates readiness.
-
-Keep proposals distinct from effective decisions. Material revisions do not
-inherit prior approval. Record accepted changes awaiting source updates with
-their supplied decision evidence, affected paths and next action. Update only
-authorized sources; report downstream work that remains pending. Documentation,
-implementation and verification are separate outcomes.
+Keep proposals distinct from accepted decisions, and preserve stable requirement
+and task IDs. Material revisions do not inherit prior approval. Update only
+sources within current write authority and note any downstream records that need
+reconciliation.

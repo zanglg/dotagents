@@ -11,34 +11,30 @@ disable-model-invocation: true
 
 ## Purpose
 
-Decide whether existing code has worthwhile behavior-preserving refactoring
-opportunities. This is not a patch review or automatic implementation task.
+Evaluate whether existing code warrants behavior-preserving refactoring based on
+demonstrated maintenance burden and risk.
 
 ## Principles
 
-- Inspect the requested code and relevant consumers, contracts and actual
-  maintenance burden; extend scope only for consequential uncertainty.
-- Recommend the smallest coherent improvement whose net maintenance benefit
-  outweighs added indirection, migration cost and regression risk.
-- Treat smells and metrics as investigation cues, not findings. Style
-  preferences alone do not justify a refactor; no change may be best.
-- Consider external consumers and dynamic use; absent local references
-  do not prove a symbol is unused.
-- Ground findings in source evidence and distinguish projected benefits from
-  observed results. Load [judgment examples](references/judgment.md) for
-  borderline refactors, and
-  [read-only delegation](../engflow-research/references/delegation.md) if
-  delegating a bounded read-only sub-question.
+- Inspect target code alongside callers, contracts and real maintenance pain,
+  recommending only changes whose net benefit outweighs indirection, migration
+  cost and regression risk.
+- Treat code smells and size metrics as cues rather than automatic defects;
+  recommending no change is valid when existing code is clear enough.
+- Account for external callers and dynamic dispatch -- absent local references
+  alone do not prove dead code.
+- Ground proposals in source evidence, using
+  [judgment examples](references/judgment.md) for close calls and
+  [read-only delegation](../engflow-research/references/delegation.md) when
+  parallel source lookup helps.
 
 ## Boundaries
 
-Explicit-request, **read-only** assessment. Do not create reports or scratch
-files, modify sources, run mutating tests or experiments, initiate changes,
-invoke another Skill or imply independent review occurred without a reviewer.
-Recommendations do not authorize Design, Plan or Implement changes.
+Strictly **read-only**: do not edit sources, write report/scratch files, run
+mutating checks or invoke other Skills.
 
 ## Completion
 
-Report only supported, prioritized findings: location, demonstrated burden,
-proposal, expected benefit, material risks and suggested checks. State
-coverage limits and say explicitly when no worthwhile refactor is justified.
+Report supported, prioritized recommendations (location, concrete burden,
+minimal change, expected benefit, compatibility risks and verification checks)
+and coverage limits, or state clearly that no refactor is justified.

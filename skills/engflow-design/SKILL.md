@@ -11,54 +11,43 @@ disable-model-invocation: true
 
 ## Purpose
 
-Own **how the solution should work**, including technical contracts and
-rationale. Start with an adequate request and available evidence; a prior Spec
-or Skill invocation is not required. A focused question need not trigger a
-whole-feature redesign.
+Own **how the solution should work**: architecture, binding technical contracts
+and rationale. Collaborate with the user on consequential technical tradeoffs
+from a clear request and available sources without requiring prior stage files.
 
 ## Principles
 
-- Ground the approach in effective behavior, code, existing contracts and
-  technical constraints; distinguish sources, assumptions and proposals.
-- Prefer the simplest coherent solution. Detail components, interfaces, flows,
-  invariants, failures and verification only to the depth the problem needs.
-- Choose routine, reversible details independently. Involve the user when a
-  choice is consequential, evidence is insufficient, or they reopen an earlier
-  design. Preferences guide choices; constraints bind them; neither proves
+- Ground the design in effective requirements, live code, existing contracts
+  and constraints, keeping observed facts, assumptions and open proposals
+  distinct.
+- Prefer the simplest coherent solution, detailing components, interfaces,
+  flows, invariants and failure paths only as deeply as the problem warrants.
+- Decide routine, reversible internal structure autonomously. Bring
+  consequential architecture tradeoffs, public contract changes or reopened
+  decisions to the user with concrete options, tradeoffs and a recommendation.
+  Preferences guide selection and constraints bind it; neither proves
   feasibility.
-- Preserve sound decisions outside the affected area. Do not replace an
-  effective decision with a proposal without agreement.
-- When material implementation drift is likely, provide an optional blueprint of
-  key interfaces, boundaries, flows or illustrative code skeletons. Separate
-  effective binding design contracts from examples and unresolved decisions;
+- When implementation drift is a material risk, include a concise blueprint and
   [trace architectural guarantees](references/design-core.md#preserve-architectural-guarantees)
-  through ownership, responsibility and invariant enforcement. Do not prescribe
-  routine file or class structure.
-- Load the [design method](references/design-core.md) when settling
-  non-trivial tradeoffs, reopening decisions, defining binding guarantees or
-  designing failure/migration boundaries; load
-  [evidence guidance](references/investigation.md) when source gaps or runtime
-  premises affect the choice.
+  across state ownership, responsibility boundaries and invariant enforcement,
+  separating **binding contracts** from **illustrative structure**.
+- Load the [design method](references/design-core.md) for non-trivial
+  tradeoffs, reopened decisions, binding guarantees or failure/migration
+  boundaries; load [evidence guidance](references/investigation.md) when source
+  gaps or runtime premises affect the choice.
 
 ## Boundaries
 
-Apply the [feature-record convention](../engflow-specify/references/feature-records.md).
-Maintain only authorized Design material (normally `design.md`); previews stay
-conversational. Reuse the shared research method for source-evidence gaps; a
-bounded experiment needs its own execution authority. Reading a method does not
-invoke another Skill or grant new permissions.
-
-Do not invent product requirements, redefine acceptance, assign delivery tasks,
-create production source files or run unauthorized experiments. Design may
-include illustrative code in `design.md`; actual scaffolding is Implement's
-responsibility unless separately authorized. Plan owns delivery;
-Implement owns code and observed evidence.
+Follow [feature records](../engflow-specify/references/feature-records.md),
+maintaining authorized Design material (normally `design.md`) while keeping
+previews conversational. Do not invent product requirements, assign delivery
+tasks, write production source files, run unauthorized experiments or invoke
+other Skills. Illustrative snippets belong in `design.md`; production code and
+verification belong to Implement.
 
 ## Completion
 
-Deliver a proportional, implementable approach with rationale, important
-contracts, alternatives, assumptions, verification needs and remaining risks.
-A reader should be able to tell which future changes would break an
-architectural decision and which details may vary.
-Report the file path or preview and affected downstream work. Do not claim
-implementation, verification or permanent design approval.
+Scale delivery to the question: present an implementable approach with
+rationale, binding contracts versus flexible details, key tradeoffs,
+verification focus and any real open risks, plus the saved path (if written)
+and affected downstream records.

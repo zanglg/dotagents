@@ -118,6 +118,26 @@ class EngflowIntegrationContracts(unittest.TestCase):
         self.assertIn(delegation, linked)
         self.assertFalse((ROOT / "skills/engflow-refactor-assess/references/context.md").exists())
 
+    def test_stage_record_ownership_has_single_authority(self):
+        feature_records = (ROOT / "skills/engflow-specify/references/feature-records.md").resolve()
+        for rel in [
+            "skills/engflow-specify/SKILL.md",
+            "skills/engflow-design/SKILL.md",
+            "skills/engflow-plan/SKILL.md",
+            "skills/engflow-implement/SKILL.md",
+            "skills/engflow-implement/references/continuity.md",
+        ]:
+            source = Path(rel)
+            linked = {
+                resolve_local_target(source, target)[0]
+                for target in markdown_link_targets(source)
+            }
+            with self.subTest(source=rel):
+                self.assertIn(feature_records, linked)
+
+        self.assertNotRegex(read("skills/engflow-design/references/design-core.md"), r"(?m)^## Authority\s*$")
+        self.assertNotRegex(read("skills/engflow-implement/references/continuity.md"), r"(?m)^## Ownership\s*$")
+
     def test_implement_craft_and_review_integrity_contracts(self):
         impl_skill = Path("skills/engflow-implement/SKILL.md")
         linked = {

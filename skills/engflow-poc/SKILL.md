@@ -11,33 +11,30 @@ disable-model-invocation: true
 
 ## Purpose
 
-Answer a consequential technical uncertainty using the smallest adequate
-experiment. Prior Skills and stage documents are not required.
+Test a consequential technical premise with the smallest discriminating
+experiment when execution is authorized.
 
 ## Principles
 
-- Before execution, read and follow the
-  [shared experiment method](references/experiment-core.md). Establish the
-  premise, discriminating observations, safe scope and execution authority.
-- Run only authorized probes; distinguish supporting, refuting and
-  inconclusive evidence, actual results and hypothesized outcomes.
-- Record source, environment, commands, inputs, failures, side effects,
-  outstanding operations and limitations needed for reproducibility.
-- Return findings to the caller or conversation. Save a durable report only
-  when explicitly requested, following the [record convention](references/records.md).
-- Workers start or resume read-only until the coordinator gives a fresh,
-  exclusive write grant. Do not create a competing writer or assume a returned
-  worker has stopped.
+- Follow the [shared experiment method](references/experiment-core.md): define
+  the premise, discriminating observations, budget and permitted scope before
+  running.
+- Separate supporting, refuting and inconclusive evidence, and distinguish
+  harness failures from premise refutation.
+- Record commands, inputs, environment, relevant failed trials and side effects
+  needed for reproducibility, keeping mutating runs single-writer.
+- Return findings in conversation by default; write a durable report only on an
+  explicit save request under the [record convention](references/records.md).
 
 ## Boundaries
 
-A design, plan, read-only or save-results request is not experiment execution
-permission. Temporary files may be necessary within authorized experiments,
-but this is not permission to write permanent reports or production code.
-Do not invoke other Skills, implement changes, commit, publish or manage branches.
+Design, plan, read-only or report-save requests do not authorize running
+probes. Temporary files needed for an authorized experiment do not grant
+permission to edit production code, write unsolicited reports, invoke other
+Skills or mutate Git/branch state.
 
 ## Completion
 
-Report evidence, conclusion and confidence limits, executed operations,
-remaining effects, retained paths and what still needs verification. Do not
-claim that a successful probe establishes production readiness.
+Report the observed results, premise verdict and confidence bounds, executed
+commands, any retained paths or side effects, and what remains unverified for
+production use.
