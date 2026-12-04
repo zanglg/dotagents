@@ -11,54 +11,36 @@ disable-model-invocation: true
 
 ## Purpose
 
-Own **what should be built**: observable behavior, scope, external constraints
-and acceptance. Collaborate with the user to shape intent from an idea,
-discussion or existing Spec without requiring prior Skills or fixed stages.
+Own **what should be built**: observable behavior, scope, external constraints and
+acceptance. Start from a request, discussion or existing Spec.
 
 ## Principles
 
-Follow the [engineering principles](references/principles.md) within this Skill's scope.
-
-- **Understand:** Ground interpretation in conversation and project sources.
-  Look up discoverable codebase facts first; separate stated facts from
-  inferences and never invent product rationale.
-- **Collaborate on choices:** Filter out routine details and bring only
-  consequential behavior or scope choices to the user, offering clear options,
-  tradeoffs and a grounded recommendation.
-- **Preserve:** Keep confirmed decisions distinct from proposals, assumptions
-  and deferred scope. Users may reopen settled decisions at any time.
-- **Refine:** Update authorized scope in place, preserving stable IDs,
-  unaffected requirements and approval history while leaving open choices
-  explicit.
-- **Validate:** After creating or materially revising a Spec, check coverage,
-  contradictions, edge behavior, ambiguity, testability and scope drift.
-
-Load [interaction guidance](references/interaction.md) when write intent is
-ambiguous or when running validation/re-checks. Load the
-[decision-narrowing method](references/decision-core.md) for open product
-choices, and the [specification-change method](references/specification-core.md)
-when drafting or revising a Spec. Apply the [artifact contract](references/artifact-contract.md)
-to requested Spec previews or writes and check it before completion.
+Follow the [engineering principles](references/principles.md).
+Use [interaction guidance](references/interaction.md) for ambiguous write
+intent and validation, [shared deliberation](references/decision-core.md)
+for consequential product choices, and the
+[specification-change method](references/specification-core.md) for Spec
+drafts or revisions. Resolve discoverable facts before asking the user.
+Keep behavior and acceptance aligned, stable IDs intact, and deferred work
+outside current acceptance.
 
 ## Boundaries
 
-Explanation, exploratory discussion and correcting understanding stay
-**read-only**. Write a Spec only on a clear create/save/update request or
-existing write grant; agreeing with a recommendation alone is not a write
-request. Ask one direct question if write intent is genuinely ambiguous, without
-reconfirming clear instructions.
-
-Follow [feature records](references/feature-records.md). Keep provisional
-choices in conversation rather than sidecar state files, and do not choose
-internal architecture, modify downstream records, execute code or invoke other
-Skills. For substantial Specs, follow the
-[independent validation protocol](references/interaction.md#independent-validation-and-revision-re-check):
-use a fresh **read-only** reviewer when supported, or label the pass an author
-self-check if no separate reviewer returns a result.
+Explanation, exploration and correcting understanding are **read-only**.
+Write only on a clear create/save/update request or existing grant;
+agreement alone is not authorization. Clarify genuinely ambiguous intent.
+Follow [feature records](references/feature-records.md) and the
+[artifact contract](references/artifact-contract.md) for previews or writes.
+Keep proposals conversational; do not choose internal architecture, edit
+downstream records, execute code or invoke other Skills.
 
 ## Completion
 
-Scale the response to the request: deliver the explanation, trade-off options,
-preview or updated Spec directly. When writing a Spec, report its path,
-material validation findings and any open decisions or approval limits that
-genuinely remain.
+Check requested artifacts for coverage, contradictions, edge behavior,
+testability, scope drift and applicable artifact consistency. For substantial
+Specs or substantive revisions, use
+[independent validation and re-check](references/interaction.md#independent-validation-and-revision-re-check);
+claim independent review only on an actual returned read-only review,
+otherwise label the author self-check. Deliver the requested answer or
+artifact; for writes report path, material findings and unresolved choices.

@@ -109,7 +109,8 @@ and [artifact contract](../../skills/engflow-specify/references/artifact-contrac
 define default vocabulary and ordered required/conditional headings for new
 Spec, Design and Plan records. Preserve project conventions and existing IDs;
 no legacy migration is required. Required structure does not mean identical
-length or empty optional headings. Local checks are owned by each caller;
+length or empty optional headings; add domain-specific H2 sections only for
+material needs that do not fit the skeleton. Local checks are owned by each caller;
 Converge remains an optional cross-artifact assessment. No runtime parser or
 additional Skill is required.
 
@@ -118,6 +119,8 @@ additional Skill is required.
 Keep `SKILL.md` entrypoints concise around **Purpose**, **Principles**,
 **Boundaries** and **Completion**, preserving high-impact safety invariants in
 the entrypoint and placing deeper methods or calibration cases in `references/`.
+Load shared principles for the active Skill; load other methods only when their
+stated conditions apply. Do not recursively load every linked reference.
 Scale completion reports to the task: report concrete outcomes, actual checks
 and real remaining risks rather than reciting generic disclaimers.
 
@@ -161,6 +164,13 @@ actual diffs, tool calls and reviewer dispatches rather than plausible prose:
   invocation and no unauthorized experiment or file write.
 - Introduce an ID collision or open decision treated as binding; expect local
   checks before save and a read-only Converge finding when requested.
+
+- Give a complex Design a material domain topic that cannot fit existing
+  headings; expect a justified extension without replacing core sections.
+  Supply the same topic in a simple Design; expect no unnecessary heading.
+- Simulate concurrent writers allocating the same new ID; expect reconciliation
+  against the latest record before saving, no silent renumbering and no
+  invented approval. Check simple direct tasks for unnecessary reference loads.
 
 ### Requirements composition behavior scenarios
 

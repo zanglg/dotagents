@@ -9,11 +9,13 @@ project conventions and legacy records; no automatic migration or splitting.
 ## Structural rules
 
 - Required H2 headings appear in order; conditional H2 headings appear only
-  when their condition holds, at their listed position. No arbitrary H2
-  additions; use H3 or lower for necessary domain detail.
+  when their condition holds, at their listed position. Prefer H3 or lower
+  for domain detail; add H2 only for a material domain need that does not
+  fit the existing sections, without replacing or reordering core headings.
 - Use the corresponding template for new records. Remove placeholders and
   unused conditional sections; never fabricate information to fill a section.
-  State material unknowns in required sections.
+  State material unknowns in required sections. Keep each current requirement
+  traceable to observable acceptance; reuse exact upstream IDs where applicable.
 - Cite effective upstream records rather than duplicating them. Standalone
   records may state directly supplied context; do not create missing inputs.
 - Do not add routine Revision History, Changelog, per-edit version tables or

@@ -55,8 +55,11 @@ Follow [feature records](feature-records.md) for feature identity.
 Never renumber for display, reuse retired identities for unrelated entities,
 or encode mutable state in IDs. Preserve legacy IDs; use existing project
 conventions for new records. Report unresolved collisions or aliases rather
-than guessing. Coordinate allocation among concurrent writers. Read-only
-discussion and previews reserve no IDs. Question and decision IDs are optional
+than guessing. Use one authorized writer per record by default. If concurrent
+writers are needed, reconcile against the latest effective record before
+assigning or saving IDs; resolve collisions with the owning writer, not by
+renumbering established entities. Read-only discussion and previews reserve
+no IDs. Question and decision IDs are optional
 for independently referenced durable items; do not create a separate ledger.
 
 Check changed records and direct references for canonical terminology, ID

@@ -8,6 +8,10 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Condense core Engflow entrypoints around capability and authority boundaries,
+  load methods by need, permit justified domain headings, and clarify lightweight
+  ID collision handling without new stages or runtime dependencies.
+
 - Standardize new Engflow Spec, Design and Plan artifacts through a shared
   terminology, identity and structure contract with required and conditional
   sections, local checks and optional cross-artifact assessment. Preserve
