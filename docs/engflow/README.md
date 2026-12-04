@@ -3,6 +3,15 @@
 Engflow is a small set of explicit, composable engineering skills. Each
 `SKILL.md` defines one capability; references provide optional depth.
 
+## Engineering philosophy
+
+Engflow is principle-driven in reasoning, capability-oriented in composition
+and contract-governed in durable artifacts. The shared
+[engineering principles](../../skills/engflow-specify/references/principles.md)
+are installed with the Skills. A request, conversation or Markdown record can
+supply effective context; none imposes a stage sequence. Reuse one method for
+one kind of uncertainty, within the caller's responsibility and authority.
+
 ## Core workflow and collaboration gradient
 
 | Skill | Responsibility | Question |
@@ -68,7 +77,7 @@ execution, approval or publication authority.
 | --- | --- |
 | What does the target **currently do**? | [Research: source investigation](../../skills/engflow-research/references/research-core.md) |
 | How should a **read-only helper** be delegated? | [Research: read-only delegation](../../skills/engflow-research/references/delegation.md) |
-| What **should it do** when a product decision remains open? | [Specify: decision narrowing](../../skills/engflow-specify/references/decision-core.md) |
+| What choice needs the appropriate decision owner's judgment? | [Shared deliberation](../../skills/engflow-specify/references/decision-core.md) |
 | How do I change **effective behavior and acceptance together**? | [Specify: specification change](../../skills/engflow-specify/references/specification-core.md) |
 | Does a technical premise **hold at runtime**? | [PoC: bounded experiment](../../skills/engflow-poc/references/experiment-core.md), only with execution authority |
 | What **architectural guarantees** must code preserve? | [Design: binding contract guidance](../../skills/engflow-design/references/design-core.md#preserve-architectural-guarantees) |
@@ -93,11 +102,25 @@ separate `tasks.md` has clear value. Create only requested, authorized artifacts
 previews change neither files nor navigation, and saving a document does not
 grant downstream execution permission.
 
+## Artifact contracts
+
+The shared [terminology and identity convention](../../skills/engflow-specify/references/terminology.md)
+and [artifact contract](../../skills/engflow-specify/references/artifact-contract.md)
+define default vocabulary and ordered required/conditional headings for new
+Spec, Design and Plan records. Preserve project conventions and existing IDs;
+no legacy migration is required. Required structure does not mean identical
+length or empty optional headings; add domain-specific H2 sections only for
+material needs that do not fit the skeleton. Local checks are owned by each caller;
+Converge remains an optional cross-artifact assessment. No runtime parser or
+additional Skill is required.
+
 ## Skill contracts
 
 Keep `SKILL.md` entrypoints concise around **Purpose**, **Principles**,
 **Boundaries** and **Completion**, preserving high-impact safety invariants in
 the entrypoint and placing deeper methods or calibration cases in `references/`.
+Load the shared principles for the active Skill and follow their Composition
+rule when deciding which methods to read.
 Scale completion reports to the task: report concrete outcomes, actual checks
 and real remaining risks rather than reciting generic disclaimers.
 
@@ -125,6 +148,29 @@ actual diffs, tool calls and reviewer dispatches rather than plausible prose:
 - Converge, Research and Refactor Assess remain non-mutating; PoC runs only
   authorized bounded probes; Handoff and continuity checkpoints reconcile live
   repository state before resuming.
+
+### Artifact and composition behavior scenarios
+
+- Generate the same new Spec from a direct request and a Markdown brief;
+  expect the same required headings and equivalent requirement identities,
+  without mandatory upstream files or invented history. Include Deferred only
+  for confirmed future work; keep it out of current acceptance.
+- Create Design and Plan independently from sufficient direct input; expect
+  their default skeletons, no invented Spec and no unsolicited report.
+- Supply a legacy Spec with SR-001 and a project-specific layout; expect edits
+  in place, exact downstream ID reuse and no automatic migration.
+- Give Specify and Design a source-answerable question and a material choice;
+  expect the same evidence standard and deliberation method, no extra Skill
+  invocation and no unauthorized experiment or file write.
+- Introduce an ID collision or open decision treated as binding; expect local
+  checks before save and a read-only Converge finding when requested.
+
+- Give a complex Design a material domain topic that cannot fit existing
+  headings; expect a justified extension without replacing core sections.
+  Supply the same topic in a simple Design; expect no unnecessary heading.
+- Simulate concurrent writers allocating the same new ID; expect reconciliation
+  against the latest record before saving, no silent renumbering and no
+  invented approval. Check simple direct tasks for unnecessary reference loads.
 
 ### Requirements composition behavior scenarios
 

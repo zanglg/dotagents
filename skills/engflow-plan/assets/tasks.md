@@ -6,7 +6,7 @@ retains milestone and feature checkpoints. -->
 
 | ID | Milestone | Deliverable | Dependencies | Completion check | Status / evidence |
 | --- | --- | --- | --- | --- | --- |
-| T001 | M1 | <Work> | <Prerequisites> | <Observable result> | Not started |
+| T-001 | M-001 | <Work> | <Prerequisites> | <Observable result> | Not started |
 
 Preserve stable IDs, user content and observed verification evidence when
 revising, keeping planned, implemented and verified states distinct.

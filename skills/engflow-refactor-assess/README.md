@@ -21,7 +21,8 @@ and needed verification. No worthwhile refactor is a valid result.
 ## Installation and collaboration
 
 Install all sibling `engflow-*` folders together, preserving references.
-Invoke explicitly; see the [group guide](../../docs/engflow/README.md) for composition.
+Invoke explicitly. See the [group guide on GitHub](https://github.com/zanglg/dotagents/blob/HEAD/docs/engflow/README.md)
+for composition.
 
 ## Validation and references
 

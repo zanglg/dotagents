@@ -11,43 +11,37 @@ disable-model-invocation: true
 
 ## Purpose
 
-Own **how the solution should work**: architecture, binding technical contracts
-and rationale. Collaborate with the user on consequential technical tradeoffs
-from a clear request and available sources without requiring prior stage files.
+Own **how the solution should work**: architecture, binding technical
+contracts and rationale. Start from sufficient direct input or existing records.
 
 ## Principles
 
-- Ground the design in effective requirements, live code, existing contracts
-  and constraints, keeping observed facts, assumptions and open proposals
-  distinct.
-- Prefer the simplest coherent solution, detailing components, interfaces,
-  flows, invariants and failure paths only as deeply as the problem warrants.
-- Decide routine, reversible internal structure autonomously. Bring
-  consequential architecture tradeoffs, public contract changes or reopened
-  decisions to the user with concrete options, tradeoffs and a recommendation.
-  Preferences guide selection and constraints bind it; neither proves
-  feasibility.
-- When implementation drift is a material risk, include a concise blueprint and
-  [trace architectural guarantees](references/design-core.md#preserve-architectural-guarantees)
-  across state ownership, responsibility boundaries and invariant enforcement,
-  separating **binding contracts** from **illustrative structure**.
-- Load the [design method](references/design-core.md) for non-trivial
-  tradeoffs, reopened decisions, binding guarantees or failure/migration
-  boundaries; load [evidence guidance](references/investigation.md) when source
-  gaps or runtime premises affect the choice.
+Follow the [engineering principles](../engflow-specify/references/principles.md).
+Ground the simplest sufficient solution in effective requirements and live code.
+Use [shared deliberation](../engflow-specify/references/decision-core.md)
+for consequential architecture or public contract choices, including reopened
+decisions. Settle routine details autonomously. Preference does not prove
+feasibility.
+Load the [design method](references/design-core.md) for non-trivial
+tradeoffs, reopened decisions, binding guarantees or failure/migration
+boundaries. Use
+[evidence guidance](references/investigation.md) for material source or runtime gaps.
+When drift matters, provide a concise blueprint and
+[trace architectural guarantees](references/design-core.md#preserve-architectural-guarantees)
+across ownership, responsibilities and invariants. Distinguish binding,
+illustrative and proposed details.
 
 ## Boundaries
 
-Follow [feature records](../engflow-specify/references/feature-records.md),
-maintaining authorized Design material (normally `design.md`) while keeping
-previews conversational. Do not invent product requirements, assign delivery
-tasks, write production source files, run unauthorized experiments or invoke
-other Skills. Illustrative snippets belong in `design.md`; production code and
-verification belong to Implement.
+Follow [feature records](../engflow-specify/references/feature-records.md)
+for selection, paths and ownership. Apply the
+[artifact contract](../engflow-specify/references/artifact-contract.md) for previews or writes.
+Keep previews conversational; write only authorized Design material.
+Do not invent requirements, assign tasks, edit production code, run
+unauthorized experiments or invoke other Skills.
 
 ## Completion
 
-Scale delivery to the question: present an implementable approach with
-rationale, binding contracts versus flexible details, key tradeoffs,
-verification focus and any real open risks, plus the saved path (if written)
-and affected downstream records.
+Check applicable artifact consistency before returning previews or completing
+writes. Deliver the solution, rationale, tradeoffs, verification focus and
+material risks; report saved path and affected downstream records if applicable.

@@ -25,6 +25,17 @@ exercised rather than surface status indicators:
 - Never treat planned checks, task checkboxes or a clean `git status` as proof
   of behavioral coverage.
 
+## Semantic and identity alignment
+
+Use the [artifact contract](../../engflow-specify/references/artifact-contract.md)
+and its terminology reference to assess applicable records. Identify actual
+concept aliases or changed meanings, identity collisions or drift, unresolved
+references, and open decisions treated as effective contracts. Distinguish
+legacy/project conventions from genuine inconsistencies. Flag structural
+nonconformance only where the contract applies and proportion severity to
+engineering impact; do not classify harmless prose variation as a defect.
+This assessment is optional and read-only, not a prerequisite for local checks.
+
 ## Assessment steps
 
 1. **Scope and authority:** Fix the feature target, revision, included local
