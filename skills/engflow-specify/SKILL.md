@@ -44,4 +44,5 @@ Specs or substantive revisions, use
 [independent validation and re-check](references/interaction.md#independent-validation-and-revision-re-check);
 claim independent review only on an actual returned read-only review,
 otherwise label the author self-check. Deliver the requested answer or
-artifact; for writes report path, material findings and unresolved choices.
+artifact. For writes report the path, material findings, unresolved choices
+and any outstanding approvals.

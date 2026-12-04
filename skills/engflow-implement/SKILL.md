@@ -19,7 +19,8 @@ Follow the [engineering principles](../engflow-specify/references/principles.md)
 For review-only work, load [review](references/review-core.md) and
 [Git scope](references/scope.md) before inspection; stay read-only, including
 checks with side effects (do not run them).
-Inspect live contracts, conventions and user changes before editing.
+Before editing, inspect the target, effective requirements, live contracts,
+repository conventions and existing user changes.
 Load [execution craft](references/execution-core.md) for unfamiliar code,
 non-trivial debugging, verification design or two failed fix attempts on the
 same failure.
@@ -44,14 +45,15 @@ Record observed progress in existing authorized plan or task records using
 the [artifact contract](../engflow-specify/references/artifact-contract.md).
 Do not expand scope, bypass gates, create unsolicited reports or invoke
 other Skills. A saved plan does not grant execution permission. Commits,
-pushes, branch operations,
-destructive or external actions require separate authorization.
+pushes, branch operations, and destructive or external actions require
+separate authorization.
 Escalate infeasible binding contracts, stalled investigation exposing a
 requirement/design gap, or separate authority needs; continue independent
 safe work.
 
 ## Completion
 
-Check changed records and direct references. Report delivered behavior,
-actual checks/results, review scope and mode, and material verification or
-approval limits. Claim independent review only on a returned separate review.
+Check changed records and direct references. Report delivered behavior or
+review findings, actual checks with commands and results where applicable,
+review scope and mode, and material verification or approval limits. Claim
+independent review only on a returned separate review.

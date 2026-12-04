@@ -18,6 +18,8 @@ supply intent. Recover sufficient context; never manufacture stage artifacts.
   work. Revise only what changed intent or evidence affects.
 - **Composition:** shared methods inherit the caller's scope and authority;
   reading a method neither invokes a Skill nor authorizes execution or reports.
+  Follow each method link only when the task meets its loading conditions,
+  including links inside references.
 - **Delivery:** think flexibly; represent durable work with the
   [artifact contract](artifact-contract.md). Keep conversation proportional.
 

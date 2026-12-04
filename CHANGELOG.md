@@ -8,6 +8,9 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Fixed
 
+- Align Design and Plan method triggers with their scope, apply selective
+  reference loading in installed Skills, and retain outstanding approvals and
+  verification evidence in completion reports.
 - Restore explicit Engflow implementation progress and layered verification
   obligations, same-failure and multi-milestone method triggers, and Specify
   authority-record selection in the concise entrypoints.

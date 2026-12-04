@@ -20,10 +20,11 @@ Follow the [engineering principles](../engflow-specify/references/principles.md)
 Ground the simplest sufficient solution in effective requirements and live code.
 Use [shared deliberation](../engflow-specify/references/decision-core.md)
 for consequential architecture or public contract choices, including reopened
-decisions; settle routine details
-autonomously. Preference does not prove feasibility.
+decisions. Settle routine details autonomously. Preference does not prove
+feasibility.
 Load the [design method](references/design-core.md) for non-trivial
-tradeoffs, guarantees or failure/migration boundaries; use
+tradeoffs, reopened decisions, binding guarantees or failure/migration
+boundaries. Use
 [evidence guidance](references/investigation.md) for material source or runtime gaps.
 When drift matters, provide a concise blueprint and
 [trace architectural guarantees](references/design-core.md#preserve-architectural-guarantees)
@@ -33,7 +34,8 @@ illustrative and proposed details.
 ## Boundaries
 
 Follow [feature records](../engflow-specify/references/feature-records.md)
-and the [artifact contract](../engflow-specify/references/artifact-contract.md).
+for selection, paths and ownership. Apply the
+[artifact contract](../engflow-specify/references/artifact-contract.md) for previews or writes.
 Keep previews conversational; write only authorized Design material.
 Do not invent requirements, assign tasks, edit production code, run
 unauthorized experiments or invoke other Skills.

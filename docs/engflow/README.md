@@ -119,8 +119,8 @@ additional Skill is required.
 Keep `SKILL.md` entrypoints concise around **Purpose**, **Principles**,
 **Boundaries** and **Completion**, preserving high-impact safety invariants in
 the entrypoint and placing deeper methods or calibration cases in `references/`.
-Load shared principles for the active Skill; load other methods only when their
-stated conditions apply. Do not recursively load every linked reference.
+Load the shared principles for the active Skill and follow their Composition
+rule when deciding which methods to read.
 Scale completion reports to the task: report concrete outcomes, actual checks
 and real remaining risks rather than reciting generic disclaimers.
 
