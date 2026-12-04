@@ -6,6 +6,8 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
 ### Fixed
 
 - Repair group guide links in standalone Engflow installations.
