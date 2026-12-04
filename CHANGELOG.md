@@ -6,6 +6,12 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ## [Unreleased]
 
+### Fixed
+
+- Restore explicit Engflow implementation progress and layered verification
+  obligations, same-failure and multi-milestone method triggers, and Specify
+  authority-record selection in the concise entrypoints.
+
 ### Changed
 
 - Condense core Engflow entrypoints around capability and authority boundaries,

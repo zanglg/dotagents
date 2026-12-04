@@ -30,7 +30,8 @@ outside current acceptance.
 Explanation, exploration and correcting understanding are **read-only**.
 Write only on a clear create/save/update request or existing grant;
 agreement alone is not authorization. Clarify genuinely ambiguous intent.
-Follow [feature records](references/feature-records.md) and the
+Follow [feature records](references/feature-records.md); resolve authoritative
+records before interpreting or changing an existing Spec. Apply the
 [artifact contract](references/artifact-contract.md) for previews or writes.
 Keep proposals conversational; do not choose internal architecture, edit
 downstream records, execute code or invoke other Skills.
