@@ -5,9 +5,13 @@ docs/engflow/README.md, not by these repository text checks.
 """
 
 import re
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from scripts.validate_skills import validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +41,14 @@ def resolve_local_target(source_path, target):
 
 
 class EngflowIntegrationContracts(unittest.TestCase):
+    def test_group_install_resolves_local_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            installed = Path(directory)
+            for skill in (ROOT / "skills").glob("engflow-*"):
+                shutil.copytree(skill, installed / "skills" / skill.name)
+            errors, _, _ = validate(installed)
+            self.assertEqual(errors, [])
+
     def test_specify_links_authoritative_interaction_and_methods(self):
         skill_path = Path("skills/engflow-specify/SKILL.md")
         skill_links = {

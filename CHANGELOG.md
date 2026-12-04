@@ -8,6 +8,7 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Fixed
 
+- Repair group guide links in standalone Engflow installations.
 - Align Design and Plan method triggers with their scope, apply selective
   reference loading in installed Skills, and retain outstanding approvals and
   verification evidence in completion reports.
