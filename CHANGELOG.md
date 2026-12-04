@@ -8,6 +8,14 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Standardize new Engflow Spec, Design and Plan artifacts through a shared
+  terminology, identity and structure contract with required and conditional
+  sections, local checks and optional cross-artifact assessment. Preserve
+  existing project conventions and identifiers without migration.
+- Make engineering principles, shared source investigation and deliberation
+  explicit across composable Skills; preserve direct-input workflows and
+  existing authority boundaries. No new runtime dependency or required stage.
+
 - Streamline Engflow around a human-collaborative control plane and autonomous
   execution plane while removing defensive prompt boilerplate:
   - Clarify in `docs/engflow/README.md` and core `SKILL.md` entrypoints that

@@ -15,6 +15,8 @@ from a clear request, Spec or plan without requiring optional stage files.
 
 ## Principles
 
+Follow the [engineering principles](../engflow-specify/references/principles.md) within this Skill's scope.
+
 - For review-only requests, load the [review method](references/review-core.md)
   and [Git scope guidance](references/scope.md) before inspecting the change.
   Stay read-only: do not edit files or run checks with side effects.
@@ -47,7 +49,8 @@ from a clear request, Spec or plan without requiring optional stage files.
 ## Boundaries
 
 Follow [feature records](../engflow-specify/references/feature-records.md),
-recording observed progress in `plan.md` (or the authorized task record) while
+recording observed progress in an existing authorized `plan.md` or task record
+using the [artifact contract](../engflow-specify/references/artifact-contract.md) while
 preserving existing user work without resetting, cleaning or stashing it. Do
 not expand requested scope, bypass explicit approval gates, write unsolicited
 reports or invoke other Skills. A saved plan alone is not execution permission,
@@ -60,6 +63,7 @@ running authorized probes (keeping helpers strictly read-only).
 
 ## Completion
 
+Check changed records and direct references against the artifact contract.
 Scale the report to the change: state delivered and verified behavior, actual
 commands and results, review target and mode, and any concrete unverified areas
 or pending approvals.

@@ -17,6 +17,8 @@ discussion or existing Spec without requiring prior Skills or fixed stages.
 
 ## Principles
 
+Follow the [engineering principles](references/principles.md) within this Skill's scope.
+
 - **Understand:** Ground interpretation in conversation and project sources.
   Look up discoverable codebase facts first; separate stated facts from
   inferences and never invent product rationale.
@@ -35,7 +37,8 @@ Load [interaction guidance](references/interaction.md) when write intent is
 ambiguous or when running validation/re-checks. Load the
 [decision-narrowing method](references/decision-core.md) for open product
 choices, and the [specification-change method](references/specification-core.md)
-when drafting or revising a Spec.
+when drafting or revising a Spec. Apply the [artifact contract](references/artifact-contract.md)
+to requested Spec previews or writes and check it before completion.
 
 ## Boundaries
 

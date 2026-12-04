@@ -16,6 +16,8 @@ requiring prior Skills or stage artifacts.
 
 ## Principles
 
+Follow the [engineering principles](../engflow-specify/references/principles.md) within this Skill's scope.
+
 - Apply the [shared investigation method](references/research-core.md): inspect
   actual code paths, versions, specifications and counterevidence rather than
   relying on general assumptions.

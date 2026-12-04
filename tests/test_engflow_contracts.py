@@ -195,6 +195,38 @@ class EngflowIntegrationContracts(unittest.TestCase):
             with self.subTest(file="design-core.md", concept=concept):
                 self.assertRegex(design_core, re.compile(pattern, re.IGNORECASE))
 
+    def test_shared_principles_and_artifact_contract(self):
+        base = ROOT / "skills/engflow-specify/references"
+        for skill in sorted((ROOT / "skills").glob("engflow-*/SKILL.md")):
+            rel = skill.relative_to(ROOT)
+            linked = {resolve_local_target(rel, target)[0]
+                      for target in markdown_link_targets(rel)}
+            self.assertIn(base / "principles.md", linked, str(rel))
+            if skill.parent.name in {
+                "engflow-specify", "engflow-design", "engflow-plan",
+                "engflow-implement", "engflow-converge",
+            }:
+                self.assertIn(base / "artifact-contract.md", linked, str(rel))
+
+    def test_artifact_templates_follow_contract_heading_order(self):
+        contract = read("skills/engflow-specify/references/artifact-contract.md")
+        templates = {
+            "Spec": "skills/engflow-specify/assets/spec.md",
+            "Design": "skills/engflow-design/assets/design.md",
+            "Plan": "skills/engflow-plan/assets/execution-plan.md",
+        }
+        for kind, path in templates.items():
+            section = contract.split(f"## {kind}\n", 1)[1].split("\n## ", 1)[0]
+            expected = re.findall(r"^\| ([^|]+?) \| (?:Required|Conditional) \|",
+                                  section, re.MULTILINE)
+            actual = re.findall(r"^## (.+)$", read(path), re.MULTILINE)
+            with self.subTest(kind=kind):
+                self.assertTrue(expected)
+                self.assertEqual(expected, actual)
+        for path in (templates["Plan"], "skills/engflow-plan/assets/tasks.md"):
+            self.assertIn("T-001 | M-001", read(path))
+        self.assertIn("REQ-001", read(templates["Spec"]))
+
     def test_engflow_entrypoints_stay_concise_and_wrapped(self):
         for skill_md in sorted((ROOT / "skills").glob("engflow-*/SKILL.md")):
             text = skill_md.read_text(encoding="utf-8")

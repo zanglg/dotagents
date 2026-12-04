@@ -17,6 +17,8 @@ from a clear request and available sources without requiring prior stage files.
 
 ## Principles
 
+Follow the [engineering principles](../engflow-specify/references/principles.md) within this Skill's scope.
+
 - Ground the design in effective requirements, live code, existing contracts
   and constraints, keeping observed facts, assumptions and open proposals
   distinct.
@@ -24,9 +26,8 @@ from a clear request and available sources without requiring prior stage files.
   flows, invariants and failure paths only as deeply as the problem warrants.
 - Decide routine, reversible internal structure autonomously. Bring
   consequential architecture tradeoffs, public contract changes or reopened
-  decisions to the user with concrete options, tradeoffs and a recommendation.
-  Preferences guide selection and constraints bind it; neither proves
-  feasibility.
+  decisions to the user using [shared deliberation](../engflow-specify/references/decision-core.md).
+  Preferences guide selection and constraints bind it; neither proves feasibility.
 - When implementation drift is a material risk, include a concise blueprint and
   [trace architectural guarantees](references/design-core.md#preserve-architectural-guarantees)
   across state ownership, responsibility boundaries and invariant enforcement,
@@ -37,6 +38,9 @@ from a clear request and available sources without requiring prior stage files.
   gaps or runtime premises affect the choice.
 
 ## Boundaries
+
+Apply the [artifact contract](../engflow-specify/references/artifact-contract.md)
+to requested Design previews or writes and check it before completion.
 
 Follow [feature records](../engflow-specify/references/feature-records.md),
 maintaining authorized Design material (normally `design.md`) while keeping

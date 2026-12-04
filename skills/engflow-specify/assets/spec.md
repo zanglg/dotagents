@@ -4,29 +4,55 @@ status: draft
 
 # <Feature name> Specification
 
-<!-- Default location for a new feature: specs/NNN-short-name/spec.md.
-Reuse existing conventions and selected feature identity; do not migrate old files.
-Reference shared product constraints instead of recreating a global specification. -->
+<!-- Follow ../references/artifact-contract.md. Remove unused conditional
+sections and placeholders; preserve existing IDs. -->
 
-## Problem, Scope and Non-goals
+## Objective
 
-## Requirements and Behavior
+<Problem and intended outcome>
 
-Use stable IDs. Distinguish confirmed requirements, proposals and assumptions.
+## Scope
 
-## Delivery Scope
+### In Scope
 
-Identify current scope and confirmed deferred work, with reasons or supplied revisit
-conditions when useful. Deferred requirements are not current acceptance.
+<Current delivery>
 
-## Acceptance Criteria and Validation
+### Non-Goals
 
-## Constraints and Dependencies
+<Explicit exclusions, if any>
 
-Record only user-supplied or externally mandated constraints, dependencies and
-existing contracts. Technical solutions and implementation design belong in
-`design.md`.
+### Deferred
 
-## Open Questions and Assumptions
+<Confirmed future work, if any>
 
-## Sources and Decision Changes
+## Requirements
+
+- **REQ-001**: <Observable required behavior or constraint>
+
+## Acceptance Criteria
+
+- <Observable check for REQ-001>
+
+## Constraints
+
+<Binding constraints, if any>
+
+## Dependencies
+
+<Material dependencies, if any>
+
+## Assumptions
+
+<Material unverified premises, if any>
+
+## Open Questions
+
+<Unresolved knowledge, if any; Q-001 only for a durable reference>
+
+## Open Decisions
+
+<Unsettled choices, if any; D-001 only for a durable reference>
+
+## Sources and Decisions
+
+<Traceable sources and consequential adopted decisions, if any>

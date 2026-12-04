@@ -4,42 +4,45 @@ status: draft
 
 # <Feature> - Technical Design
 
-<!-- Default location: specs/NNN-short-name/design.md.
-Keep proportional to the problem; omit sections that add no value. -->
+<!-- Follow ../../engflow-specify/references/artifact-contract.md.
+Omit unused conditional sections. -->
 
 ## Objective and Context
 
-- Problem and intended outcome:
-- Effective requirements and acceptance (link Spec when available):
-- Relevant existing architecture, contracts and constraints:
+<Outcome, effective inputs or direct request, relevant existing system>
 
 ## Proposed Solution
 
-Describe the chosen approach and why it fits, covering only the components,
-responsibilities, data, interfaces and flows that matter.
+<Approach and rationale; distinguish open proposals>
 
 ## Key Contracts and Details
 
-Include only subsections that carry real weight (such as state ownership,
-interfaces/compatibility, concurrency, invariants, failure/recovery or
-migration/retirement).
+<Binding interfaces, ownership, invariants and relevant failure/compatibility boundaries>
 
-## Deep Dives (Optional)
+## Deep Dives
 
-### <Consequential Question or Topic>
+<Material alternatives, decisions and evidence, if needed>
 
-- Context and constraints:
-- Options and trade-offs:
-- Decision or recommendation (with provenance):
-- Evidence and remaining uncertainty:
+## Implementation Blueprint
 
-## Implementation Blueprint (Optional)
+<Only when needed; distinguish binding and illustrative details>
 
-Include only when needed to prevent material implementation drift. Distinguish
-**binding contracts** (ownership, interfaces, invariants) from **illustrative
-structure** (example names, layouts or skeletons) and **open proposals**.
+## Verification
 
-## Verification and Open Risks
+<Critical behaviors and invariants to verify>
 
-List critical behaviors, failure boundaries and invariants to verify, plus any
-unresolved questions affecting readiness.
+## Assumptions
+
+<Material unverified premises, if any>
+
+## Open Questions
+
+<Material evidence gaps, if any>
+
+## Open Decisions
+
+<Unsettled technical choices, if any>
+
+## Risks
+
+<Material risks and impact, if any>

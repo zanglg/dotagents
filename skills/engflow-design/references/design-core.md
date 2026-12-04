@@ -20,9 +20,8 @@ consistency boundaries, recovery, performance tradeoffs or compatibility
 contracts. Focused deep dives can revise one subsystem without rewriting the
 entire design.
 
-Settle routine, reversible details autonomously. Bring consequential choices or
-evidence gaps to the user with options, tradeoffs and a grounded
-recommendation. When the user supplies a technical preference or reopens a
+Settle routine, reversible details autonomously. Use [shared deliberation](../../engflow-specify/references/decision-core.md)
+for consequential choices; investigate discoverable evidence gaps first. When the user supplies a technical preference or reopens a
 sound settled design, evaluate feasibility and downstream impact honestly:
 preferences guide choices and explicit constraints bind them, but neither
 establishes feasibility. Keep the prior decision in force while an alternative

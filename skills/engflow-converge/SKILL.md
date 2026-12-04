@@ -16,6 +16,8 @@ delivery records, code and current validation evidence.
 
 ## Principles
 
+Follow the [engineering principles](../engflow-specify/references/principles.md) within this Skill's scope.
+
 - Resolve the explicit target scope, revision and authoritative records first;
   never guess from the newest directory or current branch alone.
 - Trace requirements through applicable contracts, milestones, actual code and
@@ -24,7 +26,8 @@ delivery records, code and current validation evidence.
   not block an otherwise sufficient baseline.
 - Separate confirmed coverage gaps, authority blockers, evidence limits and
   accepted exceptions, assigning each actionable gap to its owning record or
-  activity.
+  activity. Assess terminology, identity and applicable structure using the
+  [artifact contract](../engflow-specify/references/artifact-contract.md).
 
 ## Boundaries
 

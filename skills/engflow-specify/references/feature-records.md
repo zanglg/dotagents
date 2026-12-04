@@ -44,13 +44,18 @@ unchanged. When authorized creation or selection updates navigation, keep
   volume or multi-contributor tracking justifies it; when present, `tasks.md` is
   the sole detailed task record and `plan.md` links to it.
 
+## Artifact representation
+
+Use the [artifact contract](artifact-contract.md) for new records and its local
+consistency check for authorized changes. This is a representation contract,
+not a new stage or permission grant.
+
 ## Existing records and revisions
 
 Existing combined documents remain valid: read and update their effective
 requirement, design or planning sections in place without splitting files to
 match the default layout.
 
-Keep proposals distinct from accepted decisions, and preserve stable requirement
-and task IDs. Material revisions do not inherit prior approval. Update only
+Keep proposals distinct from accepted decisions, and preserve stable entity IDs. Material revisions do not inherit prior approval. Update only
 sources within current write authority and note any downstream records that need
 reconciliation.

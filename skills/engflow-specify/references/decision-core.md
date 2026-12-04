@@ -1,30 +1,28 @@
-# Decision narrowing
+# Shared deliberation method
 
-Apply this method when an open product choice could materially change behavior,
-scope, constraints or acceptance. Use [interaction guidance](interaction.md)
-for intent judgment and [Specify boundaries](../SKILL.md#boundaries) for write
-authority.
+Deliberation exists to establish actionable clarity, not exhaust a
+questionnaire. Apply it to material choices within the active caller's
+responsibility. For Specify, use [interaction guidance](interaction.md)
+and [Specify boundaries](../SKILL.md#boundaries) for intent and persistence.
 
-## Sequence consequential choices
+Discover what can be known through the
+[research method](../../engflow-research/references/research-core.md).
+Observed behavior is not automatically a requirement. Experiments establish
+feasibility, not acceptable behavior; execute only with authority.
 
-1. **Separate facts from choices:** Look up existing system behavior with the
-   [source-investigation method](../../engflow-research/references/research-core.md)
-   instead of asking the user to rediscover codebase facts. Treat current code
-   behavior as an observation, not an automatic future requirement.
-2. **Resolve prerequisites first:** Start with the open choice that most shapes
-   scope, user-visible behavior or rework cost, using a concrete scenario to
-   make the alternatives tangible. For example, settle whether older board
-   revisions remain in scope before asking about per-board recovery budgets; if
-   support policy already settles scope, ask only the live behavioral choice
-   (such as queueing requests during resume versus returning retryable errors).
-3. **Recommend and adapt:** Explain why the choice matters, give a grounded
-   recommendation with its tradeoff, and update remaining questions as answers
-   settle. Group independent questions only when doing so reduces back-and-forth.
+Expose choices that materially affect outcome, scope, public contracts,
+architecture, risk or cost of reversal. Resolve prerequisite choices first.
+Present concrete alternatives, consequences and a grounded recommendation.
+Let the appropriate decision owner choose. Settle routine reversible details
+within delegated scope; keep established decisions effective while alternatives
+are only under discussion.
 
-## Stop at actionable clarity
+Adapt remaining questions as answers arrive. Ask one high-leverage question
+when choices depend on one another; group independent ones only when useful.
+For example, settle board support before per-board recovery budgets, or
+identify freshness guarantees before choosing a cache.
 
-Stop questioning once remaining unknowns no longer change the next authorized
-step, the user pauses, or progress hits an external evidence/access blocker.
-Leave dependent items explicitly conditional and summarize only load-bearing
-decisions with affected requirement IDs when pausing; never create a separate
-decision ledger file.
+Stop when remaining unknowns do not change the next authorized action, the
+user pauses, or a material evidence or authority boundary is reached. Keep
+dependent work conditional. Preserve load-bearing decisions and affected IDs
+within the caller's artifact contract, not a separate decision ledger.
