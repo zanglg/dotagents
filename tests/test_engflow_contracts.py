@@ -207,6 +207,29 @@ class EngflowIntegrationContracts(unittest.TestCase):
             with self.subTest(file="design-core.md", concept=concept):
                 self.assertRegex(design_core, re.compile(pattern, re.IGNORECASE))
 
+    def test_design_skeleton_method_and_optional_blueprint(self):
+        skill = Path("skills/engflow-design/SKILL.md")
+        core = (ROOT / "skills/engflow-design/references/design-core.md").resolve()
+        guide = Path("docs/engflow/README.md")
+        anchor = "reason-through-an-evolving-skeleton"
+        for source in (skill, guide):
+            links = {resolve_local_target(source, target)
+                     for target in markdown_link_targets(source)}
+            self.assertIn((core, anchor), links, str(source))
+
+        method = read(core.relative_to(ROOT)).split(
+            "## Reason through an evolving skeleton\n", 1
+        )[1].split("\n## ", 1)[0]
+        for concept in ("critical", "state ownership", "invariants",
+                        "execution authority", "runtime", "evidence"):
+            with self.subTest(concept=concept):
+                self.assertIn(concept, method)
+        self.assertIn("not a required artifact", read(guide))
+
+        contract = read("skills/engflow-specify/references/artifact-contract.md")
+        self.assertIn("| Implementation Blueprint | Conditional |", contract)
+        self.assertIn("material feasibility reasoning", contract)
+
     def test_shared_principles_and_artifact_contract(self):
         base = ROOT / "skills/engflow-specify/references"
         for skill in sorted((ROOT / "skills").glob("engflow-*/SKILL.md")):

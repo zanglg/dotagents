@@ -28,6 +28,48 @@ establishes feasibility. Keep the prior decision in force while an alternative
 is only under discussion; once the user adopts a replacement, update the
 authorized design directly without redundant confirmation loops.
 
+## Reason through an evolving skeleton
+
+For material structural or integration uncertainty, use a minimal skeleton as
+a working model of the solution, not merely a diagram produced after design.
+Start with the affected existing system and the smallest sufficient change;
+do not assume a new architecture is needed. For simple changes, ordinary
+reasoning from existing contracts may suffice.
+
+Iterate at the depth the problem warrants, rather than treating these as
+mandatory stages:
+
+- **Frame the whole:** Map system boundaries, essential responsibilities,
+  dependencies and the critical end-to-end path. Leave uncertain structures
+  provisional; add interfaces, types or pseudocode only where they clarify a
+  material contract or feasibility question.
+- **Derive contracts:** Trace inputs, outputs, state ownership, decision
+  boundaries, lifecycle and invariants across components. Identify where each
+  guarantee is enforced and whether collaborators can actually satisfy it.
+- **Walk critical scenarios:** Follow representative success, boundary,
+  failure and recovery paths through the same skeleton. Include concurrency,
+  compatibility and resource lifetimes when consequential. Look for gaps,
+  contradictory responsibilities, circular prerequisites and untestable
+  guarantees, not just whether the happy path fits.
+- **Resolve uncertainty early:** Prioritize premises whose failure would
+  invalidate the architecture or cause broad rework. Check live code and
+  platform contracts; use [evidence guidance](investigation.md) for unresolved
+  empirical questions. Static consistency does not establish runtime
+  feasibility. Run a minimal discriminating probe only with existing
+  execution authority; otherwise identify the needed check and its impact.
+- **Refine against evidence:** Revise or replace the skeleton when a path or
+  premise fails instead of forcing local workarounds into an anchored design.
+  Re-walk affected paths and contracts after material changes. Preserve valid
+  guarantees and settled choices unless the relevant decision owner reopens
+  them; escalate consequential product or architecture changes through shared
+  deliberation.
+
+Aim for semantic stability (responsibilities, state ownership, effective
+contracts and invariants), not fixed class names or file layouts. The skeleton
+is a reasoning aid; it need not become a separate artifact, diagram, or
+runnable scaffold. Do not invent missing requirements, perform unauthorized
+experiments or implement production code to complete it.
+
 ## Close calls
 
 **Who can settle the question?** Consider two changes to a lookup. If ordering
@@ -50,10 +92,13 @@ preserving unaffected contracts.
 ## Use structure only when it helps
 
 Maintain a single feature-level `design.md`, using focused Topic subsections
-only for questions with real alternatives or consequences. Add an optional
-implementation blueprint (conceptual route, structural boundaries or brief
-interface/type skeletons) only when it prevents material implementation drift,
-without prescribing routine file or class layouts.
+only for questions with real alternatives or consequences. Capture an optional
+implementation blueprint when it makes material feasibility reasoning or
+implementation drift easier to inspect. Use the smallest useful representation
+(conceptual route, diagrams, structural boundaries, critical scenarios or
+brief interface/type skeletons); distinguish effective guarantees from
+illustrative structure and open proposals. Do not duplicate contracts or
+prescribe routine file or class layouts.
 
 ## Preserve architectural guarantees
 
@@ -94,7 +139,10 @@ beyond the happy path:
 
 Use the [shared research method](../../engflow-research/references/research-core.md)
 for consequential source-evidence gaps, and [evidence guidance](investigation.md)
-when a runtime question needs an authorized probe. Design is ready when
-Implement can proceed without rediscovering core architecture or binding
-contracts; state material assumptions, verification needs and open risks
-concisely.
+when a runtime question needs an authorized probe. Design is ready for the
+affected scope when critical paths and binding guarantees are coherent and
+Implement can proceed without rediscovering core architecture. Distinguish
+source-supported conclusions, logical consistency and observed runtime evidence.
+State material unverified premises, their impact and the verification needed;
+keep dependent work conditional if a consequential prerequisite remains open.
+A coherent skeleton alone is not proof of feasibility.

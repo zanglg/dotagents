@@ -58,7 +58,7 @@ Template: [design.md](../../engflow-design/assets/design.md).
 | Proposed Solution | Required | Technical approach and rationale; identify open proposals. |
 | Key Contracts and Details | Required | Binding guarantees, ownership, invariants and relevant failure/compatibility boundaries. |
 | Deep Dives | Conditional | Material technical choices, alternatives and evidence. |
-| Implementation Blueprint | Conditional | When needed to prevent drift; distinguish binding and illustrative details. |
+| Implementation Blueprint | Conditional | When useful for material feasibility reasoning or drift; show the minimal structure, critical paths and relevant guarantees or evidence gaps; distinguish binding, illustrative and proposed details. |
 | Verification | Required | Critical behaviors and invariants to verify. |
 | Assumptions | Conditional | Material unverified premises. |
 | Open Questions | Conditional | Material knowledge gaps. |
