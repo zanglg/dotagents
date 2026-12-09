@@ -6,6 +6,14 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ## [Unreleased]
 
+### Added
+
+- Reason through an evolving minimal Design skeleton when structural or
+  integration uncertainty is material: trace critical paths and contracts,
+  investigate feasibility premises early, and refine against evidence.
+  Keep blueprints optional, implementation details adaptable and runtime
+  verification within existing authority.
+
 ## [0.4.0] - 2026-12-04
 
 ### Fixed

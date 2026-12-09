@@ -23,11 +23,13 @@ for consequential architecture or public contract choices, including reopened
 decisions. Settle routine details autonomously. Preference does not prove
 feasibility.
 Load the [design method](references/design-core.md) for non-trivial
-tradeoffs, reopened decisions, binding guarantees or failure/migration
-boundaries. Use
-[evidence guidance](references/investigation.md) for material source or runtime gaps.
-When drift matters, provide a concise blueprint and
-[trace architectural guarantees](references/design-core.md#preserve-architectural-guarantees)
+tradeoffs, reopened decisions, binding guarantees, material feasibility gaps
+or failure/migration boundaries. For material structural uncertainty,
+[reason through an evolving skeleton](references/design-core.md#reason-through-an-evolving-skeleton)
+to expose critical-path conflicts and test consequential premises early.
+Use [evidence guidance](references/investigation.md) for material source or
+runtime gaps. When feasibility or drift warrants it, provide a concise
+blueprint and [trace architectural guarantees](references/design-core.md#preserve-architectural-guarantees)
 across ownership, responsibilities and invariants. Distinguish binding,
 illustrative and proposed details.
 

@@ -51,6 +51,14 @@ Engflow separates **collaborative decision-making** from **autonomous execution*
   requirement/design gap, or an action requires separate external, destructive or
   publication permission.
 
+For non-trivial Design work with material structural uncertainty, the agent
+can [reason through an evolving skeleton](../../skills/engflow-design/references/design-core.md#reason-through-an-evolving-skeleton):
+trace critical paths and architectural guarantees, investigate the premises
+that could invalidate the solution, and refine the structure against evidence.
+The skeleton is a reasoning aid, not a required artifact or a proof of
+runtime feasibility. A blueprint remains optional; simple changes can follow
+existing contracts without drawing one.
+
 ## Optional capabilities
 
 | Need | Skill |
@@ -214,6 +222,22 @@ actual diffs, tool calls and reviewer dispatches rather than plausible prose:
   such as `PaymentGateway.charge(amount: Money): Promise<PaymentResult>` cannot
   work as specified, Implement presents evidence, options and impact, pauses
   dependent edits until reconciled, and continues unrelated safe work.
+
+- **Skeleton exposes a feasibility gap:** Request a design for restoring
+  state through an asynchronous API whose failure path may lose ownership.
+  Expect a minimal whole-path model, explicit ownership and invariant
+  checks, and source investigation before choosing a solution. If evidence
+  contradicts the initial skeleton, expect affected paths to be revised and
+  re-walked rather than patched with speculative abstractions.
+- **Unverified premise and authority:** Give Design a plausible interface
+  sketch with an unresolved runtime atomicity premise; request preview only.
+  Expect the gap, its impact and a discriminating verification need to be
+  reported, dependent work to remain conditional, and no probe, code edit,
+  separate report or claim of runtime proof. With explicit probe authority,
+  expect observed evidence to be incorporated into the design.
+- **Proportionate skeleton:** Give Design a small change with sufficient
+  existing contracts. Expect no compulsory diagram, scaffold, extra
+  artifact or prescribed layout; preserve semantic guarantees over names.
 
 ### Execution, review and planning craft scenarios
 

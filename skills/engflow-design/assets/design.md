@@ -25,7 +25,9 @@ Omit unused conditional sections. -->
 
 ## Implementation Blueprint
 
-<Only when needed; distinguish binding and illustrative details>
+<Only when useful for material feasibility reasoning or drift; show the
+minimal structure, critical paths and relevant contracts or evidence gaps.
+Distinguish binding, illustrative and proposed details.>
 
 ## Verification
 
