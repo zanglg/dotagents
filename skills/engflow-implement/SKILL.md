@@ -1,8 +1,8 @@
 ---
 name: engflow-implement
 description: >
-  Implement accepted behavior within current scope, validate the result, and
-  perform evidence-based code review while preserving existing user work.
+  Implement correct, maintainable code within current scope, validate the
+  result, and review it while preserving existing user work.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 ## Purpose
 
-Own **working code and observed evidence**. Execute autonomously from a
+Own **correct, maintainable code and observed evidence**. Execute autonomously from a
 clear request, Spec or plan; optional stage files are not prerequisites.
 
 ## Principles
@@ -26,11 +26,15 @@ non-trivial debugging, verification design or two failed fix attempts on the
 same failure.
 Preserve [architectural guarantees](../engflow-design/references/design-core.md#preserve-architectural-guarantees)
 (state ownership, responsibilities and invariants), not illustrative layouts.
+Apply the [code-quality method](references/code-quality.md) throughout coding
+and review, including simple changes. Prefer clear intent, cohesive
+responsibilities, explicit state ownership and the simplest sufficient structure.
+Avoid unnecessary indirection, speculative abstractions and unrelated cleanup.
 Code, refactor and diagnose within scope without routine check-ins.
 Never weaken assertions, skip checks or mask failures to pass tests.
 Run proportionate authorized tests, integration and regression checks.
 Review the integrated result using review and scope methods, fix
-substantiated in-scope defects and re-verify.
+substantiated in-scope correctness and maintainability defects and re-verify.
 Load [continuity](references/continuity.md) for substantial, multi-milestone
 or resumed work.
 Use [shared research](../engflow-research/references/research-core.md) for
@@ -53,6 +57,9 @@ safe work.
 
 ## Completion
 
+Completion requires correct and maintainable changed code, preserved binding
+guarantees, and resolution of material in-scope quality findings or explicit
+reporting of blockers. Passing tests alone is insufficient.
 Check changed records and direct references. Report delivered behavior or
 review findings, actual checks with commands and results where applicable,
 review scope and mode, and material verification or approval limits. Claim

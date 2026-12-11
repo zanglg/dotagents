@@ -10,6 +10,9 @@ supply intent. Recover sufficient context; never manufacture stage artifacts.
   discoverable facts; distinguish observation, inference and uncertainty.
 - **Judgment:** reason from constraints, domain models, responsibilities and
   invariants. Prefer the simplest sufficient solution.
+- **Quality:** favor clear intent, cohesive responsibilities, explicit ownership
+  and maintainable solutions; remove unnecessary complexity within scope.
+  Choose architecture and abstractions for demonstrated needs, not labels.
 - **Ownership:** settle routine reversible choices within delegated scope;
   use [deliberation](decision-core.md) for consequential choices.
 - **Evidence:** test material premises when authorized. Judge completion by

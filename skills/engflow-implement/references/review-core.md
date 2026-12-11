@@ -25,6 +25,10 @@ Prioritize material defects introduced or exposed by the change:
   [design contract method](../../engflow-design/references/design-core.md#preserve-architectural-guarantees);
   never flag departures from illustrative layouts or names unless an effective
   binding guarantee breaks.
+- Maintainability: apply the shared [code-quality method](code-quality.md).
+  Inspect cohesion, coupling, intent, ownership, duplication and unnecessary
+  indirection. A concrete maintenance burden can be a defect even when tests
+  pass and no current runtime failure is known.
 - Failure paths, error handling, state transitions and data integrity.
 - Resource lifecycle, cleanup, concurrency, races and idempotency.
 - Security, trust boundaries, authorization and sensitive-data handling.
@@ -43,9 +47,13 @@ pre-existing debt without concrete impact on the change.
 
 ## Finding threshold and classification
 
-Every established finding requires a concrete trigger or violated contract,
-source evidence and meaningful impact; check counterevidence and existing
-guards first, and label pre-existing issues explicitly. Separate severity
+Every established finding requires source evidence and meaningful impact:
+a concrete trigger, violated contract or demonstrated maintenance burden.
+For maintainability, identify the affected responsibility or change path,
+why the current structure increases the cost or risk of change, and a
+proportionate remedy. Do not require an existing runtime failure; do not
+infer a defect from a smell or metric alone. Check counterevidence and
+existing guards first, and label pre-existing issues explicitly. Separate severity
 (impact) from confidence (`high` or `medium` evidence strength); place
 low-confidence concerns under open questions rather than findings.
 
@@ -53,7 +61,7 @@ low-confidence concerns under open questions rather than findings.
 | --- | --- |
 | P0 | Critical security compromise, catastrophic data loss/corruption or equivalent impact |
 | P1 | High-impact security, availability, data-integrity or broad contract failure |
-| P2 | Material but bounded functional bug, regression or compatibility defect |
+| P2 | Material but bounded functional, compatibility or maintainability defect |
 | P3 | Narrowly scoped, lower-impact defect that remains concrete and worth fixing |
 
 ## Independent review and verification
@@ -68,8 +76,8 @@ Supply a neutral brief without seeding a preferred conclusion:
   files.
 - **Effective contracts:** applicable requirements, accepted decisions and
   binding design guarantees (distinct from illustrative sketches).
-- **Focus and constraints:** requested focus or defect lens and strict
-  read-only limits.
+- **Focus and constraints:** requested focus or defect lens, the shared code-quality method when applicable,
+  and strict read-only limits.
 - **Boundary rules:** inspect source and existing evidence only; do not edit
   files, run mutating builds/tests/probes or delegate further.
 
@@ -80,14 +88,16 @@ when justified, and verify consequential findings against source yourself.
 Claim independent review only when a separate read-only reviewer was actually
 dispatched and returned a review result; failed dispatches, timeouts or missing
 responses count only as self-review if the caller inspected the code directly.
-During implementation, fix substantiated in-scope findings autonomously, rerun
-affected checks and re-review material edits; escalate only findings that
+During implementation, fix substantiated in-scope findings, including
+maintainability defects, autonomously, rerun affected checks and re-review
+material edits; escalate only findings that
 require changing requirements, binding contracts or authority.
 
 ## Delivery
 
 For each finding, state severity, confidence, `file:line` location, triggering
-condition/violated contract, concrete impact and minimal fix direction.
+condition, violated contract or maintenance burden, concrete impact and
+minimal fix direction.
 Consolidate duplicates sharing a root cause. Scale the summary to the scope:
 report the inspected snapshot, evidence checked, review mode (independent or
 self-review), prioritized findings and any genuine coverage limits.

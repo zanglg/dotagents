@@ -180,6 +180,31 @@ class EngflowIntegrationContracts(unittest.TestCase):
             with self.subTest(file="review-core.md", concept=concept):
                 self.assertRegex(review_core, re.compile(pattern, re.IGNORECASE))
 
+    def test_code_quality_method_is_shared_across_responsibilities(self):
+        method = ROOT / "skills/engflow-implement/references/code-quality.md"
+        sources = [
+            "skills/engflow-implement/SKILL.md",
+            "skills/engflow-implement/references/execution-core.md",
+            "skills/engflow-implement/references/review-core.md",
+            "skills/engflow-refactor-assess/SKILL.md",
+        ]
+        for source in sources:
+            links = {resolve_local_target(Path(source), target)[0]
+                     for target in markdown_link_targets(source)}
+            with self.subTest(source=source):
+                self.assertIn(method, links)
+        implement = read(sources[0])
+        self.assertIn("throughout coding", implement)
+        completion = implement.split("## Completion", 1)[1]
+        self.assertIn("maintainable", completion)
+        self.assertIn("Passing tests alone is insufficient", completion)
+        review = read(sources[2])
+        self.assertIn("demonstrated maintenance burden", review)
+        self.assertIn("Do not require an existing runtime failure", review)
+        self.assertIn("including\nmaintainability defects", review)
+        self.assertIn("Strictly **read-only**", read(sources[3]))
+        self.assertIn("not\nmandatory class", read(method.relative_to(ROOT)))
+
     def test_plan_and_design_engineering_depth_contracts(self):
         plan_skill = Path("skills/engflow-plan/SKILL.md")
         plan_core_path = (ROOT / "skills/engflow-plan/references/planning-core.md").resolve()

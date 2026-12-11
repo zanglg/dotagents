@@ -2,7 +2,7 @@
 
 [SKILL.md](SKILL.md) is the authoritative contract.
 
-Implement turns a clear request, Spec or plan into working, verified code, honoring
+Implement turns a clear request, Spec or plan into correct, maintainable, verified code, honoring
 existing decisions and effective binding Design contracts when present.
 Illustrative design blueprints guide the work without requiring exact class or
 file layouts. Simple features and fixes need no separate Design or Plan and
@@ -17,6 +17,11 @@ Examples:
 - "Resume the work without disturbing my uncommitted changes."
 - "The current data model is not working; explain the evidence and ask me before
   changing the technical direction."
+
+Apply the [code-quality method](references/code-quality.md) throughout coding
+and review; passing tests alone does not establish maintainability. Fix material
+in-scope quality defects without imposing a particular architecture or expanding
+scope.
 
 Use [execution craft](references/execution-core.md) for repo calibration,
 root-cause debugging and verification integrity; use the

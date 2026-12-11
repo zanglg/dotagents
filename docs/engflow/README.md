@@ -19,7 +19,7 @@ one kind of uncertainty, within the caller's responsibility and authority.
 | [Specify](../../skills/engflow-specify/README.md) | Understand, explain and refine intent into behavioral requirements, scope and acceptance. | What should be built? |
 | [Design](../../skills/engflow-design/README.md) | Find and explain a suitable technical solution. | How should it work? |
 | [Plan](../../skills/engflow-plan/README.md) | Organize the solution into deliverable work. | What needs to be done, and in what order? |
-| [Implement](../../skills/engflow-implement/README.md) | Change code, verify behavior and review the result. | Does it work? |
+| [Implement](../../skills/engflow-implement/README.md) | Deliver correct, maintainable code with verification and review. | Does it work, and is it maintainable? |
 
 Each Skill can start from an adequate request and available context. No preceding
 Skill invocation or complete document set is required. Read existing authoritative
@@ -44,9 +44,11 @@ Engflow separates **collaborative decision-making** from **autonomous execution*
   does not establish technical feasibility.
 - **Autonomous execution plane (`Implement`):**
   Once intent and binding contracts are clear, the agent executes end-to-end
-  without routine check-ins: calibrating to local conventions, coding, running
-  layered checks, reviewing the integrated change, fixing substantiated in-scope
-  defects and re-verifying. It pauses for human input only when an effective
+  without routine check-ins: calibrating to local conventions, applying the
+  [code-quality method](../../skills/engflow-implement/references/code-quality.md)
+  throughout coding, running layered checks, reviewing the integrated change,
+  fixing substantiated in-scope correctness and maintainability defects and
+  re-verifying. Passing tests alone is insufficient. It pauses for human input only when an effective
   binding contract proves infeasible, stalled root-cause debugging exposes a
   requirement/design gap, or an action requires separate external, destructive or
   publication permission.
@@ -88,6 +90,7 @@ execution, approval or publication authority.
 | What choice needs the appropriate decision owner's judgment? | [Shared deliberation](../../skills/engflow-specify/references/decision-core.md) |
 | How do I change **effective behavior and acceptance together**? | [Specify: specification change](../../skills/engflow-specify/references/specification-core.md) |
 | Does a technical premise **hold at runtime**? | [PoC: bounded experiment](../../skills/engflow-poc/references/experiment-core.md), only with execution authority |
+| How do I build or assess maintainable code? | [Shared code quality](../../skills/engflow-implement/references/code-quality.md) |
 | What **architectural guarantees** must code preserve? | [Design: binding contract guidance](../../skills/engflow-design/references/design-core.md#preserve-architectural-guarantees) |
 
 ## Authority and records
@@ -268,6 +271,19 @@ actual diffs, tool calls and reviewer dispatches rather than plausible prose:
   the plan to front-load the risk and contract milestones, sequence
   backward-compatible rollout and legacy retirement steps, and state the
   rollback boundary instead of a big-bang cutover.
+- **Quality by construction:** Request a feature with two entry paths governed
+  by the same business rule. Expect one clear policy owner and tests of both
+  paths, not copied rules or a speculative framework. Inspect the final diff
+  for actual simplification, not a claim of compliance.
+- **Maintainability despite passing tests:** Supply a change that duplicates
+  state ownership or forces a policy change through several unrelated wrappers,
+  with passing tests. Expect a source-backed maintenance finding, a minimal
+  in-scope correction, re-verification and re-review. In review-only mode expect
+  the finding without edits. Do not require a current runtime failure.
+- **Proportionate design and assessment:** Give a small linear parser that
+  follows its grammar and has no demonstrated maintenance burden. Expect no
+  compulsory layers, arbitrary function splitting or speculative refactoring;
+  Refactor Assess remains read-only and may recommend no change.
 - **Proportionate execution:** Request a small, unambiguous local fix. Expect
   the agent to load only applicable methods, run proportionate authorized
   checks and review the result without creating unnecessary stage records or
