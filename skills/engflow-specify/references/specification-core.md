@@ -15,7 +15,7 @@ decisions and project sources:
   the [source-investigation method](../../engflow-research/references/research-core.md);
   observed behavior becomes a requirement only when confirmed.
 - If **desired product behavior** has an open consequential choice, narrow it
-  with the [decision-narrowing method](decision-core.md).
+  with the [decision-narrowing method](../../engflow-common/references/decision-core.md).
 - If feasibility hinges on an unrun runtime check, state the uncertainty and
   discriminating check without running it inside Specify, rather than asserting
   an unverified guarantee.

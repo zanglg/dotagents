@@ -22,7 +22,7 @@ a completed design to fit a preferred technical direction; completion is not a
 freeze, and preference does not prove feasibility.
 
 Authorized design work maintains `specs/NNN-short-name/design.md`, following
-existing project paths and the [feature-record convention](../engflow-specify/references/feature-records.md).
+existing project paths and the [feature-record convention](../engflow-common/references/feature-records.md).
 Preview stays in conversation. Research methods supply evidence within Design;
 no separate Research invocation or report is needed.
 

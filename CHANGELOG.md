@@ -20,6 +20,13 @@ This project follows Semantic Versioning and uses Conventional Commits.
   Keep blueprints optional, implementation details adaptable and runtime
   verification within existing authority.
 
+### Changed
+
+- Extract group-wide Engflow principles, terminology, record ownership,
+  artifact contracts and deliberation into non-invocable `engflow-common`.
+  Keep specialist methods with their owning Skills and preserve behavior
+  and authority boundaries.
+
 ## [0.4.0] - 2026-12-04
 
 ### Fixed

@@ -27,7 +27,7 @@ exercised rather than surface status indicators:
 
 ## Semantic and identity alignment
 
-Use the [artifact contract](../../engflow-specify/references/artifact-contract.md)
+Use the [artifact contract](../../engflow-common/references/artifact-contract.md)
 and its terminology reference to assess applicable records. Identify actual
 concept aliases or changed meanings, identity collisions or drift, unresolved
 references, and open decisions treated as effective contracts. Distinguish

@@ -16,7 +16,7 @@ demonstrated maintenance burden and risk.
 
 ## Principles
 
-Follow the [engineering principles](../engflow-specify/references/principles.md) within this Skill's scope.
+Follow the [engineering principles](../engflow-common/references/principles.md) within this Skill's scope.
 
 - Apply the shared [code-quality method](../engflow-implement/references/code-quality.md)
   as assessment criteria, not as implementation authority.

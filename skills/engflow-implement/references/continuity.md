@@ -2,7 +2,7 @@
 
 Maintain one living checkpoint (normally `plan.md`) for substantial,
 multi-milestone or cross-session work, following the
-[shared feature-record convention](../../engflow-specify/references/feature-records.md)
+[shared feature-record convention](../../engflow-common/references/feature-records.md)
 for record ownership, paths and task authority.
 
 ## Checkpoints
