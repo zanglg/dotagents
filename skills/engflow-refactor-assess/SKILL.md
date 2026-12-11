@@ -18,6 +18,8 @@ demonstrated maintenance burden and risk.
 
 Follow the [engineering principles](../engflow-specify/references/principles.md) within this Skill's scope.
 
+- Apply the shared [code-quality method](../engflow-implement/references/code-quality.md)
+  as assessment criteria, not as implementation authority.
 - Inspect target code alongside callers, contracts and real maintenance pain,
   recommending only changes whose net benefit outweighs indirection, migration
   cost and regression risk.

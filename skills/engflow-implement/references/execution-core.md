@@ -11,7 +11,9 @@ module dependency direction, state ownership idioms, error-handling and
 logging conventions, configuration boundaries, and how tests exercise real
 behavior. Follow established local patterns unless an effective requirement
 or design decision requires a change. Do not introduce parallel abstractions
-or foreign conventions when existing ones fit.
+or foreign conventions when existing ones fit. Apply the shared
+[code-quality method](code-quality.md) while choosing and refining the changed
+structure; local precedent is not a reason to reproduce avoidable debt.
 
 ## Root-cause debugging
 

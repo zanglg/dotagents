@@ -8,6 +8,12 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Added
 
+- Make correct, maintainable code an Implement completion contract. Share
+  code-quality judgment across implementation, review and read-only refactor
+  assessment; recognize evidence-backed maintainability findings without a
+  current runtime failure, fix material in-scope defects and re-verify. Keep
+  architecture proportional and authority unchanged.
+
 - Reason through an evolving minimal Design skeleton when structural or
   integration uncertainty is material: trace critical paths and contracts,
   investigate feasibility premises early, and refine against evidence.

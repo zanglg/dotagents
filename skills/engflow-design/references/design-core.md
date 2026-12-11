@@ -20,6 +20,11 @@ consistency boundaries, recovery, performance tradeoffs or compatibility
 contracts. Focused deep dives can revise one subsystem without rewriting the
 entire design.
 
+Prefer cohesive responsibilities and the fewest dependency boundaries that
+satisfy the requirements. Adopt architectural styles, layers or interfaces
+only when their isolation or evolution benefits justify their cost; do not
+mandate Clean Architecture or another named pattern by default.
+
 Settle routine, reversible details autonomously. Use [shared deliberation](../../engflow-specify/references/decision-core.md)
 for consequential choices; investigate discoverable evidence gaps first. When the user supplies a technical preference or reopens a
 sound settled design, evaluate feasibility and downstream impact honestly:
