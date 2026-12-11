@@ -47,6 +47,8 @@ class EngflowIntegrationContracts(unittest.TestCase):
             for skill in (ROOT / "skills").glob("engflow-*"):
                 shutil.copytree(skill, installed / "skills" / skill.name)
             errors, _, _ = validate(installed)
+            self.assertTrue((installed / "skills/engflow-common/README.md").is_file())
+            self.assertFalse((installed / "skills/engflow-common/SKILL.md").exists())
             self.assertEqual(errors, [])
 
     def test_specify_links_authoritative_interaction_and_methods(self):
@@ -57,12 +59,12 @@ class EngflowIntegrationContracts(unittest.TestCase):
         }
         expected = {
             ROOT / "skills/engflow-specify/references/interaction.md",
-            ROOT / "skills/engflow-specify/references/decision-core.md",
+            ROOT / "skills/engflow-common/references/decision-core.md",
             ROOT / "skills/engflow-specify/references/specification-core.md",
         }
         self.assertTrue(expected.issubset(skill_links))
 
-        decision_path = Path("skills/engflow-specify/references/decision-core.md")
+        decision_path = Path("skills/engflow-common/references/decision-core.md")
         specification_path = Path("skills/engflow-specify/references/specification-core.md")
         decision_links = {
             resolve_local_target(decision_path, target)[0]
@@ -131,7 +133,7 @@ class EngflowIntegrationContracts(unittest.TestCase):
         self.assertFalse((ROOT / "skills/engflow-refactor-assess/references/context.md").exists())
 
     def test_stage_record_ownership_has_single_authority(self):
-        feature_records = (ROOT / "skills/engflow-specify/references/feature-records.md").resolve()
+        feature_records = (ROOT / "skills/engflow-common/references/feature-records.md").resolve()
         for rel in [
             "skills/engflow-specify/SKILL.md",
             "skills/engflow-design/SKILL.md",
@@ -254,12 +256,26 @@ class EngflowIntegrationContracts(unittest.TestCase):
                 self.assertIn(concept, method)
         self.assertIn("not a required artifact", read(guide))
 
-        contract = read("skills/engflow-specify/references/artifact-contract.md")
+        contract = read("skills/engflow-common/references/artifact-contract.md")
         self.assertIn("| Implementation Blueprint | Conditional |", contract)
         self.assertIn("material feasibility reasoning", contract)
 
+    def test_shared_foundation_is_resource_only_and_complete(self):
+        common = ROOT / "skills/engflow-common"
+        self.assertTrue((common / "README.md").is_file())
+        self.assertFalse((common / "SKILL.md").exists())
+        for name in (
+            "principles.md", "terminology.md", "feature-records.md",
+            "artifact-contract.md", "decision-core.md",
+        ):
+            with self.subTest(reference=name):
+                self.assertTrue((common / "references" / name).is_file())
+                self.assertFalse(
+                    (ROOT / "skills/engflow-specify/references" / name).exists()
+                )
+
     def test_shared_principles_and_artifact_contract(self):
-        base = ROOT / "skills/engflow-specify/references"
+        base = ROOT / "skills/engflow-common/references"
         for skill in sorted((ROOT / "skills").glob("engflow-*/SKILL.md")):
             rel = skill.relative_to(ROOT)
             linked = {resolve_local_target(rel, target)[0]
@@ -272,7 +288,7 @@ class EngflowIntegrationContracts(unittest.TestCase):
                 self.assertIn(base / "artifact-contract.md", linked, str(rel))
 
     def test_artifact_templates_follow_contract_heading_order(self):
-        contract = read("skills/engflow-specify/references/artifact-contract.md")
+        contract = read("skills/engflow-common/references/artifact-contract.md")
         templates = {
             "Spec": "skills/engflow-specify/assets/spec.md",
             "Design": "skills/engflow-design/assets/design.md",
@@ -283,9 +299,18 @@ class EngflowIntegrationContracts(unittest.TestCase):
             expected = re.findall(r"^\| ([^|]+?) \| (?:Required|Conditional) \|",
                                   section, re.MULTILINE)
             actual = re.findall(r"^## (.+)$", read(path), re.MULTILINE)
+            linked = {
+                resolve_local_target(Path(path), target)[0]
+                for target in markdown_link_targets(path)
+            }
             with self.subTest(kind=kind):
                 self.assertTrue(expected)
                 self.assertEqual(expected, actual)
+                self.assertIn(
+                    ROOT / "skills/engflow-common/references/artifact-contract.md",
+                    linked,
+                    f"{kind} template must link to the shared artifact contract",
+                )
         for path in (templates["Plan"], "skills/engflow-plan/assets/tasks.md"):
             self.assertIn("T-001 | M-001", read(path))
         self.assertIn("REQ-001", read(templates["Spec"]))

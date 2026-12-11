@@ -16,7 +16,7 @@ experiment when execution is authorized.
 
 ## Principles
 
-Follow the [engineering principles](../engflow-specify/references/principles.md) within this Skill's scope.
+Follow the [engineering principles](../engflow-common/references/principles.md) within this Skill's scope.
 
 - Follow the [shared experiment method](references/experiment-core.md): define
   the premise, discriminating observations, budget and permitted scope before

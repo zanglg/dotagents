@@ -30,7 +30,7 @@ project conventions and legacy records; no automatic migration or splitting.
 
 ## Spec
 
-Template: [spec.md](../assets/spec.md).
+Template: [spec.md](../../engflow-specify/assets/spec.md).
 
 | H2 | Presence | Content |
 | --- | --- | --- |

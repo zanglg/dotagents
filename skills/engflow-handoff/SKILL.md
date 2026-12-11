@@ -13,13 +13,13 @@ accessible project records.
 
 ## Principles
 
-Follow the [engineering principles](../engflow-specify/references/principles.md) within this Skill's scope.
+Follow the [engineering principles](../engflow-common/references/principles.md) within this Skill's scope.
 
 - Capture the next objective, stopping point and read-first source links,
   preserving only context not already recorded in the repository.
 - Keep settled decisions, open proposals, verified observations and pending
   approvals or source updates distinct. Preserve exact existing identities and
-  [terminology](../engflow-specify/references/terminology.md).
+  [terminology](../engflow-common/references/terminology.md).
 - Record any live background operations (handle, scope, last observed status
   and uncertain side effects) and reconcile live repository state and
   permissions before acting on resume, following the

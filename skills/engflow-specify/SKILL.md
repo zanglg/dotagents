@@ -16,9 +16,9 @@ acceptance. Start from a request, discussion or existing Spec.
 
 ## Principles
 
-Follow the [engineering principles](references/principles.md).
+Follow the [engineering principles](../engflow-common/references/principles.md).
 Use [interaction guidance](references/interaction.md) for ambiguous write
-intent and validation, [shared deliberation](references/decision-core.md)
+intent and validation, [shared deliberation](../engflow-common/references/decision-core.md)
 for consequential product choices, and the
 [specification-change method](references/specification-core.md) for Spec
 drafts or revisions. Resolve discoverable facts before asking the user.
@@ -30,9 +30,9 @@ outside current acceptance.
 Explanation, exploration and correcting understanding are **read-only**.
 Write only on a clear create/save/update request or existing grant;
 agreement alone is not authorization. Clarify genuinely ambiguous intent.
-Follow [feature records](references/feature-records.md); resolve authoritative
+Follow [feature records](../engflow-common/references/feature-records.md); resolve authoritative
 records before interpreting or changing an existing Spec. Apply the
-[artifact contract](references/artifact-contract.md) for previews or writes.
+[artifact contract](../engflow-common/references/artifact-contract.md) for previews or writes.
 Keep proposals conversational; do not choose internal architecture, edit
 downstream records, execute code or invoke other Skills.
 

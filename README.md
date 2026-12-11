@@ -1,8 +1,9 @@
 # dotagents
 
-Portable, prompt-only skills for a personal agent workspace. Copy the skill
-folders into your host's skill directory; using them requires no Python runtime,
-evaluation framework or specific agent host.
+Portable, prompt-only skills for a personal agent workspace. Copy all
+`skills/engflow-*` directories into your host's skill directory; `engflow-common`
+contains shared resources, not an invocable Skill. Using them requires no Python
+runtime, evaluation framework or specific agent host.
 
 ## Available skills
 
@@ -42,6 +43,8 @@ development; do not inject it as a global policy into target projects.
 - `skills/<name>/README.md`: short human-facing usage guide.
 - Skill-local `references/`, `assets/` and `agents/`: methods, optional templates
   and host invocation metadata. Keep these with their owning skill.
+- `skills/engflow-common/`: shared Engflow foundations; a resource directory,
+  not an invocable Skill. Install it alongside all Engflow Skills.
 - `docs/engflow/README.md`: group installation, composition and validation guidance.
 - `scripts/validate_skills.py`, `tests/test_validate_skills.py` and
   `tests/test_engflow_contracts.py`: optional repository structural checks,

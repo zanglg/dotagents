@@ -7,10 +7,18 @@ Engflow is a small set of explicit, composable engineering skills. Each
 
 Engflow is principle-driven in reasoning, capability-oriented in composition
 and contract-governed in durable artifacts. The shared
-[engineering principles](../../skills/engflow-specify/references/principles.md)
+[engineering principles](../../skills/engflow-common/references/principles.md)
 are installed with the Skills. A request, conversation or Markdown record can
 supply effective context; none imposes a stage sequence. Reuse one method for
 one kind of uncertainty, within the caller's responsibility and authority.
+
+## Shared foundation
+
+`skills/engflow-common/` contains group-wide principles, terminology, feature
+record ownership, artifact contracts and shared deliberation. It is a resource
+package, not a Skill: it has no entrypoint and is not invoked independently.
+Install it alongside the Engflow Skills. Specialist methods remain with their
+owning capabilities and are borrowed only when needed.
 
 ## Core workflow and collaboration gradient
 
@@ -24,7 +32,7 @@ one kind of uncertainty, within the caller's responsibility and authority.
 Each Skill can start from an adequate request and available context. No preceding
 Skill invocation or complete document set is required. Read existing authoritative
 records when present; do not create missing stage artifacts merely to begin work.
-Install the group together so shared sibling references resolve.
+Install all `engflow-*` directories together so shared sibling references resolve.
 
 | Situation | Possible path |
 | --- | --- |
@@ -87,7 +95,7 @@ execution, approval or publication authority.
 | --- | --- |
 | What does the target **currently do**? | [Research: source investigation](../../skills/engflow-research/references/research-core.md) |
 | How should a **read-only helper** be delegated? | [Research: read-only delegation](../../skills/engflow-research/references/delegation.md) |
-| What choice needs the appropriate decision owner's judgment? | [Shared deliberation](../../skills/engflow-specify/references/decision-core.md) |
+| What choice needs the appropriate decision owner's judgment? | [Shared deliberation](../../skills/engflow-common/references/decision-core.md) |
 | How do I change **effective behavior and acceptance together**? | [Specify: specification change](../../skills/engflow-specify/references/specification-core.md) |
 | Does a technical premise **hold at runtime**? | [PoC: bounded experiment](../../skills/engflow-poc/references/experiment-core.md), only with execution authority |
 | How do I build or assess maintainable code? | [Shared code quality](../../skills/engflow-implement/references/code-quality.md) |
@@ -95,7 +103,7 @@ execution, approval or publication authority.
 
 ## Authority and records
 
-Follow the [shared feature-record convention](../../skills/engflow-specify/references/feature-records.md),
+Follow the [shared feature-record convention](../../skills/engflow-common/references/feature-records.md),
 which is the single source of truth for stage ownership and default paths:
 
 ```text
@@ -115,8 +123,8 @@ grant downstream execution permission.
 
 ## Artifact contracts
 
-The shared [terminology and identity convention](../../skills/engflow-specify/references/terminology.md)
-and [artifact contract](../../skills/engflow-specify/references/artifact-contract.md)
+The shared [terminology and identity convention](../../skills/engflow-common/references/terminology.md)
+and [artifact contract](../../skills/engflow-common/references/artifact-contract.md)
 define default vocabulary and ordered required/conditional headings for new
 Spec, Design and Plan records. Preserve project conventions and existing IDs;
 no legacy migration is required. Required structure does not mean identical

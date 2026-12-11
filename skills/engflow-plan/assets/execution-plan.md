@@ -4,7 +4,7 @@ status: draft
 
 # <Feature or Objective> - Execution Plan
 
-<!-- Follow ../../engflow-specify/references/artifact-contract.md.
+<!-- Follow [artifact contract](../../engflow-common/references/artifact-contract.md).
 Omit unused conditional sections. -->
 
 ## Objective

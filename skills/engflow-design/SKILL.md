@@ -16,9 +16,9 @@ contracts and rationale. Start from sufficient direct input or existing records.
 
 ## Principles
 
-Follow the [engineering principles](../engflow-specify/references/principles.md).
+Follow the [engineering principles](../engflow-common/references/principles.md).
 Ground the simplest sufficient solution in effective requirements and live code.
-Use [shared deliberation](../engflow-specify/references/decision-core.md)
+Use [shared deliberation](../engflow-common/references/decision-core.md)
 for consequential architecture or public contract choices, including reopened
 decisions. Settle routine details autonomously. Preference does not prove
 feasibility.
@@ -35,9 +35,9 @@ illustrative and proposed details.
 
 ## Boundaries
 
-Follow [feature records](../engflow-specify/references/feature-records.md)
+Follow [feature records](../engflow-common/references/feature-records.md)
 for selection, paths and ownership. Apply the
-[artifact contract](../engflow-specify/references/artifact-contract.md) for previews or writes.
+[artifact contract](../engflow-common/references/artifact-contract.md) for previews or writes.
 Keep previews conversational; write only authorized Design material.
 Do not invent requirements, assign tasks, edit production code, run
 unauthorized experiments or invoke other Skills.

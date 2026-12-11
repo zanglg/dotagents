@@ -15,7 +15,7 @@ clear request, Spec or plan; optional stage files are not prerequisites.
 
 ## Principles
 
-Follow the [engineering principles](../engflow-specify/references/principles.md).
+Follow the [engineering principles](../engflow-common/references/principles.md).
 For review-only work, load [review](references/review-core.md) and
 [Git scope](references/scope.md) before inspection; stay read-only, including
 checks with side effects (do not run them).
@@ -44,9 +44,9 @@ before authorized probes. Helpers stay read-only.
 ## Boundaries
 
 Preserve user work; do not reset, clean or stash it. Follow
-[feature records](../engflow-specify/references/feature-records.md).
+[feature records](../engflow-common/references/feature-records.md).
 Record observed progress in existing authorized plan or task records using
-the [artifact contract](../engflow-specify/references/artifact-contract.md).
+the [artifact contract](../engflow-common/references/artifact-contract.md).
 Do not expand scope, bypass gates, create unsolicited reports or invoke
 other Skills. A saved plan does not grant execution permission. Commits,
 pushes, branch operations, and destructive or external actions require

@@ -25,7 +25,7 @@ satisfy the requirements. Adopt architectural styles, layers or interfaces
 only when their isolation or evolution benefits justify their cost; do not
 mandate Clean Architecture or another named pattern by default.
 
-Settle routine, reversible details autonomously. Use [shared deliberation](../../engflow-specify/references/decision-core.md)
+Settle routine, reversible details autonomously. Use [shared deliberation](../../engflow-common/references/decision-core.md)
 for consequential choices; investigate discoverable evidence gaps first. When the user supplies a technical preference or reopens a
 sound settled design, evaluate feasibility and downstream impact honestly:
 preferences guide choices and explicit constraints bind them, but neither

@@ -4,8 +4,8 @@ status: draft
 
 # <Feature name> Specification
 
-<!-- Follow ../references/artifact-contract.md. Remove unused conditional
-sections and placeholders; preserve existing IDs. -->
+<!-- Follow [artifact contract](../../engflow-common/references/artifact-contract.md).
+Remove unused conditional sections and placeholders; preserve existing IDs. -->
 
 ## Objective
 

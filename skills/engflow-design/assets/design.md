@@ -4,7 +4,7 @@ status: draft
 
 # <Feature> - Technical Design
 
-<!-- Follow ../../engflow-specify/references/artifact-contract.md.
+<!-- Follow [artifact contract](../../engflow-common/references/artifact-contract.md).
 Omit unused conditional sections. -->
 
 ## Objective and Context

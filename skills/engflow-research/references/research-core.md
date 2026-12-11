@@ -30,7 +30,7 @@ When a runtime premise cannot be settled by sources, identify a discriminating
 observation and use the
 [experiment method](../../engflow-poc/references/experiment-core.md) only if
 execution is authorized. Research does not establish user intent or normative
-choices; use [deliberation](../../engflow-specify/references/decision-core.md)
+choices; use [deliberation](../../engflow-common/references/decision-core.md)
 within the caller's authority when needed.
 
 ## Integration and helpers
