@@ -299,9 +299,18 @@ class EngflowIntegrationContracts(unittest.TestCase):
             expected = re.findall(r"^\| ([^|]+?) \| (?:Required|Conditional) \|",
                                   section, re.MULTILINE)
             actual = re.findall(r"^## (.+)$", read(path), re.MULTILINE)
+            linked = {
+                resolve_local_target(Path(path), target)[0]
+                for target in markdown_link_targets(path)
+            }
             with self.subTest(kind=kind):
                 self.assertTrue(expected)
                 self.assertEqual(expected, actual)
+                self.assertIn(
+                    ROOT / "skills/engflow-common/references/artifact-contract.md",
+                    linked,
+                    f"{kind} template must link to the shared artifact contract",
+                )
         for path in (templates["Plan"], "skills/engflow-plan/assets/tasks.md"):
             self.assertIn("T-001 | M-001", read(path))
         self.assertIn("REQ-001", read(templates["Spec"]))
