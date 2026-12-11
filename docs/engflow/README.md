@@ -96,7 +96,7 @@ execution, approval or publication authority.
 | What does the target **currently do**? | [Research: source investigation](../../skills/engflow-research/references/research-core.md) |
 | How should a **read-only helper** be delegated? | [Research: read-only delegation](../../skills/engflow-research/references/delegation.md) |
 | What choice needs the appropriate decision owner's judgment? | [Shared deliberation](../../skills/engflow-common/references/decision-core.md) |
-| How do I change **effective behavior and acceptance together**? | [Specify: specification change](../../skills/engflow-common/references/specification-core.md) |
+| How do I change **effective behavior and acceptance together**? | [Specify: specification change](../../skills/engflow-specify/references/specification-core.md) |
 | Does a technical premise **hold at runtime**? | [PoC: bounded experiment](../../skills/engflow-poc/references/experiment-core.md), only with execution authority |
 | How do I build or assess maintainable code? | [Shared code quality](../../skills/engflow-implement/references/code-quality.md) |
 | What **architectural guarantees** must code preserve? | [Design: binding contract guidance](../../skills/engflow-design/references/design-core.md#preserve-architectural-guarantees) |

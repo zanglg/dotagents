@@ -1,9 +1,9 @@
 # dotagents
 
 Portable, prompt-only skills for a personal agent workspace. Copy all
-`skills/engflow-*` folders into your host's skill directory, including the
-shared resource directory; using them requires no Python runtime, evaluation
-framework or specific agent host.
+`skills/engflow-*` directories into your host's skill directory; `engflow-common`
+contains shared resources, not an invocable Skill. Using them requires no Python
+runtime, evaluation framework or specific agent host.
 
 ## Available skills
 

@@ -2,8 +2,10 @@
 
 Deliberation exists to establish actionable clarity, not exhaust a
 questionnaire. Apply it to material choices within the active caller's
-responsibility. For Specify, use [interaction guidance](../../engflow-specify/references/interaction.md)
-and [Specify boundaries](../../engflow-specify/SKILL.md#boundaries) for intent and persistence.
+responsibility. For Specify, use
+[interaction guidance](../../engflow-specify/references/interaction.md) and
+[Specify boundaries](../../engflow-specify/SKILL.md#boundaries) for intent
+and persistence.
 
 Discover what can be known through the
 [research method](../../engflow-research/references/research-core.md).
