@@ -76,8 +76,8 @@ Supply a neutral brief without seeding a preferred conclusion:
   files.
 - **Effective contracts:** applicable requirements, accepted decisions and
   binding design guarantees (distinct from illustrative sketches).
-- **Focus and constraints:** requested focus or defect lens, the shared code-quality method when applicable,
-  and strict read-only limits.
+- **Focus and constraints:** requested focus or defect lens, the shared
+  code-quality method when applicable, and strict read-only limits.
 - **Boundary rules:** inspect source and existing evidence only; do not edit
   files, run mutating builds/tests/probes or delegate further.
 

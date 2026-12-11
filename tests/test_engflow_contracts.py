@@ -201,9 +201,12 @@ class EngflowIntegrationContracts(unittest.TestCase):
         review = read(sources[2])
         self.assertIn("demonstrated maintenance burden", review)
         self.assertIn("Do not require an existing runtime failure", review)
-        self.assertIn("including\nmaintainability defects", review)
+        self.assertRegex(review, r"including\s+maintainability\s+defects")
         self.assertIn("Strictly **read-only**", read(sources[3]))
-        self.assertIn("not\nmandatory class", read(method.relative_to(ROOT)))
+        self.assertRegex(
+            read(method.relative_to(ROOT)),
+            r"not\s+mandatory\s+class",
+        )
 
     def test_plan_and_design_engineering_depth_contracts(self):
         plan_skill = Path("skills/engflow-plan/SKILL.md")

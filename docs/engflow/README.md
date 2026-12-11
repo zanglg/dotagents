@@ -48,10 +48,10 @@ Engflow separates **collaborative decision-making** from **autonomous execution*
   [code-quality method](../../skills/engflow-implement/references/code-quality.md)
   throughout coding, running layered checks, reviewing the integrated change,
   fixing substantiated in-scope correctness and maintainability defects and
-  re-verifying. Passing tests alone is insufficient. It pauses for human input only when an effective
-  binding contract proves infeasible, stalled root-cause debugging exposes a
-  requirement/design gap, or an action requires separate external, destructive or
-  publication permission.
+  re-verifying. Passing tests alone is insufficient. It pauses for human input
+  only when an effective binding contract proves infeasible, stalled root-cause
+  debugging exposes a requirement/design gap, or an action requires separate
+  external, destructive or publication permission.
 
 For non-trivial Design work with material structural uncertainty, the agent
 can [reason through an evolving skeleton](../../skills/engflow-design/references/design-core.md#reason-through-an-evolving-skeleton):

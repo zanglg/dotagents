@@ -12,7 +12,7 @@ This project follows Semantic Versioning and uses Conventional Commits.
   code-quality judgment across implementation, review and read-only refactor
   assessment; recognize evidence-backed maintainability findings without a
   current runtime failure, fix material in-scope defects and re-verify. Keep
-  architecture proportional, authority unchanged and new Skills optional.
+  architecture proportional and authority unchanged.
 
 - Reason through an evolving minimal Design skeleton when structural or
   integration uncertainty is material: trace critical paths and contracts,
