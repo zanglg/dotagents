@@ -8,6 +8,9 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Added
 
+- Add `in-your-own-words`, a standalone skill for checking how the agent
+  understands your goals and the problem you want to solve.
+
 - Make correct, maintainable code an Implement completion contract. Share
   code-quality judgment across implementation, review and read-only refactor
   assessment; recognize evidence-backed maintainability findings without a
