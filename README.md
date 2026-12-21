@@ -11,6 +11,7 @@ runtime, evaluation framework or specific agent host.
 | --- | --- |
 | [diagram-aesthetics](skills/diagram-aesthetics/README.md) | Shared visual identity for diagrams and scientific charts, independent of drawing tools and domain notation |
 | [in-your-own-words](skills/in-your-own-words/README.md) | Ask the agent to restate your goals and the problem you want to solve |
+| [sys-exec-model](skills/sys-exec-model/README.md) | OS- and architecture-agnostic execution-path analysis, system invariants and concurrency semantics |
 | [semver-bump](skills/semver-bump/README.md) | SemVer recommendations and confirmed version updates |
 | [engflow-handoff](skills/engflow-handoff/README.md) | Standalone session transfer and safe resumption for coding, research, design or other work |
 | [engflow-plan](skills/engflow-plan/README.md) | Turn a goal and available requirements into practical delivery milestones and dependencies |
@@ -34,7 +35,8 @@ restart the entire feature. Task decomposition is optional and handled within
 Plan or Implement, not as a separate stage. See the
 [Engflow guide](docs/engflow/README.md) for responsibilities and composition.
 
-`diagram-aesthetics`, `in-your-own-words` and `semver-bump` install individually.
+`diagram-aesthetics`, `in-your-own-words`, `sys-exec-model` and `semver-bump`
+install individually.
 Preserve local customizations when updating. This repository's `AGENTS.md` governs its own
 development; do not inject it as a global policy into target projects.
 

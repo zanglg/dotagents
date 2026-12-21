@@ -8,6 +8,10 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Added
 
+- Add `sys-exec-model`, a standalone skill for architecture-agnostic execution
+  path analysis and design with explicit control/data paths, concurrency
+  semantics, invariant checks, and unknown boundaries.
+
 - Add `in-your-own-words`, a standalone skill for checking how the agent
   understands your goals and the problem you want to solve.
 
