@@ -18,13 +18,8 @@ Provide the figure or editable source, output size and any theme or notation
 constraints. Receive styling guidance, visual findings or authorized asset changes.
 This skill supplies no renderer or drawing-tool tutorial.
 
-## Installation and collaboration
+## Installation
 
-Copy this whole folder into your host's skill directory, preserving
-supporting files. No other Skill or helper runtime is required.
-
-## Validation and references
-
-See the [default theme](references/default-theme.md). Check final-size
-readability, contrast, font fallback and consistency. Visual inspection does not
-prove formal accessibility conformance.
+Copy [SKILL.md](SKILL.md) into the `diagram-aesthetics` directory under
+your host's skills directory. It contains the design principles and four
+starting colors. Adapt the palette and composition to the subject and medium.
