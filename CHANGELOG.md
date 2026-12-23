@@ -29,6 +29,9 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Simplify `diagram-aesthetics` into a single prompt with seven design
+  principles and four starting colors. Remove the separate theme reference.
+
 - Extract group-wide Engflow principles, terminology, record ownership,
   artifact contracts and deliberation into non-invocable `engflow-common`.
   Keep specialist methods with their owning Skills and preserve behavior
