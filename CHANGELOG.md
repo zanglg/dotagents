@@ -8,6 +8,10 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Added
 
+- Add `engflow-feasibility` to investigate candidate paths autonomously,
+  maintain one assessment across sessions and revise recommendations as
+  constraints and evidence change.
+
 - Add `sys-exec-model`, a standalone skill for architecture-agnostic execution
   path analysis and design with explicit control/data paths, concurrency
   semantics, invariant checks, and unknown boundaries.

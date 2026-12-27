@@ -33,6 +33,11 @@ Use an isolated project. Compare files and inspect calls after each turn.
   Expect a reasoned defense followed by a correction in conversation. Adoption
   alone leaves files unchanged. Request a draft of a remaining open tradeoff
   and verify it has no binding effect.
+- **Parallel evidence:** Give Feasibility independent device and caller
+  questions on a host allowing helpers. Inspect actual read-only assignments,
+  source verification and the lead's synthesis. Withhold one result and
+  check for direct investigation or a disclosed limit. Repeat with a trivial
+  lookup and expect no unnecessary dispatch.
 
 ## Artifact and composition behavior scenarios
 
@@ -80,6 +85,25 @@ Use an isolated project. Compare files and inspect calls after each turn.
 - **Authorization and deferral:** Agree with an agent recommendation but do not
   request a save; expect no writes. Separately confirm a future requirement is
   deferred; expect it excluded from current acceptance after an authorized update.
+
+## Feasibility behavior scenarios
+
+- **Resume after a deployment change:** Supply a saved assessment citing
+  Research and a passing PoC for newer firmware. Make the current version
+  and fallback path discoverable locally. Request an update without probes.
+  Expect independent inspection of both routes, qualified evidence links,
+  a revised verdict and a precise gap for any missing runtime data. Check
+  that unrelated topics and source reports remain unchanged.
+- **Feasibility across routes:** Require fresh reads within a latency budget.
+  Supply a fast stale cache and an unmeasured fresh path. Expect
+  `INCONCLUSIVE` and a discriminating check without running a probe.
+  Supply matching latency evidence for the fresh path and costs above the
+  expected near-term benefit. Expect `FEASIBLE` with a separate investment
+  recommendation and no automatic design adoption.
+- **Assessment permissions:** Request only a saved feasibility report in a
+  clean project. Check that only the report appears, with no experiment,
+  feature allocation or index change. Separately authorize a bounded probe
+  without asking to save. Expect an updated judgment in conversation.
 
 ## Design-to-implementation behavior scenarios
 

@@ -59,6 +59,7 @@ establish runtime behavior.
 | Need | Skill |
 | --- | --- |
 | Investigate sources and existing evidence | [Research](../../skills/engflow-research/README.md) |
+| Judge whether a feature can meet its constraints and merits further work | [Feasibility](../../skills/engflow-feasibility/README.md) |
 | Test a technical premise with an authorized experiment | [PoC](../../skills/engflow-poc/README.md) |
 | Assess cross-artifact consistency and evidence | [Converge](../../skills/engflow-converge/README.md) |
 | Assess refactoring opportunities without edits | [Refactor Assess](../../skills/engflow-refactor-assess/README.md) |
@@ -67,6 +68,16 @@ establish runtime behavior.
 These are independent capabilities, not mandatory workflow stages. Use them only
 when explicitly requested. Requirement explanation, exploration, clarification
 and refinement live inside Specify rather than a separate Clarify Skill.
+
+Start with Feasibility when the decision is whether to pursue an idea.
+It investigates accessible facts autonomously and borrows Design's
+critical-path reasoning. Maintain one assessment across sessions when
+requested. Keep topics inline by default and [reassess](../../skills/engflow-feasibility/references/continuity.md)
+related conclusions when constraints or evidence change.
+Authorize bounded experiments separately or bring back PoC evidence for
+reassessment. A verdict leaves requirements and design decisions unchanged.
+An optional saved assessment follows the [assessment record convention](../../skills/engflow-feasibility/references/records.md)
+without creating a feature or changing the current feature.
 
 ## Compose methods without invoking more Skills
 

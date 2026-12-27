@@ -51,6 +51,25 @@ class EngflowIntegrationContracts(unittest.TestCase):
             self.assertFalse((installed / "skills/engflow-common/SKILL.md").exists())
             self.assertEqual(errors, [])
 
+    def test_feasibility_reuses_specialist_methods(self):
+        skill = Path("skills/engflow-feasibility/SKILL.md")
+        core = skill.parent / "references/feasibility-core.md"
+        self.assertIn(ROOT / core, {
+            resolve_local_target(skill, target)[0]
+            for target in markdown_link_targets(skill)
+        })
+        methods = {
+            resolve_local_target(core, target)[0]
+            for target in markdown_link_targets(core)
+        }
+        for owner, method in (
+            ("research", "research-core.md"),
+            ("design", "design-core.md"),
+            ("poc", "experiment-core.md"),
+            ("common", "decision-core.md"),
+        ):
+            self.assertIn(ROOT / f"skills/engflow-{owner}/references" / method, methods)
+
     def test_specify_links_authoritative_interaction_and_methods(self):
         skill_path = Path("skills/engflow-specify/SKILL.md")
         skill_links = {
@@ -312,6 +331,7 @@ class EngflowIntegrationContracts(unittest.TestCase):
         for source in (
             common / "principles.md",
             Path("skills/engflow-specify/SKILL.md"),
+            Path("skills/engflow-feasibility/SKILL.md"),
         ):
             with self.subTest(source=source):
                 targets = {resolve_local_target(source, link)[0]
