@@ -36,6 +36,8 @@ This project follows Semantic Versioning and uses Conventional Commits.
 - Condense Engflow instructions, align template guidance with the artifact
   contract and move host scenarios into a dedicated validation guide.
 
+- Shorten SemVer and execution-path instructions.
+
 - Keep Engflow discussions separate from authorized record updates. Check
   evidence and adoption before recording decisions, and prefer parallel
   read-only investigation for independent questions when useful and allowed.
