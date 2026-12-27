@@ -17,6 +17,8 @@ Examples:
 
 Plan owns intended delivery structure. Implement owns observed progress and
 evidence. Load [planning craft](references/planning-core.md) for risk-first
-sequencing, contract-first decoupling and safe migrations; use the
-[execution-plan outline](assets/execution-plan.md) when useful and the
-[task outline](assets/tasks.md) only when justified.
+sequencing, early interface decisions and safe migrations. For new records
+without a project format, follow the
+[artifact contract](../engflow-common/references/artifact-contract.md)
+and [plan template](assets/execution-plan.md). Use the [task template](assets/tasks.md)
+only for a separate task record.

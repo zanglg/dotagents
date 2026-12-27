@@ -1,9 +1,7 @@
 ---
 name: engflow-refactor-assess
 description: >
-  Assess existing code for behavior-preserving refactoring with evidence-backed
-  maintenance benefit, compatibility risks and no file modifications.
-  Use only on explicit assessment request.
+  Assess the benefits and risks of behavior-preserving refactoring without edits.
 disable-model-invocation: true
 ---
 
@@ -11,34 +9,27 @@ disable-model-invocation: true
 
 ## Purpose
 
-Evaluate whether existing code warrants behavior-preserving refactoring based on
-demonstrated maintenance burden and risk.
+Identify maintenance costs that justify changing existing code.
 
 ## Principles
 
-Follow the [engineering principles](../engflow-common/references/principles.md) within this Skill's scope.
+Follow the [engineering principles](../engflow-common/references/principles.md).
+Apply [code quality](../engflow-implement/references/code-quality.md) to the
+code, callers and contracts. Treat smells and size as clues. Check external
+callers and dynamic dispatch before declaring code dead.
 
-- Apply the shared [code-quality method](../engflow-implement/references/code-quality.md)
-  as assessment criteria, not as implementation authority.
-- Inspect target code alongside callers, contracts and real maintenance pain,
-  recommending only changes whose net benefit outweighs indirection, migration
-  cost and regression risk.
-- Treat code smells and size metrics as cues rather than automatic defects;
-  recommending no change is valid when existing code is clear enough.
-- Account for external callers and dynamic dispatch -- absent local references
-  alone do not prove dead code.
-- Ground proposals in source evidence, using
-  [judgment examples](references/judgment.md) for close calls and
-  [read-only delegation](../engflow-research/references/delegation.md) when
-  parallel source lookup helps.
+Recommend changes only when demonstrated benefits outweigh indirection,
+migration and regression risks. Use [examples](references/judgment.md)
+for close calls and [parallel read-only investigation](../engflow-research/references/delegation.md)
+for independent subsystem checks when permitted and useful.
 
 ## Boundaries
 
-Strictly **read-only**: do not edit sources, write report/scratch files, run
-mutating checks or invoke other Skills.
+Strictly **read-only**. Never edit sources, write reports or scratch files,
+run mutating checks or invoke other Skills.
 
 ## Completion
 
-Report supported, prioritized recommendations (location, concrete burden,
-minimal change, expected benefit, compatibility risks and verification checks)
-and coverage limits, or state clearly that no refactor is justified.
+Prioritize findings by maintenance burden. Give locations, evidence,
+minimal changes, benefits, compatibility risks, checks and coverage limits.
+Say when the evidence warrants no change.

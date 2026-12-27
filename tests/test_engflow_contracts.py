@@ -1,7 +1,7 @@
 """Structural integration checks for Engflow's composed methods and contracts.
 
 Runtime agent behavior is covered by the host-level scenarios in
-docs/engflow/README.md, not by these repository text checks.
+docs/engflow/validation.md, not by these repository text checks.
 """
 
 import re
@@ -195,20 +195,46 @@ class EngflowIntegrationContracts(unittest.TestCase):
                      for target in markdown_link_targets(source)}
             with self.subTest(source=source):
                 self.assertIn(method, links)
-        implement = read(sources[0])
-        self.assertIn("throughout coding", implement)
-        completion = implement.split("## Completion", 1)[1]
-        self.assertIn("maintainable", completion)
-        self.assertIn("Passing tests alone is insufficient", completion)
-        review = read(sources[2])
-        self.assertIn("demonstrated maintenance burden", review)
-        self.assertIn("Do not require an existing runtime failure", review)
-        self.assertRegex(review, r"including\s+maintainability\s+defects")
-        self.assertIn("Strictly **read-only**", read(sources[3]))
-        self.assertRegex(
-            read(method.relative_to(ROOT)),
-            r"not\s+mandatory\s+class",
-        )
+
+    def test_review_and_assessment_boundaries(self):
+        base = Path("skills/engflow-implement")
+        review = base / "references/review-core.md"
+        targets = {resolve_local_target(review, link)[0]
+                   for link in markdown_link_targets(review)}
+        self.assertIn(ROOT / base / "references/scope.md", targets)
+        implementation = read(base / "SKILL.md")
+        self.assertRegex(implementation.split("## Completion", 1)[1], r"(?i)\bmaintainab\w+")
+        self.assertRegex(read(review), r"(?i)\bmaintainab\w+")
+        for skill in ("refactor-assess", "converge"):
+            with self.subTest(skill=skill):
+                bounds = read(f"skills/engflow-{skill}/SKILL.md").split(
+                    "## Boundaries", 1
+                )[1].split("## Completion", 1)[0]
+                self.assertRegex(bounds, r"(?i)\bread[- ]only\b")
+
+    def test_design_routes_evidence_to_specialist_methods(self):
+        base = Path("skills/engflow-design")
+        core = base / "references/design-core.md"
+        for source in (base / "SKILL.md", base / "README.md"):
+            links = {resolve_local_target(source, link)
+                     for link in markdown_link_targets(source)}
+            self.assertIn((ROOT / core, "evidence-and-readiness"), links)
+        methods = {resolve_local_target(core, link)[0]
+                   for link in markdown_link_targets(core)}
+        for path in ("research/references/research-core.md",
+                     "poc/references/experiment-core.md"):
+            self.assertIn(ROOT / f"skills/engflow-{path}", methods)
+
+    def test_default_record_guides_link_contract_and_template(self):
+        for skill, template in (
+            ("specify", "spec.md"), ("design", "design.md"), ("plan", "execution-plan.md")
+        ):
+            guide = Path(f"skills/engflow-{skill}/README.md")
+            targets = {resolve_local_target(guide, link)[0]
+                       for link in markdown_link_targets(guide)}
+            with self.subTest(skill=skill):
+                self.assertIn(ROOT / guide.parent / "assets" / template, targets)
+                self.assertIn(ROOT / "skills/engflow-common/references/artifact-contract.md", targets)
 
     def test_plan_and_design_engineering_depth_contracts(self):
         plan_skill = Path("skills/engflow-plan/SKILL.md")
@@ -254,11 +280,16 @@ class EngflowIntegrationContracts(unittest.TestCase):
                         "execution authority", "runtime", "evidence"):
             with self.subTest(concept=concept):
                 self.assertIn(concept, method)
-        self.assertIn("not a required artifact", read(guide))
 
         contract = read("skills/engflow-common/references/artifact-contract.md")
         self.assertIn("| Implementation Blueprint | Conditional |", contract)
-        self.assertIn("material feasibility reasoning", contract)
+        self.assertIn("## Implementation Blueprint", read("skills/engflow-design/assets/design.md"))
+
+    def test_maintainer_scenarios_are_reachable_from_both_guides(self):
+        for guide in (Path("README.md"), Path("docs/engflow/README.md")):
+            targets = {resolve_local_target(guide, link)[0]
+                       for link in markdown_link_targets(guide)}
+            self.assertIn(ROOT / "docs/engflow/validation.md", targets, str(guide))
 
     def test_shared_foundation_is_resource_only_and_complete(self):
         common = ROOT / "skills/engflow-common"
@@ -266,13 +297,27 @@ class EngflowIntegrationContracts(unittest.TestCase):
         self.assertFalse((common / "SKILL.md").exists())
         for name in (
             "principles.md", "terminology.md", "feature-records.md",
-            "artifact-contract.md", "decision-core.md",
+            "artifact-contract.md", "decision-core.md", "persistence.md",
         ):
             with self.subTest(reference=name):
                 self.assertTrue((common / "references" / name).is_file())
                 self.assertFalse(
                     (ROOT / "skills/engflow-specify/references" / name).exists()
                 )
+
+    def test_persistence_and_parallel_investigation_are_reachable(self):
+        common = Path("skills/engflow-common/references")
+        persistence = ROOT / common / "persistence.md"
+        delegation = ROOT / "skills/engflow-research/references/delegation.md"
+        for source in (
+            common / "principles.md",
+            Path("skills/engflow-specify/SKILL.md"),
+        ):
+            with self.subTest(source=source):
+                targets = {resolve_local_target(source, link)[0]
+                           for link in markdown_link_targets(source)}
+                self.assertIn(persistence, targets)
+                self.assertIn(delegation, targets)
 
     def test_shared_principles_and_artifact_contract(self):
         base = ROOT / "skills/engflow-common/references"

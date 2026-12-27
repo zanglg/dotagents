@@ -29,6 +29,13 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Condense Engflow instructions, align template guidance with the artifact
+  contract and move host scenarios into a dedicated validation guide.
+
+- Keep Engflow discussions separate from authorized record updates. Check
+  evidence and adoption before recording decisions, and prefer parallel
+  read-only investigation for independent questions when useful and allowed.
+
 - Simplify `diagram-aesthetics` into a single prompt with seven design
   principles and four starting colors. Remove the separate theme reference.
 

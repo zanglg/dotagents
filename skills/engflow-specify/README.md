@@ -2,10 +2,8 @@
 
 [SKILL.md](SKILL.md) is the authoritative contract.
 
-Specify is an intent-driven specification-engineering capability. It works with
-new ideas and existing Specs. It understands what the user wants to do, helps
-explore uncertain requirements, explains existing requirements, and refines the
-formal Spec when a change is requested.
+Use Specify to explain a requirement, explore alternatives or revise behavior
+and acceptance together.
 
 Examples:
 - "Create a Spec from this discussion."
@@ -14,11 +12,15 @@ Examples:
 - "Add Google OAuth as a secondary login method and update the Spec."
 - "That's not what I meant; users can only export their own data."
 
-Explanation and discussion are read-only. Clear requests to create or change the
+Explanation and discussion are read-only. During ongoing maintenance, the
+agent checks proposed changes against callers and acceptance criteria and
+waits for material choices to be settled before updating the Spec. A one-time
+save ends when fulfilled. Clear requests to create or change the
 Spec can proceed without a redundant confirmation. Ambiguous intent is clarified
 before writing. Material Spec creation and revisions receive a proportionate
 quality check; an independent reviewer is used when the host supports subagents.
 
-Reuse the selected feature and project conventions. The
-[Spec outline](assets/spec.md) is optional. A saved Spec does not authorize
-design, implementation or downstream changes.
+Preserve existing formats and IDs. For a new Spec without a project format,
+use the [Spec template](assets/spec.md) under the
+[artifact contract](../engflow-common/references/artifact-contract.md).
+A saved Spec grants no downstream permissions.

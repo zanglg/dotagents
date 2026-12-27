@@ -1,46 +1,24 @@
 # Specify interaction guidance
 
-Judge user intent from conversation and project context rather than keyword
-triggers. `SKILL.md` governs write boundaries; these patterns calibrate
-ambiguous transitions between exploration and persistence.
+Interpret intent in context. Apply [persistence](../../engflow-common/references/persistence.md)
+to each issue. Ask about writing only when intent remains unclear.
 
-## Read-only exploration versus authorized Spec updates
+## Discussion and revision
 
-- **Explain, explore or correct understanding (read-only):** Questions about an
-  existing requirement ("What does REQ-012 mean?"), tentative ideas ("Maybe we
-  should allow custom roles"), or corrections ("Users can export only their own
-  data") stay strictly conversational. When explaining a requirement, separate
-  what the Spec explicitly states, what logically follows and what remains
-  undefined; label inferred rationale as inference.
-- **Apply a requested change (scoped write):** Clear instructions ("Add Google
-  OAuth as a secondary login and update the Spec", or following a discussion
-  with "Let's use custom roles; update the Spec") authorize updating the
-  affected requirements and acceptance directly without redundant confirmation.
-  Ask "Do you want to explore this first, or should I update the Spec?" only
-  when file-write intent is genuinely unclear.
-
-## Subtle intent boundaries
-
-- **Reopening settled decisions:** When a user reconsiders an earlier choice,
-  explore behavioral and acceptance impacts without demanding proof that the
-  prior choice was wrong. Keep the new direction as a proposal until adopted,
-  and write it only when a Spec update is requested or already authorized.
-- **Confirmed requirement with a separate coding gate:** "Tabs must restore
-  after restart; update the Spec, but wait before coding" confirms and persists
-  the requirement now while keeping implementation gated. Do not label an
-  agreed requirement speculative merely because coding comes later.
-- **Confirmed-and-deferred versus rejected:** Scope confirmed for a future
-  delivery ("We want split panes later, not in this release") is recorded as
-  deferred with any revisit condition, excluded from current acceptance, and
-  kept distinct from rejected ideas or unconfirmed agent suggestions.
-
-## Ask high-leverage questions
-
-Inspect accessible project sources before asking the user. Ask only questions
-that materially change behavior, scope, constraints or acceptance, preferring
-one prerequisite question at a time when later questions depend on the answer.
-State why the choice matters and pair concise options with a recommended
-default and tradeoff whenever evidence supports one.
+- **Explanation.** For "What does REQ-012 mean?" distinguish explicit text,
+  implications and undefined behavior. Label inferred rationale. A correction
+  to your interpretation can leave the Spec unchanged.
+- **Ongoing maintenance.** "Would returning an error be simpler than waiting?"
+  calls for checking retries, failure semantics and acceptance. Explain the
+  effects without editing. "That makes sense" leaves the choice open.
+  "Use the retry behavior we just defined" settles it if consequences are
+  clear. Apply it under the active maintenance grant.
+- **Explicit revision.** "Restore tabs after restart. Update the Spec but
+  wait before coding" settles behavior and authorizes the Spec change.
+  Update acceptance with it. Leave implementation untouched.
+- **Deferred scope.** In an authorized revision, record confirmed future
+  work with any revisit condition. Exclude it from current acceptance.
+  Rejected ideas and tentative suggestions do not qualify.
 
 ## Independent validation and revision re-check
 

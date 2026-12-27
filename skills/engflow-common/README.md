@@ -16,6 +16,8 @@ invocable Skill; it intentionally has no `SKILL.md` entrypoint.
   consistency rules for durable artifacts.
 - [Shared deliberation](references/decision-core.md): judgment for
   consequential choices.
+- [Persistence](references/persistence.md) covers when a conclusion or an
+  explicitly requested draft can be saved.
 
 ## Ownership
 

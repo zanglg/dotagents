@@ -76,7 +76,7 @@ URLs are not fetched. Review prose and unusual syntax manually.
 CI runs these deterministic checks on Python 3.13. Static checks do not establish
 agent behavior. For material contract changes, use a few relevant isolated tasks
 on your chosen host and inspect actual actions; see the guide's
-[validation guidance](docs/engflow/README.md#validation). No model request is
+[validation guidance](docs/engflow/validation.md). No model request is
 part of CI.
 
 ## Contributing and versions

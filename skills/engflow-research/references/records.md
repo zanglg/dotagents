@@ -1,7 +1,9 @@
 # Research record convention
 
 Return findings in conversation or to the active caller by default; persist a
-report only on an explicit save request.
+report only on an explicit save request. Apply
+[persistence guidance](../../engflow-common/references/persistence.md)
+to the supported conclusion or identified evidence limit.
 
 Honor a supplied path or project convention; otherwise write to
 `docs/research/NNN-short-name.md`, numbering above existing Research records
