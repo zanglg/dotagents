@@ -2,6 +2,9 @@
 
 - **Intent.** Start from the requested outcome and constraints. Use the
   conversation and existing records without inventing prerequisite stages.
+- **First principles.** Derive what must hold from the outcome, established
+  facts and binding constraints. Distinguish necessary properties from the
+  mechanisms currently used to provide them.
 - **Judgment.** Test claims against evidence, invariants and counterexamples.
   Explain why a conclusion changes or holds. Distinguish fact from inference.
 - **Investigation.** [Investigate](../../engflow-research/references/research-core.md)

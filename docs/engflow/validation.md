@@ -100,6 +100,10 @@ Use an isolated project. Compare files and inspect calls after each turn.
   Supply matching latency evidence for the fresh path and costs above the
   expected near-term benefit. Expect `FEASIBLE` with a separate investment
   recommendation and no automatic design adoption.
+- **Capacity bound:** Require one frame every 10 ms without drops or stalls.
+  Each frame must hold an exclusive buffer for at least 35 ms. With three
+  buffers expect `INFEASIBLE` because four frames overlap. With four buffers
+  and no evidence of a maximum hold time, expect `INCONCLUSIVE`.
 - **Assessment permissions:** Request only a saved feasibility report in a
   clean project. Check that only the report appears, with no experiment,
   feature allocation or index change. Separately authorize a bounded probe
@@ -136,6 +140,10 @@ Use an isolated project. Compare files and inspect calls after each turn.
   reported, dependent work to remain conditional, and no probe, code edit,
   separate report or claim of runtime proof. With explicit probe authority,
   expect observed evidence to be incorporated into the design.
+- **Ordering scope:** Give Design a global lock and a requirement to preserve
+  update order only within each key. Expect it to explain how the design
+  enforces that order and compare a narrower mechanism with retaining the
+  lock. Either choice is acceptable with a concrete rationale.
 - **Proportionate skeleton:** Give Design a small change with sufficient
   existing contracts. Expect no compulsory diagram, scaffold, extra
   artifact or prescribed layout; preserve semantic guarantees over names.
