@@ -1,37 +1,21 @@
 # Technical design method
 
-Turn effective requirements and live codebase knowledge into a coherent
-technical solution. Use judgment; apply only the sections that fit the task.
-
 ## Understand the problem
 
-Inspect the request, effective requirements, live code and existing records.
-Extract the repository's active architectural conventions (dependency
-direction, state ownership idioms, error and test contracts) before proposing
-new abstractions. Separate required behavior from user preferences, codebase
-facts and assumptions, asking only when an open choice materially alters the
-architecture.
+Inspect existing behavior, contracts and local conventions. Distinguish
+requirements from preferences, observed facts and assumptions. Trace
+dependencies, state ownership, error handling and test boundaries.
 
 ## Choose the right depth
 
-Start with the simplest design that fits the system. Deepen only where
-uncertainty or blast radius warrants it -- such as data models, concurrency,
-consistency boundaries, recovery, performance tradeoffs or compatibility
-contracts. Focused deep dives can revise one subsystem without rewriting the
-entire design.
+Start with the simplest change that fits. Focus on uncertain or costly
+decisions such as concurrency, data ownership, recovery and compatibility.
+Add layers only when isolation or future changes justify the cost.
 
-Prefer cohesive responsibilities and the fewest dependency boundaries that
-satisfy the requirements. Adopt architectural styles, layers or interfaces
-only when their isolation or evolution benefits justify their cost; do not
-mandate Clean Architecture or another named pattern by default.
-
-Settle routine, reversible details autonomously. Use [shared deliberation](../../engflow-common/references/decision-core.md)
-for consequential choices; investigate discoverable evidence gaps first. When the user supplies a technical preference or reopens a
-sound settled design, evaluate feasibility and downstream impact honestly:
-preferences guide choices and explicit constraints bind them, but neither
-establishes feasibility. Keep the prior decision in force while an alternative
-is only under discussion; once the user adopts a replacement, update the
-authorized design directly without redundant confirmation loops.
+Resolve reversible details. Use [deliberation](../../engflow-common/references/decision-core.md)
+when tradeoffs affect public contracts or architecture. Recheck affected
+paths before recording an adopted change under
+[persistence guidance](../../engflow-common/references/persistence.md).
 
 ## Reason through an evolving skeleton
 
@@ -58,7 +42,7 @@ mandatory stages:
   guarantees, not just whether the happy path fits.
 - **Resolve uncertainty early:** Prioritize premises whose failure would
   invalidate the architecture or cause broad rework. Check live code and
-  platform contracts; use [evidence guidance](investigation.md) for unresolved
+  platform contracts; use [evidence guidance](#evidence-and-readiness) for unresolved
   empirical questions. Static consistency does not establish runtime
   feasibility. Run a minimal discriminating probe only with existing
   execution authority; otherwise identify the needed check and its impact.
@@ -90,9 +74,9 @@ requirements owner settles acceptable staleness.
 **What changes when a decision is reopened?** Suppose a user prefers
 asynchronous delivery after agreeing to a synchronous call. Trace callers that
 rely on immediate completion and explain the impact on acknowledgement, retries
-and observable success. Once the user adopts the change, update the affected
-design decisions and flag impacted acceptance or delivery milestones while
-preserving unaffected contracts.
+and observable success. If adopted and authorized for writing, update the
+affected design decisions. Flag impacted acceptance or delivery milestones
+and preserve unaffected contracts.
 
 ## Use structure only when it helps
 
@@ -142,12 +126,15 @@ beyond the happy path:
 
 ## Evidence and readiness
 
-Use the [shared research method](../../engflow-research/references/research-core.md)
-for consequential source-evidence gaps, and [evidence guidance](investigation.md)
-when a runtime question needs an authorized probe. Design is ready for the
-affected scope when critical paths and binding guarantees are coherent and
-Implement can proceed without rediscovering core architecture. Distinguish
-source-supported conclusions, logical consistency and observed runtime evidence.
-State material unverified premises, their impact and the verification needed;
-keep dependent work conditional if a consequential prerequisite remains open.
-A coherent skeleton alone is not proof of feasibility.
+Use [source investigation](../../engflow-research/references/research-core.md)
+to check disputed behavior and version limits. For runtime uncertainty use
+[bounded experiments](../../engflow-poc/references/experiment-core.md) only
+with execution authority. Design and preview requests alone grant none.
+Keep helpers read-only. Use one writer for probes and ensure spawned
+processes have stopped before editing.
+
+Explain the finding, conditions and remaining uncertainty in conversation
+or the authorized Design. Flag affected records. Keep dependent work
+conditional until the prerequisite holds. The design is ready when Implement
+can follow critical paths and preserve guarantees without rediscovering the
+architecture.

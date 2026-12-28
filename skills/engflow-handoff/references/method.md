@@ -16,7 +16,9 @@ or taking over the process.
 
 ## Save and present
 
-On an explicit save request without a custom path, write to OS temporary
+Apply [persistence guidance](../../engflow-common/references/persistence.md)
+to distinguish adopted changes awaiting a write from proposals still under
+discussion. On an explicit save request without a custom path, write to OS temporary
 storage (`TMPDIR`, `/tmp`, or `TEMP` on Windows) as
 `handoff-YYYY-MM-DD-<project>-<topic-slug>-<unique-suffix>.md` (using `general`
 when projectless, pure ASCII, no secrets or overwrites). Include only populated

@@ -1,9 +1,7 @@
 ---
 name: engflow-research
 description: >
-  Investigate technical questions through source code, specifications and
-  existing evidence; provide grounded conclusions without running experiments
-  or changing production sources.
+  Answer technical questions from source code, specifications and existing observations without experiments.
 disable-model-invocation: true
 ---
 
@@ -11,32 +9,25 @@ disable-model-invocation: true
 
 ## Purpose
 
-Answer a concrete technical question from defensible source evidence without
-requiring prior Skills or stage artifacts.
+Explain current behavior and its limits using traceable evidence.
 
 ## Principles
 
-Follow the [engineering principles](../engflow-common/references/principles.md) within this Skill's scope.
+Follow the [engineering principles](../engflow-common/references/principles.md)
+and [investigation method](references/research-core.md). Trace actual paths,
+versions and configuration. Seek counterexamples. Distinguish observations,
+inferences, proposals and unknowns. Static evidence cannot prove runtime behavior.
 
-- Apply the [shared investigation method](references/research-core.md): inspect
-  actual code paths, versions, specifications and counterevidence rather than
-  relying on general assumptions.
-- Match depth to the question, separating observed facts, reasoned conclusions,
-  proposals and open unknowns; static inspection is not runtime verification.
-- Delegate bounded sub-questions only when fresh context or parallelism helps,
-  following [delegation guidance](references/delegation.md) and verifying
-  consequential claims yourself.
-- Return findings directly in conversation unless saving is explicitly
-  requested under the [research record convention](references/records.md).
+[Delegate independent investigations](references/delegation.md) in parallel
+when useful and permitted. Verify decisive claims yourself.
 
 ## Boundaries
 
-Strictly source-only: do not modify code or configuration, execute tests,
-builds, benchmarks or probes, invoke other Skills, or perform Git/branch
-mutations.
+Inspect existing sources only. Never modify code, configuration or Git state,
+run tests, builds, benchmarks or probes, or invoke other Skills.
+Save a [report](references/records.md) only on explicit request.
 
 ## Completion
 
-Deliver conclusions backed by traceable file/line evidence, material
-counterevidence, version/scope context and any real access or runtime limits
-(plus the saved path if requested).
+Explain the conclusion, reasoning and counterevidence. Cite source locations,
+versions and scope. Identify access or runtime limits and any saved path.

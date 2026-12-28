@@ -36,8 +36,9 @@ within the caller's authority when needed.
 ## Integration and helpers
 
 Return findings, evidence, reasoning, counterevidence and limits at the depth
-needed by the caller. Use [read-only delegation](delegation.md) only when
-independent context or parallel search adds value. Verify consequential claims
+needed by the caller. Prefer [read-only delegation](delegation.md) when
+independent material inquiries can usefully proceed in parallel and the
+caller and host allow it. Verify consequential claims
 against sources before relying on them; recheck after relevant changes.
 Flag stale records. Persistence, execution and report ownership remain with
 the active caller.

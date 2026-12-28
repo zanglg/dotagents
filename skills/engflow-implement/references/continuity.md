@@ -7,8 +7,10 @@ for record ownership, paths and task authority.
 
 ## Checkpoints
 
-Update the checkpoint after verified milestones or before pausing, recording
-only what a fresh session needs to continue safely:
+Apply [persistence guidance](../../engflow-common/references/persistence.md)
+to existing authorized records. Keep unresolved proposals separate from
+execution facts. Update the checkpoint after verified milestones or before
+pausing. Record only what a fresh session needs to continue safely.
 
 - Objective, scope, non-goals and active authority/approval boundaries.
 - Effective Spec, Design and contract paths (or essential request context when

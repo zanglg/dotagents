@@ -1,6 +1,7 @@
 ---
 name: engflow-handoff
-description: "Transfer or resume essential context on explicit request, preserving decisions, source links, outstanding operations and authorization boundaries."
+description: >
+  Transfer or resume session context, including live operations and pending decisions.
 disable-model-invocation: true
 ---
 
@@ -8,32 +9,25 @@ disable-model-invocation: true
 
 ## Purpose
 
-Transfer or resume essential unpersisted session context without duplicating
-accessible project records.
+Preserve what the next session cannot recover from project records.
 
 ## Principles
 
-Follow the [engineering principles](../engflow-common/references/principles.md) within this Skill's scope.
-
-- Capture the next objective, stopping point and read-first source links,
-  preserving only context not already recorded in the repository.
-- Keep settled decisions, open proposals, verified observations and pending
-  approvals or source updates distinct. Preserve exact existing identities and
-  [terminology](../engflow-common/references/terminology.md).
-- Record any live background operations (handle, scope, last observed status
-  and uncertain side effects) and reconcile live repository state and
-  permissions before acting on resume, following the
-  [handoff method](references/method.md).
+Follow the [engineering principles](../engflow-common/references/principles.md)
+and [handoff method](references/method.md). Give the objective, stopping point
+and source links. Preserve [terminology and IDs](../engflow-common/references/terminology.md).
+Distinguish decisions, proposals, observations, pending updates and approvals.
+Identify live operations, handles, scope, last known status and possible effects.
 
 ## Boundaries
 
-Preparing, previewing or inspecting a handoff leaves project files and running
-processes untouched (redact secrets and sensitive paths). On resume, execute
-only the next requested and authorized step without invoking other Skills or
-performing unauthorized commits/pushes.
+Leave project files and processes untouched during preparation or preview.
+Redact secrets and sensitive paths. On resume, reconcile live state and
+permissions before taking the next authorized step. Do not invoke other Skills
+or commit or push without authorization.
 
 ## Completion
 
-Return the handoff in conversation or save it to the authorized destination
-(OS temporary storage by default, reporting the path and first safe action, or
-falling back to conversation output if saving fails).
+Return the handoff in conversation. On an explicit save request, use the
+authorized destination or OS temporary storage by default. Report the path
+and first safe action. Fall back to conversation if saving fails.

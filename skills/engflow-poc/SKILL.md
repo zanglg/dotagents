@@ -1,9 +1,7 @@
 ---
 name: engflow-poc
 description: >
-  Test a technical premise with a minimal authorized experiment and return
-  reproducible evidence. Use on explicit experiment request; not production
-  implementation or implicit execution from Design/Plan.
+  Plan or run a bounded technical experiment and report reproducible evidence.
 disable-model-invocation: true
 ---
 
@@ -11,32 +9,24 @@ disable-model-invocation: true
 
 ## Purpose
 
-Test a consequential technical premise with the smallest discriminating
-experiment when execution is authorized.
+Use the smallest experiment that can distinguish competing outcomes.
 
 ## Principles
 
-Follow the [engineering principles](../engflow-common/references/principles.md) within this Skill's scope.
-
-- Follow the [shared experiment method](references/experiment-core.md): define
-  the premise, discriminating observations, budget and permitted scope before
-  running.
-- Separate supporting, refuting and inconclusive evidence, and distinguish
-  harness failures from premise refutation.
-- Record commands, inputs, environment, relevant failed trials and side effects
-  needed for reproducibility, keeping mutating runs single-writer.
-- Return findings in conversation by default; write a durable report only on an
-  explicit save request under the [record convention](references/records.md).
+Follow the [engineering principles](../engflow-common/references/principles.md)
+and [experiment method](references/experiment-core.md). Define the premise,
+expected observations, scope and budget first. Keep mutating runs single-writer.
+Distinguish support, refutation, inconclusive evidence and harness failure.
 
 ## Boundaries
 
-Design, plan, read-only or report-save requests do not authorize running
-probes. Temporary files needed for an authorized experiment do not grant
-permission to edit production code, write unsolicited reports, invoke other
-Skills or mutate Git/branch state.
+Run only explicitly authorized probes. Design, planning, read-only and save
+requests grant no execution rights. Temporary experiment files grant no
+permission to change production code or Git state. Do not invoke other Skills.
+Save a [report](references/records.md) only on explicit request.
 
 ## Completion
 
-Report the observed results, premise verdict and confidence bounds, executed
-commands, any retained paths or side effects, and what remains unverified for
-production use.
+For planning, explain how to interpret the proposed observations. After a run,
+report the verdict, limits, commands, inputs, environment, results, relevant
+failed trials, retained paths, side effects and gaps for production use.

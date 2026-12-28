@@ -1,8 +1,7 @@
 ---
 name: engflow-implement
 description: >
-  Implement correct, maintainable code within current scope, validate the
-  result, and review it while preserving existing user work.
+  Implement, verify and review maintainable code, or review a change read-only.
 disable-model-invocation: true
 ---
 
@@ -10,57 +9,47 @@ disable-model-invocation: true
 
 ## Purpose
 
-Own **correct, maintainable code and observed evidence**. Execute autonomously from a
-clear request, Spec or plan; optional stage files are not prerequisites.
+Deliver correct, maintainable code within the authorized scope. A clear request
+suffices without stage files.
 
 ## Principles
 
 Follow the [engineering principles](../engflow-common/references/principles.md).
-For review-only work, load [review](references/review-core.md) and
-[Git scope](references/scope.md) before inspection; stay read-only, including
-checks with side effects (do not run them).
-Before editing, inspect the target, effective requirements, live contracts,
-repository conventions and existing user changes.
-Load [execution craft](references/execution-core.md) for unfamiliar code,
-non-trivial debugging, verification design or two failed fix attempts on the
-same failure.
-Preserve [architectural guarantees](../engflow-design/references/design-core.md#preserve-architectural-guarantees)
-(state ownership, responsibilities and invariants), not illustrative layouts.
-Apply the [code-quality method](references/code-quality.md) throughout coding
-and review, including simple changes. Prefer clear intent, cohesive
-responsibilities, explicit state ownership and the simplest sufficient structure.
-Avoid unnecessary indirection, speculative abstractions and unrelated cleanup.
-Code, refactor and diagnose within scope without routine check-ins.
-Never weaken assertions, skip checks or mask failures to pass tests.
-Run proportionate authorized tests, integration and regression checks.
-Review the integrated result using review and scope methods, fix
-substantiated in-scope correctness and maintainability defects and re-verify.
-Load [continuity](references/continuity.md) for substantial, multi-milestone
-or resumed work.
-Use [shared research](../engflow-research/references/research-core.md) for
-material source gaps and [experiment guidance](../engflow-poc/references/experiment-core.md)
+For review-only requests, read [review](references/review-core.md) and
+[scope](references/scope.md) before inspection. Make no edits or checks with
+side effects.
+
+Before editing, inspect requirements, live contracts, conventions and local
+changes. Preserve [architectural guarantees](../engflow-design/references/design-core.md#preserve-architectural-guarantees).
+Apply [code quality](references/code-quality.md) during every change and review.
+Use [execution guidance](references/execution-core.md) for unfamiliar code,
+debugging, verification design or two failed fixes for the same failure.
+Use [continuity](references/continuity.md) for substantial, multi-milestone
+or resumed work. [Investigate](../engflow-research/references/research-core.md)
+source gaps and follow [experiment guidance](../engflow-poc/references/experiment-core.md)
 before authorized probes. Helpers stay read-only.
 
 ## Boundaries
 
-Preserve user work; do not reset, clean or stash it. Follow
-[feature records](../engflow-common/references/feature-records.md).
-Record observed progress in existing authorized plan or task records using
-the [artifact contract](../engflow-common/references/artifact-contract.md).
-Do not expand scope, bypass gates, create unsolicited reports or invoke
-other Skills. A saved plan does not grant execution permission. Commits,
-pushes, branch operations, and destructive or external actions require
-separate authorization.
-Escalate infeasible binding contracts, stalled investigation exposing a
-requirement/design gap, or separate authority needs; continue independent
-safe work.
+Work autonomously in scope. Never reset, clean or stash user work. A saved plan
+grants no execution rights. Record observed progress only in existing authorized
+[feature records](../engflow-common/references/feature-records.md) under the
+[artifact contract](../engflow-common/references/artifact-contract.md).
+Do not bypass gates, create unsolicited reports or invoke other Skills.
+Commits, pushes, branch operations, destructive and external actions require
+separate authority. Escalate infeasible contracts, stalled investigations
+exposing requirement or design gaps, and missing permissions. Continue
+independent safe work.
 
 ## Completion
 
-Completion requires correct and maintainable changed code, preserved binding
-guarantees, and resolution of material in-scope quality findings or explicit
-reporting of blockers. Passing tests alone is insufficient.
-Check changed records and direct references. Report delivered behavior or
-review findings, actual checks with commands and results where applicable,
-review scope and mode, and material verification or approval limits. Claim
-independent review only on a returned separate review.
+For implementation, run authorized tests, integration and regression checks.
+Never weaken assertions, skip checks or mask failures. Review the integrated
+result using the review and scope methods. Fix substantiated in-scope
+correctness and maintainability defects, re-verify and re-review. Check
+changed records and links.
+
+For review only, report findings without applying fixes. In either mode,
+report outcomes, commands, results, review scope and mode, blockers and
+pending approvals. Claim independent review only when a separate reviewer
+returned findings or confirmed no issues.

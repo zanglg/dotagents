@@ -18,6 +18,7 @@ runtime, evaluation framework or specific agent host.
 | [engflow-implement](skills/engflow-implement/README.md) | Implement, test, review and verify code |
 | [engflow-converge](skills/engflow-converge/README.md) | Read-only assessment of requirement, design, plan, implementation and evidence consistency |
 | [engflow-design](skills/engflow-design/README.md) | Technical design with routine agent choices and user participation in consequential questions |
+| [engflow-feasibility](skills/engflow-feasibility/README.md) | Judge whether a feature can meet its constraints and recommend whether to invest further |
 | [engflow-poc](skills/engflow-poc/README.md) | Minimal authorized experiments that test technical premises and return reproducible, qualified evidence |
 | [engflow-research](skills/engflow-research/README.md) | Source-driven investigation of concrete technical questions, with evidence-backed explanations and judgments; no experiment execution |
 | [engflow-specify](skills/engflow-specify/README.md) | Intent-driven specification engineering: understand, explain, explore, refine and validate new or existing Specs |
@@ -76,7 +77,7 @@ URLs are not fetched. Review prose and unusual syntax manually.
 CI runs these deterministic checks on Python 3.13. Static checks do not establish
 agent behavior. For material contract changes, use a few relevant isolated tasks
 on your chosen host and inspect actual actions; see the guide's
-[validation guidance](docs/engflow/README.md#validation). No model request is
+[validation guidance](docs/engflow/validation.md). No model request is
 part of CI.
 
 ## Contributing and versions

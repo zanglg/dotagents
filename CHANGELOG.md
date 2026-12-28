@@ -8,6 +8,10 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Added
 
+- Add `engflow-feasibility` to investigate candidate paths autonomously,
+  maintain one assessment across sessions and revise recommendations as
+  constraints and evidence change.
+
 - Add `sys-exec-model`, a standalone skill for architecture-agnostic execution
   path analysis and design with explicit control/data paths, concurrency
   semantics, invariant checks, and unknown boundaries.
@@ -28,6 +32,15 @@ This project follows Semantic Versioning and uses Conventional Commits.
   verification within existing authority.
 
 ### Changed
+
+- Condense Engflow instructions, align template guidance with the artifact
+  contract and move host scenarios into a dedicated validation guide.
+
+- Shorten SemVer and execution-path instructions.
+
+- Keep Engflow discussions separate from authorized record updates. Check
+  evidence and adoption before recording decisions, and prefer parallel
+  read-only investigation for independent questions when useful and allowed.
 
 - Simplify `diagram-aesthetics` into a single prompt with seven design
   principles and four starting colors. Remove the separate theme reference.

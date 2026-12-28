@@ -32,6 +32,9 @@ unchanged. When authorized creation or selection updates navigation, keep
 
 ## Ownership and persistence
 
+Apply [persistence guidance](persistence.md) before changing any record.
+Ownership identifies where a conclusion belongs. It grants no write access.
+
 - **Specify (`spec.md`):** behavior, scope, external constraints and observable
   acceptance. Discussion, explanation or agreement on a choice does not authorize
   a file write without a clear create/update request or existing write grant.
