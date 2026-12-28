@@ -9,6 +9,11 @@ If a choice changes feasibility, use [deliberation](../../engflow-common/referen
 to surface the decision or give scoped alternatives. Preserve the original
 question even when proposing a narrower one.
 
+Work backward from success to identify conditions every permitted path
+must meet. Where decisive, derive bounds from capacity, timing or resource
+lifetimes. Trace each limit to its source and ask whether changing the
+mechanism removes it. Meeting a necessary bound alone cannot prove feasibility.
+
 ## Investigate until the decision is supported
 
 Use [source investigation](../../engflow-research/references/research-core.md)

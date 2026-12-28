@@ -33,6 +33,9 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Guide Engflow Feasibility to derive necessary conditions and Design to
+  distinguish required guarantees from replaceable mechanisms.
+
 - Condense Engflow instructions, align template guidance with the artifact
   contract and move host scenarios into a dedicated validation guide.
 
