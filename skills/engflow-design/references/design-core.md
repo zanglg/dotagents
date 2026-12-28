@@ -23,10 +23,10 @@ For material structural or integration uncertainty, use a minimal skeleton as
 a working model of the solution, not merely a diagram produced after design.
 Derive responsibilities, information flow and state ownership from required
 behavior and invariants. Prefer the smallest sufficient change to the live
-system. When existing structure adds complexity, ask which guarantee or need
-would suffer without it. Compare a simpler structure with incremental change,
-including compatibility and migration costs. For simple changes, ordinary
-reasoning from existing contracts may suffice.
+system. When inherited structure introduces avoidable complexity or limits
+a viable solution, reconsider it against the guarantees it serves. Compare
+alternatives where justified, including compatibility and migration costs.
+For simple changes, ordinary reasoning from existing contracts may suffice.
 
 Iterate at the depth the problem warrants, rather than treating these as
 mandatory stages:
