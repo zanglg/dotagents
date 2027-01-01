@@ -1,36 +1,24 @@
 ---
 name: sys-exec-model
-description: Trace or design low-level execution paths across scheduling, privilege, isolation, control and data boundaries in systems, firmware, kernels, drivers and runtimes.
+description: Visualize the system behind a technical claim or decision, or walk through how a mechanism works in detail.
 ---
 
-# Execution paths
+Use the question or, when invoked alone, the claim or proposal just discussed.
+Draw the relevant context using the system's own names. Show who runs, which
+objects they act on and what changes. Choose a familiar diagram that makes
+the relationship clear. Skip it when a sentence suffices.
+Distinguish actual behavior from assumptions, examples and proposals.
 
-Map requirements to states and transitions in the target system. Preserve
-constraints and avoid assuming an OS, kernel or ISA.
+For a decision, walk through a concrete case. Pinpoint the step that causes
+the problem, its consequence and what the proposal changes. Say when the
+concern applies and challenge unsupported premises.
 
-## Model each step
+For a deeper walkthrough, follow one operation end to end. Trace control
+and data separately where they diverge. Explain relevant execution contexts,
+ownership, timing and guarantees.
 
-`[Execution Context | Privilege & Isolation | Control: ...; Data: ... | Scheduling & Concurrency]`
+Create an HTML artifact or Markdown artifact. Accept `--md` or `--html`
+before or after the topic.
 
-Identify the executing entity and context, privilege level, isolation domain,
-address space, control trigger, data movement, blocking, scheduling,
-preemption and atomicity. Distinguish task switches from changes in context,
-privilege, isolation or address space. Trace control and data independently,
-including transfers without context switches. Treat synchrony, blocking
-and preemption as separate properties.
-
-## Check the path
-
-Verify context restrictions, synchronization, memory ordering, cache
-coherency and ownership against actual contracts. Flag violations and
-avoidable costs such as transitions, copies and synchronization. Require
-barriers or cache maintenance only where justified by the architecture.
-
-## Output
-
-Return only a transition chain or compact table with all four dimensions.
-Label control and data separately on each transition. Distinguish specified,
-inferred and proposed behavior. Show the supported partial path, marking
-unknowns explicitly. Use `None` for absent mechanisms and `N/A` for
-inapplicable fields. Limit annotations to essential context, violations,
-costs and questions blocking correctness or further design.
+- Default or `--md`: Terminal-friendly Markdown artifact.
+- `--html`: Standalone offline HTML artifact.

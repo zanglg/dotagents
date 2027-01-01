@@ -12,7 +12,7 @@ runtime, evaluation framework or specific agent host.
 | [diagram-aesthetics](skills/diagram-aesthetics/README.md) | Shared visual identity for diagrams and scientific charts, independent of drawing tools and domain notation |
 | [eli5](skills/eli5/README.md) | Explain a topic to a beginner with ASCII diagrams in Markdown or an optional offline HTML page |
 | [in-your-own-words](skills/in-your-own-words/README.md) | Ask the agent to restate your goals and the problem you want to solve |
-| [sys-exec-model](skills/sys-exec-model/README.md) | OS- and architecture-agnostic execution-path analysis, system invariants and concurrency semantics |
+| [sys-exec-model](skills/sys-exec-model/README.md) | Visualize the context behind a technical decision or walk through a system mechanism in detail |
 | [semver-bump](skills/semver-bump/README.md) | SemVer recommendations and confirmed version updates |
 | [engflow-handoff](skills/engflow-handoff/README.md) | Standalone session transfer and safe resumption for coding, research, design or other work |
 | [engflow-plan](skills/engflow-plan/README.md) | Turn a goal and available requirements into practical delivery milestones and dependencies |
