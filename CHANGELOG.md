@@ -36,6 +36,9 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Shorten Engflow guidance while preserving engineering and review contracts.
+  Keep Specify interaction rules local.
+
 - Request a Markdown artifact by default or an HTML artifact with `--html`
   in both `eli5` and `sys-exec-model` for hosts that support artifact sharing.
 

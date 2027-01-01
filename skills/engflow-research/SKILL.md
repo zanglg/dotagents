@@ -14,9 +14,8 @@ Explain current behavior and its limits using traceable evidence.
 ## Principles
 
 Follow the [engineering principles](../engflow-common/references/principles.md)
-and [investigation method](references/research-core.md). Trace actual paths,
-versions and configuration. Seek counterexamples. Distinguish observations,
-inferences, proposals and unknowns. Static evidence cannot prove runtime behavior.
+and [investigation method](references/research-core.md). Static evidence
+cannot prove runtime behavior.
 
 [Delegate independent investigations](references/delegation.md) in parallel
 when useful and permitted. Verify decisive claims yourself.

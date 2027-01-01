@@ -94,7 +94,10 @@ class EngflowIntegrationContracts(unittest.TestCase):
             for target in markdown_link_targets(specification_path)
         }
         interaction = ROOT / "skills/engflow-specify/references/interaction.md"
-        self.assertIn(interaction, decision_links)
+        self.assertFalse(
+            any(target.is_relative_to(ROOT / skill_path.parent) for target in decision_links),
+            "Shared deliberation must not depend on Specify's entrypoint or methods",
+        )
         self.assertIn(interaction, specification_links)
 
     def test_implement_and_review_share_the_design_contract_anchor(self):
@@ -295,6 +298,7 @@ class EngflowIntegrationContracts(unittest.TestCase):
         method = read(core.relative_to(ROOT)).split(
             "## Reason through an evolving skeleton\n", 1
         )[1].split("\n## ", 1)[0]
+        method = " ".join(method.split())
         for concept in ("critical", "state ownership", "invariants",
                         "execution authority", "runtime", "evidence"):
             with self.subTest(concept=concept):
