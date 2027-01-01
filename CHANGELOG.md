@@ -8,6 +8,9 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Added
 
+- Add `eli5` for beginner-friendly visual explanations in terminal-friendly
+  Markdown by default or standalone HTML with `--html`.
+
 - Add `engflow-feasibility` to investigate candidate paths autonomously,
   maintain one assessment across sessions and revise recommendations as
   constraints and evidence change.

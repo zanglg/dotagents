@@ -10,6 +10,7 @@ runtime, evaluation framework or specific agent host.
 | Skill | Purpose |
 | --- | --- |
 | [diagram-aesthetics](skills/diagram-aesthetics/README.md) | Shared visual identity for diagrams and scientific charts, independent of drawing tools and domain notation |
+| [eli5](skills/eli5/README.md) | Explain a topic to a beginner with ASCII diagrams in Markdown or an optional offline HTML page |
 | [in-your-own-words](skills/in-your-own-words/README.md) | Ask the agent to restate your goals and the problem you want to solve |
 | [sys-exec-model](skills/sys-exec-model/README.md) | OS- and architecture-agnostic execution-path analysis, system invariants and concurrency semantics |
 | [semver-bump](skills/semver-bump/README.md) | SemVer recommendations and confirmed version updates |
@@ -36,7 +37,7 @@ restart the entire feature. Task decomposition is optional and handled within
 Plan or Implement, not as a separate stage. See the
 [Engflow guide](docs/engflow/README.md) for responsibilities and composition.
 
-`diagram-aesthetics`, `in-your-own-words`, `sys-exec-model` and `semver-bump`
+`diagram-aesthetics`, `eli5`, `in-your-own-words`, `sys-exec-model` and `semver-bump`
 install individually.
 Preserve local customizations when updating. This repository's `AGENTS.md` governs its own
 development; do not inject it as a global policy into target projects.
