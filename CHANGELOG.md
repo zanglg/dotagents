@@ -36,6 +36,11 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Replace `engflow-handoff` with the independently installed `handoff` skill.
+  Use `$handoff` to save a temporary `*.handoff.md` file and paste the
+  returned read prompt into a fresh session. Use `$handoff preview only`
+  for the previous conversation-only behavior.
+
 - Shorten Engflow guidance while preserving engineering and review contracts.
   Keep Specify interaction rules local.
 

@@ -14,7 +14,7 @@ runtime, evaluation framework or specific agent host.
 | [in-your-own-words](skills/in-your-own-words/README.md) | Ask the agent to restate your goals and the problem you want to solve |
 | [sys-exec-model](skills/sys-exec-model/README.md) | Visualize the context behind a technical decision or walk through a system mechanism in detail |
 | [semver-bump](skills/semver-bump/README.md) | SemVer recommendations and confirmed version updates |
-| [engflow-handoff](skills/engflow-handoff/README.md) | Standalone session transfer and safe resumption for coding, research, design or other work |
+| [handoff](skills/handoff/README.md) | Save context for a fresh session to resume by reading one file |
 | [engflow-plan](skills/engflow-plan/README.md) | Turn a goal and available requirements into practical delivery milestones and dependencies |
 | [engflow-implement](skills/engflow-implement/README.md) | Implement, test, review and verify code |
 | [engflow-converge](skills/engflow-converge/README.md) | Read-only assessment of requirement, design, plan, implementation and evidence consistency |
@@ -37,7 +37,7 @@ restart the entire feature. Task decomposition is optional and handled within
 Plan or Implement, not as a separate stage. See the
 [Engflow guide](docs/engflow/README.md) for responsibilities and composition.
 
-`diagram-aesthetics`, `eli5`, `in-your-own-words`, `sys-exec-model` and `semver-bump`
+`diagram-aesthetics`, `eli5`, `handoff`, `in-your-own-words`, `sys-exec-model` and `semver-bump`
 install individually.
 Preserve local customizations when updating. This repository's `AGENTS.md` governs its own
 development; do not inject it as a global policy into target projects.

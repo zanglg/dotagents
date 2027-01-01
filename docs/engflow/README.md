@@ -63,7 +63,6 @@ establish runtime behavior.
 | Test a technical premise with an authorized experiment | [PoC](../../skills/engflow-poc/README.md) |
 | Assess cross-artifact consistency and evidence | [Converge](../../skills/engflow-converge/README.md) |
 | Assess refactoring opportunities without edits | [Refactor Assess](../../skills/engflow-refactor-assess/README.md) |
-| Transfer context between sessions | [Handoff](../../skills/engflow-handoff/README.md) |
 
 These are independent capabilities, not mandatory workflow stages. Use them only
 when explicitly requested. Requirement explanation, exploration, clarification
@@ -78,6 +77,9 @@ Authorize bounded experiments separately or bring back PoC evidence for
 reassessment. A verdict leaves requirements and design decisions unchanged.
 An optional saved assessment follows the [assessment record convention](../../skills/engflow-feasibility/references/records.md)
 without creating a feature or changing the current feature.
+
+For cross-session transfer, install [handoff](../../skills/handoff/README.md)
+separately. Engflow can resume from existing records without it.
 
 ## Compose methods without invoking more Skills
 

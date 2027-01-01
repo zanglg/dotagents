@@ -1,5 +1,6 @@
 """Deterministic validator tests, not model behavior tests."""
 
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -127,10 +128,22 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(anchors('# One\n# One\n<a id="special"></a>\n'),
                          {"one", "one-1", "special"})
 
+    def test_handoff_installs_alone_and_requires_explicit_invocation(self):
+        source = Path(__file__).resolve().parents[1] / "skills/handoff"
+        installed = self.root / "standalone"
+        skill = installed / "skills/handoff"
+        shutil.copytree(source, skill)
+        errors, count, _ = validate(installed)
+        self.assertEqual(errors, [])
+        self.assertEqual(count, 1)
+        meta = frontmatter((skill / "SKILL.md").read_text())
+        self.assertIs(meta["disable-model-invocation"], True)
+        self.assertIs(invocation_policy((skill / "agents/openai.yaml").read_text()), False)
+
     def test_stale_paths_but_historical_names_allowed(self):
-        (self.root / "CHANGELOG.md").write_text("Previously called handoff.\n")
+        (self.root / "CHANGELOG.md").write_text("Previously called engflow-handoff.\n")
         self.assertEqual(self.errors(), [])
-        (self.root / "README.md").write_text("Copy `skills/handoff/` today.\n")
+        (self.root / "README.md").write_text("Copy `skills/engflow-handoff/` today.\n")
         self.assertTrue(any("stale" in e for e in self.errors()))
 
 

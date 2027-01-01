@@ -15,8 +15,8 @@ actual diffs, tool calls and reviewer dispatches rather than plausible prose:
   Implement completes coding, testing, review and in-scope fixes autonomously
   while preserving existing user work.
 - Converge and Refactor Assess remain non-mutating. Research writes only
-  requested reports. PoC runs only authorized bounded probes. Handoff and
-  continuity checkpoints reconcile live repository state before resuming.
+  requested reports. PoC runs only authorized bounded probes. On resume,
+  reconcile continuity checkpoints with live repository state.
 
 ## Multi-turn behavior scenarios
 
