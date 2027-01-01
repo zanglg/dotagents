@@ -115,18 +115,38 @@ ongoing maintenance. A completed one-time edit grants no continuing access.
 Save explicitly requested drafts with open decisions labeled. Observed
 execution checkpoints and handoffs can record genuine blockers.
 
-Follow the [shared feature-record convention](../../skills/engflow-common/references/feature-records.md),
-which is the single source of truth for stage ownership and default paths:
+## Optional documentation setup
+
+Use [Init](../../skills/engflow-init/README.md) to preview, establish or
+update project conventions. On a new project it writes only the conventions
+in `docs/README.md`. Every Skill still accepts a direct request. Saving a
+record never requires running Init.
+
+The [documentation rules](../../skills/engflow-common/references/documentation.md)
+resolve each path and format from explicit instructions, the project guide
+and existing practice, in that order. Existing projects using `specs/`
+keep that directory and its index. The fallback layout is shown below.
+Directories appear as records are created.
 
 ```text
-specs/
-  README.md                 # feature index and Current feature
-  NNN-short-name/
-    spec.md                 # requirements, scope and acceptance (Specify)
-    design.md               # technical approach, contracts and rationale (Design)
-    plan.md                 # delivery milestones and execution checkpoint (Plan / Implement)
-    tasks.md                # optional detailed task record
+docs/
+  README.md                        # optional project documentation guide
+  features/
+    README.md                      # feature index and Current feature
+    NNN-short-name/
+      spec.md                      # requirements and acceptance
+      design.md                    # technical decisions and guarantees
+      plan.md                      # milestones and execution checkpoint
+      tasks.md                     # optional detailed task record
+  research/NNN-short-name.md
+  feasibility/NNN-short-name.md
+  poc/NNN-short-name/report.md
 ```
+
+Follow [feature record ownership](../../skills/engflow-common/references/feature-records.md)
+for selection, updates and cross-session continuity. Each record family has
+its own numbering. Research, feasibility and PoC can serve several features
+or stand alone.
 
 Keep one source of truth per concern. Tasks stay inline in `plan.md` unless a
 separate `tasks.md` has clear value. Create only requested, authorized artifacts;

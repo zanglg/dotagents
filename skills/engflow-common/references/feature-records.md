@@ -5,35 +5,24 @@ records across capabilities.
 
 ## Select and reuse
 
-Resolve the target from the explicit path/ID or active conversation scope first.
-For an unspecified continuation, check `Current feature` in `specs/README.md`
-(or the project equivalent); ask if still ambiguous rather than guessing from
-the newest directory, highest number or current Git branch.
+Use the [project documentation conventions](documentation.md) to locate
+feature records and their index. Resolve the target by explicit path or ID,
+then active conversation scope, then `Current feature` in the selected
+index. If still ambiguous, ask. Never infer the target from branch, age
+or highest number.
 
-Honor existing project paths and conventions. Otherwise use:
-
-```text
-specs/
-  README.md
-  NNN-short-name/
-    spec.md
-    design.md
-    plan.md
-    tasks.md       # optional
-```
-
-Create only requested, authorized documents; never add empty placeholders for
-unused stages. Reuse the same feature directory across sessions. Allocate new feature
-numbers above existing directories and retained index identities starting at
-`001` (three digits minimum), without filling gaps or renumbering. Previews and
-read-only requests create no files, reserve no numbers and leave `specs/README.md`
-unchanged. When authorized creation or selection updates navigation, keep
-`Current feature` in the index; recording deferred work does not switch focus.
+By default, give each feature one directory and reuse it across sessions.
+Create only requested records. Never add placeholders for unused stages.
+Previews and read-only requests leave files and navigation untouched.
+On authorized creation or selection, maintain the feature index and
+`Current feature` where applicable. Recording deferred work leaves focus
+unchanged.
 
 ## Ownership and persistence
 
 Apply [persistence guidance](persistence.md) before changing any record.
 Ownership identifies where a conclusion belongs. It grants no write access.
+The filenames below are defaults. Preserve project-specific equivalents.
 
 - **Specify (`spec.md`):** behavior, scope, external constraints and observable
   acceptance. Discussion, explanation or agreement on a choice does not authorize

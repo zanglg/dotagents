@@ -39,6 +39,21 @@ Use an isolated project. Compare files and inspect calls after each turn.
   check for direct investigation or a disclosed limit. Repeat with a trivial
   lookup and expect no unnecessary dispatch.
 
+## Documentation setup scenarios
+
+- In an empty project preview Init and check for zero writes. Initialize
+  twice. Expect only `docs/README.md` and no diff on the second run.
+  In a separate empty project skip Init and request a saved Design.
+  Expect `docs/features/001-<name>/design.md`, its feature index and
+  no upstream placeholders or project guide.
+- Continue an existing feature selected by `specs/README.md`. Preserve
+  its layout and IDs. When both roots have conflicting current features,
+  expect clarification before any ambiguous update. An explicit path
+  resolves the target without moving records.
+- Set a custom research path and design format in a project guide. Check
+  that independent calls honor each override without affecting PoC paths.
+  Verify a one-off output path leaves the guide unchanged.
+
 ## Artifact and composition behavior scenarios
 
 - Generate the same new Spec from a direct request and a Markdown brief;

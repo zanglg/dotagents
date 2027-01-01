@@ -10,6 +10,8 @@ invocable Skill; it intentionally has no `SKILL.md` entrypoint.
   reasoning and action.
 - [Terminology and identity](references/terminology.md): canonical concepts
   and stable identifiers.
+- [Documentation conventions](references/documentation.md) resolve project paths,
+  formats and defaults with or without Init.
 - [Feature records](references/feature-records.md): ownership, selection and
   persistence of engineering records.
 - [Artifact contract](references/artifact-contract.md): structure and

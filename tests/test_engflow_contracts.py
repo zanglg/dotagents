@@ -51,6 +51,44 @@ class EngflowIntegrationContracts(unittest.TestCase):
             self.assertFalse((installed / "skills/engflow-common/SKILL.md").exists())
             self.assertEqual(errors, [])
 
+    def test_documentation_rules_are_shared(self):
+        rules = ROOT / "skills/engflow-common/references/documentation.md"
+        for source in (
+            "skills/engflow-init/SKILL.md",
+            "skills/engflow-common/references/feature-records.md",
+            "skills/engflow-common/references/artifact-contract.md",
+            "skills/engflow-research/references/records.md",
+            "skills/engflow-feasibility/references/records.md",
+            "skills/engflow-poc/references/records.md",
+        ):
+            with self.subTest(source=source):
+                targets = {resolve_local_target(source, link)[0]
+                           for link in markdown_link_targets(source)}
+                self.assertIn(rules, targets)
+
+    def test_existing_skills_resolve_without_init(self):
+        with tempfile.TemporaryDirectory() as directory:
+            installed = Path(directory)
+            for skill in (ROOT / "skills").glob("engflow-*"):
+                if skill.name != "engflow-init":
+                    shutil.copytree(skill, installed / "skills" / skill.name)
+            self.assertEqual(validate(installed)[0], [])
+
+    def test_documentation_defaults_and_legacy_index(self):
+        rules = read("skills/engflow-common/references/documentation.md")
+        guide = read("docs/engflow/README.md")
+        for path in (
+            "docs/features/README.md",
+            "docs/features/NNN-short-name/",
+            "docs/research/NNN-short-name.md",
+            "docs/feasibility/NNN-short-name.md",
+            "docs/poc/NNN-short-name/report.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn(f"`{path}`", rules)
+        self.assertIn("`specs/README.md`", rules)
+        self.assertIn("`specs/`", guide)
+
     def test_feasibility_reuses_specialist_methods(self):
         skill = Path("skills/engflow-feasibility/SKILL.md")
         core = skill.parent / "references/feasibility-core.md"

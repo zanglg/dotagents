@@ -15,6 +15,7 @@ runtime, evaluation framework or specific agent host.
 | [sys-exec-model](skills/sys-exec-model/README.md) | Visualize the context behind a technical decision or walk through a system mechanism in detail |
 | [semver-bump](skills/semver-bump/README.md) | SemVer recommendations and confirmed version updates |
 | [handoff](skills/handoff/README.md) | Save context for a fresh session to resume by reading one file |
+| [engflow-init](skills/engflow-init/README.md) | Optionally record project documentation paths and formats |
 | [engflow-plan](skills/engflow-plan/README.md) | Turn a goal and available requirements into practical delivery milestones and dependencies |
 | [engflow-implement](skills/engflow-implement/README.md) | Implement, test, review and verify code |
 | [engflow-converge](skills/engflow-converge/README.md) | Read-only assessment of requirement, design, plan, implementation and evidence consistency |

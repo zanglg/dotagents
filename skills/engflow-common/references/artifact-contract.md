@@ -1,7 +1,8 @@
 # Engflow artifact contract
 
-Artifacts are engineering memory, not mandatory stage checkpoints. This
-contract applies to new feature records without an established project schema.
+Artifacts are engineering memory, not mandatory stage checkpoints. Follow
+[project documentation conventions](documentation.md) first. The structural
+defaults below apply to new feature records without a project schema.
 Use [feature records](feature-records.md) for ownership, paths and authority,
 and [terminology](terminology.md) for semantics and IDs. Preserve established
 project conventions and legacy records; no automatic migration or splitting.

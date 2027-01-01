@@ -9,7 +9,7 @@ implementation and current validation evidence. This entrypoint is strictly read
 
 ## Examples
 
-- "Assess specs/014-cache-refresh for convergence; do not edit or run tests."
+- "Assess docs/features/014-cache-refresh for convergence; do not edit or run tests."
 - "Check this delivery against the approved constraint and tested revision."
 
 ## Inputs and outputs

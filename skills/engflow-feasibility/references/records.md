@@ -10,11 +10,9 @@ establishes a concrete limit. Include the consequences for dependent paths
 and the overall assessment. Keep tentative suggestions in conversation until
 evaluated, unless the user requests an interim record. Other topics may remain open.
 
-On an authorized save, reuse the same record for the same question. Honor a
-supplied path or project convention. Otherwise create
-`docs/feasibility/NNN-short-name.md` above existing assessment numbers from
-001, independently of feature records. Check for collisions and reconcile
-concurrent edits against the latest file before writing.
+On an authorized save, follow the [project documentation conventions](../../engflow-common/references/documentation.md)
+for paths, numbering and format. Reuse the record for the same question.
+Check for collisions and reconcile concurrent edits before writing.
 
 ## One evolving assessment
 

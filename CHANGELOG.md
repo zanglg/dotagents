@@ -8,6 +8,9 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Added
 
+- Add optional `engflow-init` to record project documentation conventions
+  without creating feature records or requiring a setup step.
+
 - Add `eli5` for beginner-friendly visual explanations in terminal-friendly
   Markdown by default or standalone HTML with `--html`.
 
@@ -43,6 +46,9 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 - Shorten Engflow guidance while preserving engineering and review contracts.
   Keep Specify interaction rules local.
+
+- Default new feature records to `docs/features/` alongside research,
+  feasibility and PoC records. Keep existing `specs/` and custom layouts.
 
 - Request a Markdown artifact by default or an HTML artifact with `--html`
   in both `eli5` and `sys-exec-model` for hosts that support artifact sharing.
