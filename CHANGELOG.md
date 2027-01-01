@@ -36,6 +36,15 @@ This project follows Semantic Versioning and uses Conventional Commits.
 
 ### Changed
 
+- Request a Markdown artifact by default or an HTML artifact with `--html`
+  in both `eli5` and `sys-exec-model` for hosts that support artifact sharing.
+
+- Simplify `eli5` instructions so the model can choose how to illustrate
+  each topic.
+
+- Use `sys-exec-model` to illustrate a decision from the current discussion
+  or trace a mechanism in detail.
+
 - Guide Engflow Feasibility to derive necessary conditions and Design to
   distinguish required guarantees from replaceable mechanisms.
 
